@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4장 왜 끝만 돌돌 말릴까 — 굵기의 네제곱 · 문어 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="둥근 막대가 휘기 어려운 정도는 굵기(반지름)의 네제곱에 비례합니다. 그래서 끝으로 갈수록 가는 문어 팔은 끝이 훨씬 잘 휩니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="4장 왜 끝만 돌돌 말릴까 — 굵기의 네제곱">
+<meta property="og:description" content="둥근 막대가 휘기 어려운 정도는 굵기(반지름)의 네제곱에 비례합니다. 그래서 끝으로 갈수록 가는 문어 팔은 끝이 훨씬 잘 휩니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_09_octopus/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "왜 끝만 돌돌 말릴까 — 굵기의 네제곱", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "문어 수학 연구실"}, "teaches": ["굽힘 강성", "단면 2차 모멘트", "가늘어지는 팔"], "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch04.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 마디 잇기</a><a href="ch02.html">2 곡률</a><a href="ch03.html">3 굽힘 파도</a><a href="ch04.html" class=on>4 굵기의 네제곱</a><a href="ch05.html">5 비례 제어</a><a href="ch06.html">6 분산 제어</a><a href="ch07.html">7 박자 늦추기</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">문어 수학 연구실 · 4장</div>
+<h1>왜 끝만 돌돌 말릴까 — 굵기의 네제곱</h1>
+<figure class="hero"><img src="img/preview_curl.webp" alt="팔 끝이 돌돌 말린 문어. 끝으로 갈수록 가늘고 더 많이 휜다." width="1200" height="675"><figcaption>팔 끝이 돌돌 말린 문어. 끝으로 갈수록 가늘고 더 많이 휜다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 둥근 막대가 휘기 어려운 정도는 굵기(반지름)의 네제곱에 비례합니다. 그래서 끝으로 갈수록 가는 문어 팔은 끝이 훨씬 잘 휩니다.</li><li><b>왜 중요한가:</b> 굵기가 반이면 휘기 쉬움은 2배가 아니라 16배입니다. 이 규칙을 알면 팔이 어디서 말리고 어디서 버틸지 미리 알 수 있습니다.</li><li><b>현장에서는:</b> 낚싯대가 끝만 휘는 것, 나무가 줄기는 버티고 가지 끝은 흔들리는 것, 다리 기둥과 자전거 바퀴살 굵기 정하기가 같은 계산을 씁니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 마디 잇기</span><i>→</i><span class="">2 곡률</span><i>→</i><span class="">3 굽힘 파도</span><i>→</i><span class="on">4 굵기의 네제곱</span><i>→</i><span class="">5 비례 제어</span><i>→</i><span class="">6 분산 제어</span><i>→</i><span class="">7 박자 늦추기</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>하루 씨, 낚싯대에 물고기가 걸리면 어디가 가장 많이 휘나요?</div></div><div class="say "><img src="img/cast/haru.png" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>끝 쪽이요! 손잡이 근처는 거의 안 휘어요. 끝이 가늘어서겠죠?</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>맞아요. 그런데 &#x27;얼마나&#x27; 더 휠까요? 굵기가 반이면 두 배? 오늘은 그 답이 16배라는 걸 봅니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 쉬고 있는 문어 팔은 밑동은 곧고 끝만 돌돌 말려 있습니다. 근육이 끝에만 힘을 주는 걸까요?</p>
+      <p><b>앞 방법의 한계</b> — 굵기를 생각하지 않고 팔 전체에 같은 곡률을 주면 팔이 고른 원호가 되어, 끝만 말리는 모습이 나오지 않습니다.</p>
+      <p><b>해법</b> — 막대가 휘기 어려운 정도(굽힘 강성)는 단면이 얼마나 넓게 퍼져 있나에 달려 있고, 둥근 막대는 반지름의 네제곱에 비례합니다. 같은 힘이면 곡률 κ ∝ 1 ÷ r⁴.</p>
+      <div class="easy"><b>쉽게 말하면</b> 굵은 밧줄과 가는 실을 같은 힘으로 구부리면 실이 훨씬 쉽게 감깁니다. 굵기 차이보다 훨씬 큰 차이가 납니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/haru.png" alt="하루"><div><b>하루</b> 왜 하필 네제곱이에요? 넓이는 제곱인데요.</div></div>
+      <p class="school">학교 수학으로 보면: 거듭제곱, 비례와 반비례, 원의 넓이 πr²</p>
+      <div class="formula">굽힘 강성 ∝ r⁴   (둥근 막대: π r⁴ ÷ 4)<br>같은 힘이면 곡률 κ(s) = 밑동 곡률 × 1 ÷ r(s)⁴,   r(s) = 1 − 0.7 × s</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>r</b></td><td>그 자리의 팔 반지름(밑동을 1로 봄). 끝은 0.3</td></tr><tr><td><b>r⁴</b></td><td>넓이(r²)에 &#x27;중심에서 얼마나 멀리 있나&#x27;(r²)가 한 번 더 곱해짐 — 바깥 살일수록 휘는 걸 세게 버팀</td></tr><tr><td><b>1 ÷ r⁴</b></td><td>휘기 쉬운 정도. 굵기가 작을수록 아주 빨리 커짐</td></tr><tr><td><b>s</b></td><td>팔 위의 자리. 밑동 0, 끝 1</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>가운데(s = 0.5): r = 0.65 → 1 ÷ 0.65⁴ = <b>5.6배</b> 잘 휨</li><li>r = 0.5 → 1 ÷ 0.5⁴ = <b>16배</b> (제곱으로 잘못 계산하면 4배)</li><li>끝(s = 1): r = 0.3 → 1 ÷ 0.3⁴ = <b>123.5배</b> (제곱이면 11.1배)</li><li>밑동 곡률 0.6으로 같은 힘을 주면: 네제곱 → 끝까지 <b>595도</b>(1.65바퀴) 말림, 제곱 → 115도, 굵기 같음 → 34도</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="하루"><div><b>하루</b> 굵기가 끝에서 0.3배밖에 안 줄어도 휘기 쉬움은 120배가 넘네요. 그래서 끝만 돌돌 말리는 거예요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="왼쪽은 끝으로 갈수록 가늘어지며 끝이 나선처럼 말린 팔, 오른쪽은 위치별 휘기 쉬움 막대 1, 5.6, 123.5">
+<rect width="860" height="300" fill="#fff"/>
+<path d="M40 240 C140 240 220 236 280 214 C330 196 352 160 340 128 C330 104 300 98 286 114 C274 128 282 148 298 148 C310 148 314 136 306 130" fill="none" stroke="#e2577f" stroke-width="2"/>
+<path d="M40 226 L40 254 C140 254 220 252 286 228 C340 208 366 166 352 124 L330 132 C340 160 322 186 276 202 C220 222 140 226 40 226 Z" fill="#f9d7cf" stroke="#e2577f" stroke-width="2"/>
+<text x="40" y="282" font-size="14" fill="#5b6878">밑동은 굵고 곧게, 가는 끝은 돌돌</text>
+<g transform="translate(470,40)">
+<line x1="0" y1="200" x2="340" y2="200" stroke="#c9d3dd"/>
+<rect x="20" y="194" width="50" height="6" fill="#e0952f"/><text x="45" y="186" font-size="13" text-anchor="middle" fill="#1b2430">1</text><text x="45" y="220" font-size="12" text-anchor="middle" fill="#5b6878">밑동 r=1</text>
+<rect x="140" y="163" width="50" height="37" fill="#e0952f"/><text x="165" y="155" font-size="13" text-anchor="middle" fill="#1b2430">5.6</text><text x="165" y="220" font-size="12" text-anchor="middle" fill="#5b6878">가운데 r=0.65</text>
+<rect x="260" y="20" width="50" height="180" fill="#e2577f"/><text x="285" y="12" font-size="13" text-anchor="middle" fill="#1b2430">123.5</text><text x="285" y="220" font-size="12" text-anchor="middle" fill="#5b6878">끝 r=0.3</text>
+<text x="0" y="250" font-size="14" fill="#5b6878">휘기 쉬운 정도 = 1 ÷ r⁴</text>
+</g>
+</svg><figcaption>같은 힘을 받아도 가는 끝은 밑동보다 120배 넘게 잘 휩니다. 그래서 문어 팔은 끝만 말립니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>끝이 가늘어지는 정도를 0에서 0.7까지 올려 보세요. 팔이 어디서 말리나요?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>굵기 영향은 넓이니까 제곱이면 충분합니다!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>정말? &#x27;제곱으로&#x27; 켜고 끝을 봐.</div></div><div class="say "><img src="img/cast/haru.png" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>끝이 115도밖에 안 말려요. 네제곱이면 595도, 한 바퀴 반을 넘게 감겨요. 진짜 문어 팔은 네제곱 쪽이에요.</div></div></div>
+  <div id="anim" data-hint="오른쪽 막대는 자리마다 휘기 쉬운 정도입니다(로그 눈금). ▶를 누르면 근육 힘이 숨 쉬듯 바뀝니다." data-alt="왜 끝만 돌돌 말릴까 — 굵기의 네제곱 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?taper=0.75&curl=0.3">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch4.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch4.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="4장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>낚싯대, 회초리, 갈대는 모두 끝이 가늘어 끝만 크게 휩니다. 반대로 건물 기둥은 조금만 굵게 해도 훨씬 덜 휘어서, 굵기를 아주 조금 늘리는 것만으로도 튼튼해집니다.</p></div><div><h3>현장에서는</h3><p>건축과 기계 설계는 기둥, 축, 다리 보의 굵기를 &#x27;단면 2차 모멘트&#x27;(둥근 막대는 π r⁴ ÷ 4)로 계산합니다. 부드러운 로봇 팔은 일부러 끝을 가늘게 만들어 물건을 감아쥐게 합니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>진짜 문어 팔은 뼈가 없는 근육 덩어리(근육성 정수압 기관)라, 근육에 힘을 주면 같은 굵기라도 단단해졌다 물렁해졌다 합니다. 여기서는 단단함이 굵기로만 정해진다고 단순하게 봤습니다. 또 아주 많이 휘면 &#x27;조금 휠 때&#x27; 쓰는 이 공식이 정확하지 않습니다.</p><p class="kicker" style="margin:6px 0 0">근육성 정수압 기관: Kier, W. M. & Smith, K. K. (1985) Tongues, tentacles and trunks, Zoological Journal of the Linnean Society 83(4)</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch04_taper.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>def radius(s, taper=0.7): return 1 - taper * s</code></td><td>밑동 1에서 끝 0.3으로 고르게 가늘어지는 팔</td></tr><tr><td><code>1 / radius(s) ** 4</code></td><td>휘기 쉬운 정도 = 1 ÷ r⁴</td></tr><tr><td><code>np.cumsum(k_base * gain) * ds</code></td><td>자리마다 다른 곡률을 쌓아 팔 모양을 만듦</td></tr></table>
+    <pre class="code"><code># 4장 가는 끝이 더 휜다 — 둥근 막대가 휘기 어려운 정도(굽힘 강성)는 굵기(반지름)의 네제곱에 비례한다.
+# 같은 힘이면 곡률 κ ∝ 1 / r⁴ → 끝으로 갈수록 가늘어지는 문어 팔은 끝이 돌돌 말린다.
+# 실행: python ch04_taper.py  →  ch04_taper.png
+import numpy as np
+import matplotlib.pyplot as plt
+
+def radius(s, taper=0.7): return 1 - taper * s          # 밑동 1 → 끝 0.3
+
+for r in (0.65, 0.5, 0.3):
+    print(f&quot;반지름 {r} (밑동의 {r}배): 휘기 쉬움 1/r⁴ = {1/r**4:.1f}배,  (실수) 1/r² 이면 {1/r**2:.1f}배&quot;)
+s = np.linspace(0, 1, 400); ds = s[1] - s[0]
+k_base = 0.6                                              # 밑동 곡률
+for name, gain in ((&quot;네제곱&quot;, 1 / radius(s) ** 4), (&quot;제곱(실수)&quot;, 1 / radius(s) ** 2), (&quot;굵기 같음&quot;, np.ones_like(s))):
+    th = np.cumsum(k_base * gain) * ds
+    x, y = np.cumsum(np.cos(th)) * ds, np.cumsum(np.sin(th)) * ds
+    print(f&quot;{name}: 끝까지 꺾인 각도 {np.degrees(th[-1]):.0f}도 ({th[-1]/(2*np.pi):.2f}바퀴), 끝 위치 ({x[-1]:.3f}, {y[-1]:.3f})&quot;)
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4.2), dpi=110)
+for name, p, c in ((&quot;1/r^4 (real)&quot;, 4, &quot;#e2577f&quot;), (&quot;1/r^2 (mistake)&quot;, 2, &quot;#e0952f&quot;), (&quot;same thickness&quot;, 0, &quot;#5b6878&quot;)):
+    gain = 1 / radius(s) ** p
+    a1.plot(s, k_base * gain, color=c, label=name)
+    th = np.cumsum(k_base * gain) * ds
+    a2.plot(np.cumsum(np.cos(th)) * ds, np.cumsum(np.sin(th)) * ds, color=c, lw=2.5, label=name)
+a1.set_yscale(&quot;log&quot;); a1.set_xlabel(&quot;position along arm s (0 = base, 1 = tip)&quot;); a1.set_ylabel(&quot;curvature (log)&quot;); a1.legend(fontsize=8)
+a1.set_title(&quot;Thin tip bends 123x more&quot;)
+a2.set_aspect(&quot;equal&quot;); a2.legend(fontsize=8); a2.set_title(&quot;Same push, tapered arm curls at the tip&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch04_taper.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">반지름 0.65 (밑동의 0.65배): 휘기 쉬움 1/r⁴ = 5.6배,  (실수) 1/r² 이면 2.4배
+반지름 0.5 (밑동의 0.5배): 휘기 쉬움 1/r⁴ = 16.0배,  (실수) 1/r² 이면 4.0배
+반지름 0.3 (밑동의 0.3배): 휘기 쉬움 1/r⁴ = 123.5배,  (실수) 1/r² 이면 11.1배
+네제곱: 끝까지 꺾인 각도 595도 (1.65바퀴), 끝 위치 (0.435, 0.329)
+제곱(실수): 끝까지 꺾인 각도 115도 (0.32바퀴), 끝 위치 (0.720, 0.491)
+굵기 같음: 끝까지 꺾인 각도 34도 (0.10바퀴), 끝 위치 (0.943, 0.293)</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_09_octopus/blob/main/python/notebooks/ch04_taper.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch04_taper.webp" alt="왜 끝만 돌돌 말릴까 — 굵기의 네제곱 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch04_taper.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 &#x27;끝이 가는 문어 팔이 끝만 말리는 모습&#x27;을 그리는 코드를 써 줘.
+- 팔 반지름 r(s) = 1 − 0.7s (s = 0 밑동, 1 끝). 같은 힘이면 곡률 κ(s) = 0.6 × 1 / r(s)⁴.
+- 반지름 0.65, 0.5, 0.3에서 1/r⁴와 1/r²를 소수 첫째 자리까지 출력한다.
+- 팔을 400칸으로 나눠 곡률을 쌓아 모양을 만든다. 네제곱, 제곱(비교), 굵기 같음(비교) 세 경우에 끝까지 돈 각도(도, 바퀴)와 끝 위치를 출력한다.
+- 그림: 왼쪽에 위치별 곡률(로그 눈금), 오른쪽에 세 팔 모양. 그래프 글자는 영어로.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>네제곱 대신 제곱(r²)을 쓰는지 — 끝 휘기 쉬움이 123.5가 아니라 11.1, 돈 각도가 595도가 아니라 115도면 그 실수입니다.</li><li>곡률을 r⁴에 곱해 버리는지(나누지 않고) — 끝이 오히려 더 곧아지면 거꾸로 쓴 것입니다.</li><li>r(s)가 0이 되도록 taper를 1로 두어 끝에서 0으로 나누기가 일어나지 않는지 확인하세요.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch04 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. 1 ÷ 0.5⁴ = 1 ÷ 0.0625 = 16배입니다." data-wrong="휘기 쉬움은 1 ÷ r⁴예요. 0.5를 네 번 곱해 보세요."><b>질문 1. 팔 굵기가 밑동의 절반(0.5)인 곳은 밑동보다 몇 배 잘 휠까요?</b><div class="opts"><button class="opt" data-ok="0">2배</button><button class="opt" data-ok="0">4배</button><button class="opt" data-ok="1">16배</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 1 ÷ 0.3⁴ = 1 ÷ 0.0081 = 123.5배입니다." data-wrong="0.3을 네 번 곱한 수로 1을 나눠 보세요. 11.1은 제곱으로 계산한 값이에요."><b>질문 2. 팔 끝 굵기가 밑동의 0.3배일 때, 끝은 밑동보다 몇 배 잘 휠까요?</b><div class="opts"><button class="opt" data-ok="0">3.3배</button><button class="opt" data-ok="0">11.1배</button><button class="opt" data-ok="1">123.5배</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 곡률이 어디서나 같으니 2장의 원호가 됩니다(34도)." data-wrong="굵기가 같으면 휘기 쉬움도 어디서나 같아요."><b>질문 3. 굵기가 일정한 팔에 같은 힘을 주면 어떤 모양일까요?</b><div class="opts"><button class="opt" data-ok="0">끝만 말린다</button><button class="opt" data-ok="1">고른 원호가 된다</button><button class="opt" data-ok="0">밑동만 휜다</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch04.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>팔 모양을 만드는 규칙 넷을 모았습니다. 이제 팔이 스스로 먹이를 향하게 해야 합니다. 다음 장에서 &#x27;틀린 만큼 고치기&#x27;라는 간단한 규칙을 봅니다.</div></div></div>
+</section>
+
+<section class="step" id="more"><h2>더 깊이 — 같이 읽으면 좋은 연구실 해설</h2><ul><li><a href="https://adminmrobo.github.io/math_basic_for_ai_dictionary/01_math_basics.html">수리 도감 01장 수학 기초 — 변수·식·함수</a> — 거듭제곱(r⁴)이 얼마나 빨리 커지는지 <span class="kicker">(<a href="https://ahnboat.xyz/#/lab-server/rack05/mathematics/math-for-ai">ahnboat.xyz 서가</a>)</span></li><li><a href="https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/appendix_curvature_folds.html">구조 먼저 그리기 부록 · 평평한 천과 둥근 몸 — 주름이 생기는 수학</a> — 얇은 것은 잘 휘고 두꺼운 것은 버틴다 <span class="kicker">(<a href="https://ahnboat.xyz/#/lab-server/rack03/character-design/hall1-a-basics">ahnboat.xyz 서가</a>)</span></li><li><a href="https://adminmrobo.github.io/optimization_3d_map/1_math_map.html">좌표축 위의 그릇 ① 수학 편 — 기울기·굽음·휨으로 읽는 3D 오차 지도</a> — 굽음(곡률)을 숫자 하나로 읽기 <span class="kicker">(<a href="https://ahnboat.xyz/#/lab-server/rack05/optimization-methods/applied-math">ahnboat.xyz 서가</a>)</span></li></ul><p class="kicker">adminmrobo.github.io의 다른 해설과, 같은 해설이 꽂힌 ahnboat.xyz 연구실 서가입니다.</p></section>
+
+<div class="pager"><a href="ch03.html"><small>← 앞 장</small>3장 굽힘 파도</a><a class="next" href="ch05.html"><small>다음 장 →</small>5장 비례 제어</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>굽힘 강성</dt><dd>막대가 휘는 것을 버티는 정도. 둥근 막대는 반지름의 네제곱에 비례</dd><dt>단면 2차 모멘트</dt><dd>단면이 중심에서 얼마나 멀리 퍼져 있나를 나타내는 값. 원은 πr⁴/4</dd><dt>가늘어지는 팔</dt><dd>끝으로 갈수록 반지름이 줄어드는 모양. 끝이 크게 휨</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/octopus-core.js">octopus-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch04.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

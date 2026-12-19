@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>장별 쇼츠 · NG 모음 렌더링 · creature_math_09_octopus</title>
+<!-- 주소: short.html?ch=1 ~ 7 (장별 쇼츠 15초), short.html?ng=1 (초파리의 NG 모음 30초). 브라우저에서 열면 그대로 재생됩니다. -->
+<link rel="stylesheet" href="../css/lab.css">
+<style>
+  html, body { margin:0; background:#fff; }
+  #frame { position:relative; width:720px; height:1280px; overflow:hidden; background:#fff; }
+  .clip { position:absolute; inset:0; display:none; flex-direction:column; gap:24px; padding:44px 30px 34px; box-sizing:border-box; }
+  .clip.on { display:flex; }
+  .head .k { font-size:22px; color:#5b6878; letter-spacing:.3px; }
+  .head h1 { font-size:46px; line-height:1.25; margin:8px 0 0; letter-spacing:-1px; }
+  .bubble { display:flex; gap:16px; align-items:flex-start; min-height:150px; }
+  .bubble img { width:92px; height:92px; border-radius:50%; border:3px solid #e3e8ee; object-fit:cover; flex:none; }
+  .bubble .b { background:#f6f8fb; border:1px solid #e3e8ee; border-radius:6px 22px 22px 22px; padding:16px 20px; font-size:29px; line-height:1.45; }
+  .bubble .who { display:block; font-size:19px; color:#5b6878; font-weight:700; margin-bottom:4px; }
+  .bubble.doctor .b { background:#eef5fb; border-color:#d5e5f3; } .bubble.fly .b { background:#fdf1f4; border-color:#f3d6de; }
+  .anim .panel { margin:0; }
+  .anim .ctl label { font-size:17px; } .anim .read { font-size:15px; } .anim .bar { display:none; }
+  html[lang=en] .anim .read, html[lang=en] .anim .swipe { display:none; }
+  .cap { font-size:42px; line-height:1.4; font-weight:700; color:#1b2430; min-height:120px; }
+  .cap em { font-style:normal; color:#e2577f; }
+  .foot { margin-top:auto; display:flex; justify-content:space-between; align-items:center; font-size:19px; color:#5b6878; }
+  .dots { display:flex; gap:7px; } .dots i { width:12px; height:12px; border-radius:50%; background:#e3e8ee; display:block; } .dots i.on { background:#2f7fb8; }
+  #intro { position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; background:#fff; z-index:5; }
+  #intro img { width:220px; height:220px; border-radius:50%; border:4px solid #f3d6de; object-fit:cover; }
+  #intro h1 { font-size:60px; margin:28px 0 8px; } #intro p { font-size:26px; color:#5b6878; margin:0; }
+</style>
+<script type="importmap">{ "imports": { "three": "../js/vendor/three/build/three.module.js", "three/addons/": "../js/vendor/three/addons/" } }</script>
+</head>
+<body>
+<div id="frame"><div id="intro"><img src="../img/cast/fruitfly.png" alt="초파리"><h1>초파리의 NG 모음</h1><p>AI가 자주 빠뜨리는 한 줄, 그 결과는?</p></div></div>
+<script>window.__MANUAL = []; window.__LANG = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ko'; if (window.__LANG === 'en') document.documentElement.lang = 'en';</script>
+<script type="module">
+const CAST = { doctor: ['박사', '../img/cast/doctor.png'], fly: ['초파리', '../img/cast/fruitfly.png'], haru: ['하루', '../img/cast/haru.png'], sia: ['시아', '../img/cast/sia.png'], moa: ['모아', '../img/cast/moa.png'], bot: ['주판봇', '../img/cast/jupanbot.png'] };
+const NAMES = ['', '마디 잇기', '곡률', '굽힘 파도', '굵기의 네제곱', '비례 제어', '분산 제어', '박자 늦추기'];
+const TITLES = ['', '팔 끝은 어디에 있을까', '얼마나 휘었을까', '팔은 어떻게 펴질까', '왜 끝만 돌돌 말릴까', '먹이 쪽으로 어떻게 돌릴까', '여덟 팔은 어떻게 의논할까', '여덟 팔로 고르게 걸으려면'];
+// 장별 쇼츠 대본: s = [슬라이더 번호, [[시각, 값], …]], g = [켜고 끄기 번호, [[시각, 켜짐], …]], cap = [[시각, 자막]], talk = [[시각, 화자, 대사]]
+const SHORTS = {
+  1: { s: [[0, [[0, 0], [2, 0], [5, 9], [9, 9], [11, 18], [15, 18]]], [1, [[0, 10], [15, 10]]]], g: [[0, [[0, false], [6.5, true], [9, false]]]],
+       cap: [[2, '방향 = 앞 마디 방향 + <em>꺾은 각도</em>'], [5, '9도 × 10마디 = <em>90도</em>, 끝 (0.585, 0.685)'], [6.5, '더하지 않으면 → <em>기운 막대</em>']],
+       talk: [[0, 'doctor', '뼈 없는 문어 팔, 끝은 어디에 있을까?'], [12, 'sia', '마디마다 꺾은 각도를 차례로 더해 가면 돼요!']] },
+  2: { s: [[0, [[0, 0.3], [3, 1.57], [7, 1.57], [10, 6.28], [12, 6.28], [14, 1.57]]], [1, [[0, 1], [15, 1]]]], g: [[0, [[0, true], [15, true]]], [1, [[0, false], [7, true], [9.5, false]]]],
+       cap: [[2, '곡률 κ = <em>꺾인 각도 ÷ 길이</em>'], [4, 'κ = π/2 → 반지름 1/κ = <em>0.637</em>'], [10, 'κ = 2π → <em>한 바퀴</em>, 끝이 제자리']],
+       talk: [[0, 'doctor', '얼마나 휘었는지, 숫자 하나로 말할 수 있을까?'], [12, 'haru', '길이 1마다 도는 각도, 곡률이에요. 반지름은 1 ÷ κ!']] },
+  3: { s: [[0, [[0, 0.5], [15, 0.5]]]], g: [[0, [[0, false], [8.5, true], [15, true]]], [1, [[0, true], [15, true]]]],
+       cap: [[1, '굽은 곳의 자리 = <em>빠르기 × 시간</em>'], [4.5, '지나간 뒤는 <em>곧게</em>, 앞은 아직 말림'], [9, '한꺼번에 펴면 → 끝이 <em>휘둘러짐</em>']],
+       talk: [[0, 'doctor', '돌돌 만 팔을 문어는 어떻게 펼까?'], [12, 'moa', '굽은 곳 하나만 끝으로 보내요. 정할 값은 빠르기 하나!']] },
+  4: { s: [[0, [[0, 0], [2, 0], [6, 0.7], [15, 0.7]]], [1, [[0, 0.6], [15, 0.6]]]], g: [[0, [[0, false], [9, true], [12, false]]]],
+       cap: [[2, '휘기 쉬움 = 1 ÷ 굵기<em>⁴</em>'], [6, '끝 굵기 0.3 → <em>123배</em> 잘 휨, 끝만 돌돌'], [9, '제곱으로 하면 → <em>11배</em>, 덜 말림']],
+       talk: [[0, 'doctor', '쉬는 문어 팔은 왜 끝만 말려 있을까?'], [12, 'haru', '굵기가 반이면 16배! 네제곱이라 가는 끝이 훨씬 잘 휘어요.']] },
+  5: { s: [[0, [[0, 0.2], [7, 0.2], [7.2, 2.1], [12, 2.1], [12.2, 0.5]]]],
+       cap: [[1, '새 각도 = 각도 + <em>k × 오차</em>'], [4, '오차는 매번 <em>(1 − k)배</em>, k = 0.2면 0.8배'], [7.5, 'k = 2.1 → 1 − k = −1.1, <em>점점 떨림</em>']],
+       talk: [[0, 'doctor', '먹이 쪽으로 팔을 어떻게 돌릴까?'], [12, 'sia', '남은 오차의 k배씩! k는 0과 2 사이여야 해요.']] },
+  6: { s: [[0, [[0, 0.25], [8, 0.25], [8.2, 0.6], [11, 0.6], [11.2, 0.25]]]], g: [[0, [[0, false], [12, true]]]],
+       cap: [[1, '새 값 = 내 값 + ε × <em>이웃과의 차이</em>'], [4, '평균 <em>10도</em>는 그대로, 차이만 줄어듦'], [8.5, 'ε = 0.6 → 이웃을 지나쳐 <em>뒤집힘</em>']],
+       talk: [[0, 'doctor', '뇌 없이도 여덟 팔이 방향을 맞출 수 있을까?'], [12, 'moa', '양옆 팔하고만 맞춰도 모두 평균으로 모여요!']] },
+  7: { s: [[0, [[0, 45], [6, 45], [6.5, 0], [11, 0], [11.5, 45]]], [1, [[0, 2], [15, 2]]]],
+       cap: [[1, '팔마다 박자를 <em>45도씩</em> 늦추기'], [3.5, '늘 3~4개가 밀어 힘 합 <em>2.41 ~ 2.61</em>'], [7, '모두 같은 박자 → 힘 0 ↔ 8 <em>울컥울컥</em>']],
+       talk: [[0, 'doctor', '여덟 팔이 한꺼번에 밀면 더 빠를까?'], [12, 'haru', '360 ÷ 8 = 45도씩 늦춰야 늘 고르게 밀어요!']] },
+};
+const NG = [
+  { ch: 1, title: 'NG 1 · 마디마다 9도면 되지', g: [[0, [[0, true], [4, false]]]], s: [[0, [[0, 9], [7, 9]]]], talk: [[0, 'fly', '마디마다 9도씩 기울이면 휘겠지!'], [4, 'doctor', '앞 마디에 각도를 더해야 해요. 안 더하면 기운 막대예요.']], cap: [[0, '휘지 않고 <em>기운 막대</em>'], [4, '각도를 더하면 → <em>90도 휜 팔</em>']] },
+  { ch: 4, title: 'NG 2 · 굵기는 넓이니까 제곱', g: [[0, [[0, true], [4, false]]]], talk: [[0, 'fly', '굵기 영향은 넓이니까 제곱이지!'], [4, 'doctor', '휘기 어려운 정도는 반지름의 네제곱이에요. 끝이 123배 잘 휩니다.']], cap: [[0, '끝이 <em>덜 말림</em> (11배)'], [4, '네제곱 → 끝만 <em>돌돌</em> (123배)']] },
+  { ch: 5, title: 'NG 3 · 세게 고칠수록 빠르다', s: [[0, [[0, 2.1], [4, 0.5], [7, 0.5]]]], talk: [[0, 'fly', 'k를 크게 하면 빨리 닿겠지!'], [4, 'doctor', 'k가 2를 넘으면 오차가 매번 1.1배로 커져요. 0.5면 차분히 닿아요.']], cap: [[0, '먹이를 지나쳐 <em>점점 크게 떨림</em>'], [4, 'k = 0.5 → 오차 <em>반씩</em> 줄어듦']] },
+  { ch: 7, title: 'NG 4 · 다 같이 밀면 세다', s: [[0, [[0, 0], [4, 45], [7, 45]]]], talk: [[0, 'fly', '여덟 팔이 한꺼번에 밀면 8배 세잖아!'], [4, 'doctor', '반은 밀고 반은 멈춰요. 45도씩 늦추면 늘 고르게 밀어요.']], cap: [[0, '힘 0 ↔ 8, <em>울컥울컥</em>'], [4, '45도씩 → 늘 <em>3~4개</em>가 밂']] },
+];
+const EN_ON = false;
+
+const Q = new URLSearchParams(location.search), FPS = 30, frameEl = document.getElementById('frame');
+const isNG = Q.has('ng'), chNum = +(Q.get('ch') || 1);
+const plan = isNG ? NG.map((c, i) => ({ ...c, start: 2 + i * 7, dur: 7 })) : [{ ...SHORTS[chNum], ch: chNum, start: 0, dur: 15 }];
+const TOTAL = (isNG ? 30 : 15) * FPS;
+const clips = [];
+for (const c of plan) {
+  const el = document.createElement('div'); el.className = 'clip';
+  const dots = Array.from({ length: 7 }, (_, i) => `<i class="${i + 1 === c.ch ? 'on' : ''}"></i>`).join('');
+  el.innerHTML = `<div class="head"><div class="k">${EN_ON ? (isNG ? "Fruit Fly's Blooper Reel" : 'Octopus Math Lab') + ` · Ch. ${c.ch} ${NAMES[c.ch]}` : (isNG ? '초파리의 NG 모음' : '문어 수학 연구실') + ` · ${c.ch}장 ${NAMES[c.ch]}`}</div><h1>${isNG ? c.title : TITLES[c.ch]}</h1></div>
+    <div class="bubble"><img alt=""><div class="b"><span class="who"></span><span class="t"></span></div></div>
+    <div class="anim"><div></div></div><div class="cap"></div>
+    <div class="foot"><span>adminmrobo.github.io/creature_math_09_octopus</span><span class="dots">${dots}</span></div>`;
+  frameEl.appendChild(el);
+  const before = window.__MANUAL.length;
+  const mod = await import(`../js/anim/ch0${c.ch}.js`);
+  mod.mount(el.querySelector('.anim > div'));
+  clips.push({ c, el, loops: window.__MANUAL.slice(before), sliders: [...el.querySelectorAll('.anim input[type=range]')], toggles: [...el.querySelectorAll('.anim input[type=checkbox]')], lastTalk: -1, lastCap: -1 });
+}
+const at = (keys, t) => { if (t <= keys[0][0]) return keys[0][1]; for (let i = 1; i < keys.length; i++) if (t < keys[i][0]) { const [t0, v0] = keys[i - 1], [t1, v1] = keys[i]; return typeof v0 === 'boolean' ? v0 : v0 + (v1 - v0) * (t - t0) / (t1 - t0); } return keys[keys.length - 1][1]; };
+const lastAt = (list, t) => { let k = -1; list.forEach((x, i) => { if (t >= x[0]) k = i; }); return k; };
+
+function frame(n) {
+  const T = n / FPS;
+  document.getElementById('intro').style.display = isNG && T < 2 ? 'flex' : 'none';
+  for (const C of clips) {
+    const on = T >= C.c.start && T < C.c.start + C.c.dur;
+    C.el.classList.toggle('on', on);
+    if (!on) continue;
+    const t = T - C.c.start;
+    for (const [i, keys] of C.c.s || []) { const inp = C.sliders[i], v = at(keys, t); if (Math.abs(+inp.value - v) > 1e-9) { inp.value = v; inp.dispatchEvent(new Event('input')); } }
+    for (const [i, keys] of C.c.g || []) { const inp = C.toggles[i], v = at(keys, t); if (inp.checked !== v) { inp.checked = v; inp.dispatchEvent(new Event('change')); } }
+    const k = lastAt(C.c.talk, t); if (k !== C.lastTalk && k >= 0) { C.lastTalk = k; const [, who, txt] = C.c.talk[k], b = C.el.querySelector('.bubble');
+      b.className = 'bubble ' + (who === 'doctor' ? 'doctor' : who === 'fly' ? 'fly' : ''); b.querySelector('img').src = CAST[who][1]; b.querySelector('.who').textContent = CAST[who][0]; b.querySelector('.t').textContent = txt; }
+    const j = lastAt(C.c.cap, t); if (j !== C.lastCap) { C.lastCap = j; C.el.querySelector('.cap').innerHTML = j >= 0 ? C.c.cap[j][1] : ''; }
+    for (const L of C.loops) { if (L.p.st.running) { L.p.st.t += 1 / FPS; L.step(1 / FPS); } L.draw(); }
+  }
+}
+window.VID = { frame, TOTAL, FPS, ready: true };
+if (!Q.has('capture')) { let n = 0; const tick = () => { if (n < TOTAL) { frame(n++); setTimeout(tick, 1000 / FPS); } }; tick(); }
+</script>
+</body>
+</html>

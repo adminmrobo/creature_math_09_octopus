@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문어 수학 연구실 · creature_math_09_octopus</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="문어 수학 연구실">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_09_octopus/img/og_cover.jpg">
+<meta property="og:description" content="숫자와 한글 자모로 만든 문어 — 팔의 곡률·굽힘 파도·분산 제어 속 수학 일곱 가지">
+<link rel="icon" href="img/favicon.svg">
+<meta name="description" content="숫자와 한글 자모로 만든 문어 — 팔 휘기, 뻗기, 여덟 팔의 분산 제어에 들어 있는 수학을 직접 바꿔 보며 확인하는 연구실 콘텐츠">
+<style>
+  :root { --ink:#1b2430; --sub:#5b6878; --line:#e3e8ee; --accent:#2f7fb8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; line-height:1.65; }
+  main { max-width:880px; margin:0 auto; padding:40px 24px 56px; }
+  .tag { font-size:13px; color:var(--sub); letter-spacing:.3px; }
+  main img { max-width:100%; height:auto; }
+  .toc-lead { font-size:14px; color:var(--sub); margin:-4px 0 12px; }
+  .toc-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px; }
+  .toc-card { display:flex; flex-direction:column; border:1px solid var(--line); border-radius:14px; overflow:hidden; color:inherit; text-decoration:none; background:#fff; transition:transform .15s, box-shadow .15s; }
+  .toc-card:hover { transform:translateY(-2px); box-shadow:0 6px 18px rgba(20,40,60,.10); }
+  .toc-card .art { position:relative; background:linear-gradient(180deg,#fff4ef,#fde6dc); border-bottom:1px solid var(--line); }
+  .toc-card svg { display:block; width:100%; height:auto; font-family:inherit; }
+  .toc-card .no { position:absolute; left:10px; top:8px; width:28px; height:28px; border-radius:50%; background:#d4573b; color:#fff; font-weight:700; font-size:15px; display:flex; align-items:center; justify-content:center; }
+  .toc-card .body { padding:10px 12px 12px; display:flex; flex-direction:column; gap:6px; flex:1; }
+  .toc-card .q { font-weight:700; font-size:16px; line-height:1.4; }
+  .toc-card .concept { align-self:flex-start; font-size:12px; color:#b8452c; background:#fdeee8; border:1px solid #f4cfc2; border-radius:999px; padding:1px 9px; }
+  .toc-card .who { margin-top:auto; display:flex; align-items:center; gap:8px; font-size:13px; color:var(--sub); }
+  .toc-card .who .guide { width:40px; height:40px; border-radius:50%; border:2px solid #f4cfc2; object-fit:cover; background:#fff; }
+  .toc-card .faces { margin-left:auto; display:flex; padding-left:7px; } .toc-card .faces img { width:26px; height:26px; border-radius:50%; border:2px solid #fff; margin-left:-7px; object-fit:cover; background:#fff; box-shadow:0 0 0 1px var(--line); }
+  .toc-grid > .more { display:flex; flex-direction:column; gap:4px; justify-content:center; border:1px dashed #efc2b3; border-radius:14px; padding:14px; color:inherit; text-decoration:none; background:#fffaf8; font-size:15px; } .toc-grid > .more span { font-size:13px; color:var(--sub); } .toc-grid > .more img { border-radius:10px; margin-bottom:6px; aspect-ratio:16/9; object-fit:cover; width:100%; }
+  .toc-more { display:grid; grid-template-columns:1fr; gap:10px; margin-top:12px; }
+  .toc-more .more { display:flex; flex-direction:column; gap:2px; border:1px dashed #cfd8e0; border-radius:12px; padding:10px 12px; color:inherit; text-decoration:none; font-size:14px; } .toc-more .more span { font-size:13px; color:var(--sub); }
+  .crew { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; margin:12px 0 8px; } .crew > div { display:grid; grid-template-columns:72px 1fr; grid-template-rows:auto 1fr; column-gap:12px; align-items:start; border:1px solid var(--line); border-radius:12px; padding:10px; } .crew img { grid-row:span 2; width:72px; height:72px; border-radius:50%; border:2px solid var(--line); object-fit:cover; background:#fff; } .crew b { font-size:15px; } .crew span { font-size:13px; color:var(--sub); line-height:1.5; } figure { margin:0; }
+  .refs { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px; } .refs-group { border:1px solid var(--line); border-radius:12px; padding:12px 14px; } .refs-group h3 { margin:0 0 6px; font-size:14px; } .refs-group ul { margin:0; padding-left:18px; font-size:14px; line-height:1.55; } .refs-group li { margin:4px 0; } .refs-group li span { color:var(--sub); font-size:13px; }
+  .hero { display:block; margin:18px 0; } .hero img { width:100%; height:auto; display:block; border-radius:14px; border:1px solid var(--line); }

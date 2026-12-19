@@ -1,0 +1,390 @@
+{
+ "series": "문어 수학 연구실 (creature_math_09_octopus)",
+ "author": "안상선",
+ "url": "https://adminmrobo.github.io/creature_math_09_octopus/",
+ "language": "ko",
+ "nodes": [
+  {
+   "id": "ch01",
+   "type": "Chapter",
+   "label": "1장 팔 끝은 어디에 있을까 — 마디 잇기",
+   "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch01.html"
+  },
+  {
+   "id": "정기구학",
+   "type": "Concept",
+   "label": "정기구학",
+   "definition": "관절 각도를 밑동부터 차례로 더해 끝 위치를 구하는 계산"
+  },
+  {
+   "id": "누적 각도",
+   "type": "Concept",
+   "label": "누적 각도",
+   "definition": "앞 마디 방향에 이번에 꺾은 각도를 더해 얻는 방향"
+  },
+  {
+   "id": "삼각비",
+   "type": "Concept",
+   "label": "삼각비",
+   "definition": "방향 θ로 길이 1만큼 갈 때 가로 몫 cos θ, 세로 몫 sin θ"
+  },
+  {
+   "id": "ch02",
+   "type": "Chapter",
+   "label": "2장 얼마나 휘었을까 — 곡률",
+   "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch02.html"
+  },
+  {
+   "id": "곡률",
+   "type": "Concept",
+   "label": "곡률",
+   "definition": "곡선을 따라 길이 1만큼 갈 때 방향이 바뀌는 양(라디안). κ = 1/R"
+  },
+  {
+   "id": "곡률 반지름",
+   "type": "Concept",
+   "label": "곡률 반지름",
+   "definition": "그 자리에서 곡선과 가장 잘 맞는 원의 반지름 1/κ"
+  },
+  {
+   "id": "라디안",
+   "type": "Concept",
+   "label": "라디안",
+   "definition": "반지름 1인 원에서 호의 길이로 잰 각도. 180도 = π"
+  },
+  {
+   "id": "ch03",
+   "type": "Chapter",
+   "label": "3장 팔은 어떻게 펴질까 — 굽힘 파도",
+   "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch03.html"
+  },
+  {
+   "id": "굽힘 파도",
+   "type": "Concept",
+   "label": "굽힘 파도",
+   "definition": "굽은 곳 하나가 팔을 따라 이동하며 팔을 차례로 펴는 동작"
+  },
+  {
+   "id": "진행파",
+   "type": "Concept",
+   "label": "진행파",
+   "definition": "모양이 그대로 일정한 빠르기로 옮겨 가는 것. 자리 = 빠르기 × 시간"
+  },
+  {
+   "id": "자유도 줄이기",
+   "type": "Concept",
+   "label": "자유도 줄이기",
+   "definition": "정할 값 수백 개를 몇 개(여기서는 빠르기 하나)로 묶는 것"
+  },
+  {
+   "id": "ch04",
+   "type": "Chapter",
+   "label": "4장 왜 끝만 돌돌 말릴까 — 굵기의 네제곱",
+   "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch04.html"
+  },
+  {
+   "id": "굽힘 강성",
+   "type": "Concept",
+   "label": "굽힘 강성",
+   "definition": "막대가 휘는 것을 버티는 정도. 둥근 막대는 반지름의 네제곱에 비례"
+  },
+  {
+   "id": "단면 2차 모멘트",
+   "type": "Concept",
+   "label": "단면 2차 모멘트",
+   "definition": "단면이 중심에서 얼마나 멀리 퍼져 있나를 나타내는 값. 원은 πr⁴/4"
+  },
+  {
+   "id": "가늘어지는 팔",
+   "type": "Concept",
+   "label": "가늘어지는 팔",
+   "definition": "끝으로 갈수록 반지름이 줄어드는 모양. 끝이 크게 휨"
+  },
+  {
+   "id": "ch05",
+   "type": "Chapter",
+   "label": "5장 먹이 쪽으로 어떻게 돌릴까 — 비례 제어",
+   "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch05.html"
+  },
+  {
+   "id": "비례 제어",
+   "type": "Concept",
+   "label": "비례 제어",
+   "definition": "목표와의 차이(오차)에 비례해서 고치는 방법. 새 값 = 값 + k × 오차"
+  },
+  {
+   "id": "오차",
+   "type": "Concept",
+   "label": "오차",
+   "definition": "목표 값 − 지금 값"
+  },
+  {
+   "id": "등비수열",
+   "type": "Concept",
+   "label": "등비수열",
+   "definition": "매번 같은 수를 곱해 얻는 수의 줄. 오차는 (1 − k)씩 곱해짐"
+  },
+  {
+   "id": "ch06",
+   "type": "Chapter",
+   "label": "6장 여덟 팔은 어떻게 의논할까 — 분산 제어",
+   "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch06.html"
+  },
+  {
+   "id": "분산 제어",
+   "type": "Concept",
+   "label": "분산 제어",
+   "definition": "중앙 대장 없이 부분들이 이웃과 정보를 주고받아 함께 결정하는 방식"
+  },
+  {
+   "id": "합의 알고리즘",
+   "type": "Concept",
+   "label": "합의 알고리즘",
+   "definition": "이웃과의 차이를 조금씩 줄여 모두의 값을 평균으로 모으는 반복 계산"
+  },
+  {
+   "id": "말초 신경계",
+   "type": "Concept",
+   "label": "말초 신경계",
+   "definition": "뇌 밖에 있는 신경. 문어는 신경의 약 3분의 2가 팔에 있음"
+  },
+  {
+   "id": "ch07",
+   "type": "Chapter",
+   "label": "7장 여덟 팔로 고르게 걸으려면 — 박자 늦추기",
+   "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch07.html"
+  },
+  {
+   "id": "위상차",
+   "type": "Concept",
+   "label": "위상차",
+   "definition": "같은 박자로 움직이는 것들 사이의 늦은 정도(각도)"
+  },
+  {
+   "id": "걸음새",
+   "type": "Concept",
+   "label": "걸음새",
+   "definition": "여러 다리(팔)가 움직이는 순서와 박자"
+  },
+  {
+   "id": "중앙 패턴 발생기",
+   "type": "Concept",
+   "label": "중앙 패턴 발생기",
+   "definition": "박자 신호를 스스로 만들어 다리들의 순서를 정하는 신경 회로(로봇에서는 프로그램)"
+  }
+ ],
+ "edges": [
+  {
+   "from": "ch01",
+   "to": "정기구학",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch01",
+   "to": "누적 각도",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch01",
+   "to": "삼각비",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch02",
+   "to": "곡률",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch02",
+   "to": "곡률 반지름",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch02",
+   "to": "라디안",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch01",
+   "to": "ch02",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "ch03",
+   "to": "굽힘 파도",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch03",
+   "to": "진행파",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch03",
+   "to": "자유도 줄이기",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch02",
+   "to": "ch03",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "ch04",
+   "to": "굽힘 강성",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch04",
+   "to": "단면 2차 모멘트",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch04",
+   "to": "가늘어지는 팔",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch03",
+   "to": "ch04",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "ch05",
+   "to": "비례 제어",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch05",
+   "to": "오차",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch05",
+   "to": "등비수열",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch04",
+   "to": "ch05",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "ch06",
+   "to": "분산 제어",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch06",
+   "to": "합의 알고리즘",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch06",
+   "to": "말초 신경계",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch05",
+   "to": "ch06",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "ch07",
+   "to": "위상차",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch07",
+   "to": "걸음새",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch07",
+   "to": "중앙 패턴 발생기",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch06",
+   "to": "ch07",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "누적 각도",
+   "to": "곡률",
+   "rel": "limitOf"
+  },
+  {
+   "from": "곡률",
+   "to": "굽힘 파도",
+   "rel": "shapes"
+  },
+  {
+   "from": "굽힘 강성",
+   "to": "곡률",
+   "rel": "limits"
+  },
+  {
+   "from": "비례 제어",
+   "to": "굽힘 파도",
+   "rel": "aims"
+  },
+  {
+   "from": "합의 알고리즘",
+   "to": "분산 제어",
+   "rel": "implements"
+  },
+  {
+   "from": "위상차",
+   "to": "걸음새",
+   "rel": "shapes"
+  },
+  {
+   "from": "자유도 줄이기",
+   "to": "분산 제어",
+   "rel": "supports"
+  }
+ ],
+ "bibliography": [
+  {
+   "title": "Organization of octopus arm movements: a model system for studying the control of flexible arms",
+   "note": "Gutfreund, Y. et al. (1996), Journal of Neuroscience 16(22), 7297–7307 — 굽힘 파도"
+  },
+  {
+   "title": "Control of octopus arm extension by a peripheral motor program",
+   "note": "Sumbre, G. et al. (2001), Science 293, 1845–1848 — 잘라 낸 팔의 굽힘 파도"
+  },
+  {
+   "title": "Octopuses use a human-like strategy to control precise point-to-point arm movements",
+   "note": "Sumbre, G. et al. (2005), Nature 433 — 임시 관절로 집어 오기"
+  },
+  {
+   "title": "Dynamic model of the octopus arm. I. Biomechanics of the octopus reaching movement",
+   "note": "Yekutieli, Y. et al. (2005), Journal of Neurophysiology 94(2)"
+  },
+  {
+   "title": "An embodied view of octopus neurobiology",
+   "note": "Hochner, B. (2012), Current Biology 22(20) — 팔에 있는 신경"
+  },
+  {
+   "title": "Arm coordination in octopus crawling involves unique motor control strategies",
+   "note": "Levy, G. et al. (2015), Current Biology 25(9) — 박자 없는 기어가기"
+  },
+  {
+   "title": "Design and Kinematic Modeling of Constant Curvature Continuum Robots: A Review",
+   "note": "Webster, R. J. & Jones, B. A. (2010), IJRR 29(13) — 곡률 일정 모델"
+  },
+  {
+   "title": "Consensus and cooperation in networked multi-agent systems",
+   "note": "Olfati-Saber, R. et al. (2007), Proceedings of the IEEE 95(1) — 합의 알고리즘"
+  },
+  {
+   "title": "Central pattern generators for locomotion control in animals and robots",
+   "note": "Ijspeert, A. J. (2008), Neural Networks 21(4) — 걸음 박자"
+  },
+  {
+   "title": "Three.js UnrealBloomPass",
+   "note": "빛 번짐 구현, MIT License"
+  }
+ ]
+}

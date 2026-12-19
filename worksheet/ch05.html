@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>활동지 5장 · 문어 수학 연구실</title><link rel="icon" href="../img/favicon.svg">
+<style>
+ body { font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif; color:#1b2430; max-width:760px; margin:24px auto; padding:0 18px; line-height:1.7; }
+ h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:22px 0 8px; border-bottom:1px solid #d7dee6; padding-bottom:4px; }
+ .meta { color:#5b6878; font-size:13px; } .name { display:flex; gap:24px; margin:12px 0; font-size:14px; } .name span { flex:1; border-bottom:1px solid #9aa8b6; }
+ table { width:100%; border-collapse:collapse; font-size:14px; } td, th { border:1px solid #c9d3dd; padding:8px; vertical-align:top; height:34px; } th { background:#f3f6f9; text-align:left; }
+ .blank { border-bottom:1px dashed #9aa8b6; min-height:44px; color:#5b6878; font-size:13px; } .formula { font-family:ui-monospace,monospace; background:#fffaf2; border:1px dashed #e7cfa6; padding:8px 10px; border-radius:6px; }
+ .no-print { margin:10px 0; } .teacher { break-before:page; page-break-before:always; }
+ @media print { .no-print { display:none; } body { margin:0 auto; } }
+</style></head><body>
+<div class="no-print"><button onclick="print()">인쇄하기</button> · <a href="../ch05.html">5장 해설로</a></div>
+<div class="meta">문어 수학 연구실 · 활동지</div>
+<h1>5장 먹이 쪽으로 어떻게 돌릴까 — 비례 제어</h1>
+<div class="name"><span>이름: </span><span>날짜: </span></div>
+<p><b>오늘의 목표</b> — 팔을 목표 방향으로 돌릴 때, 남은 차이(오차)의 k배만큼씩 고칩니다. 그러면 오차는 매번 (1 − k)배가 됩니다.</p>
+<h2>1. 식을 말로 풀기</h2>
+<div class="formula">새 각도 = 각도 + k × (목표 − 각도)<br>남은 오차는 매번 (1 − k)배:  오차ₙ = 처음 오차 × (1 − k)ⁿ</div>
+<p class="blank">이 식이 하는 일을 한 문장으로: </p>
+<h2>2. 실험 기록 (해설 페이지 ④ 또는 놀이터에서)</h2>
+<table><tr><th style="width:34%">바꾼 것</th><th>보인 것</th><th style="width:30%">왜 그럴까?</th></tr><tr><td>k를 0.2, 1.0, 1.8로</td><td></td><td></td></tr><tr><td>k를 2.1로</td><td></td><td></td></tr><tr><td>먹이를 반대쪽으로 끌기</td><td></td><td></td></tr></table>
+<h2>3. 확인 질문</h2><ol><li><p>k = 0.2로 고치면 한 번 고칠 때마다 남은 오차는 몇 배가 되나요?</p><ol type="a"><li>0.2배</li><li>0.8배</li><li>1.2배</li></ol><p class="blank">내 답과 이유: </p></li><li><p>k = 1.8로 고치면 팔은 어떻게 움직일까요?</p><ol type="a"><li>목표를 넘었다 돌아왔다 하며 다가간다</li><li>한쪽에서 천천히 다가간다</li><li>점점 멀어진다</li></ol><p class="blank">내 답과 이유: </p></li><li><p>오차가 줄어들려면 k는 어느 범위여야 할까요?</p><ol type="a"><li>0 &lt; k &lt; 2</li><li>0 &lt; k &lt; 1</li><li>k &gt; 2</li></ol><p class="blank">내 답과 이유: </p></li></ol>
+<h2>4. AI 결과 확인 (해설 페이지 ⑦의 프롬프트)</h2>
+<table><tr><th style="width:30%">쓴 AI와 날짜</th><th>기준값 일치 (check_ai.py)</th><th>빼먹은 것·틀린 것</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>
+<div class="teacher"><h2>교사용 답</h2><ol><li>0.8배 — 맞아요. 오차의 20%를 고치니 80%(1 − 0.2 = 0.8)가 남습니다.</li><li>목표를 넘었다 돌아왔다 하며 다가간다 — 맞아요. 1 − k = −0.8이라 오차의 부호가 번갈아 바뀌면서 크기는 줄어듭니다.</li><li>0 &lt; k &lt; 2 — 맞아요. |1 − k| &lt; 1 이면 줄어듭니다. 1 &lt; k &lt; 2는 넘었다 돌아오며 줄어들고, k &gt; 2면 커집니다.</li></ol><p class="meta">숫자는 저장소의 python/ch05_control.py 실행 결과와 같습니다. 글 · 안상선 ((주)M-Robo 대표)</p></div>
+</body></html>

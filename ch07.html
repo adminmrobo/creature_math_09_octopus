@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7장 여덟 팔로 고르게 걸으려면 — 박자 늦추기 · 문어 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="팔마다 미는 박자를 360 ÷ 8 = 45도씩 늦추면, 언제나 3~4개의 팔이 밀고 있어 몸이 고르게 나아갑니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7장 여덟 팔로 고르게 걸으려면 — 박자 늦추기">
+<meta property="og:description" content="팔마다 미는 박자를 360 ÷ 8 = 45도씩 늦추면, 언제나 3~4개의 팔이 밀고 있어 몸이 고르게 나아갑니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_09_octopus/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "여덟 팔로 고르게 걸으려면 — 박자 늦추기", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "문어 수학 연구실"}, "teaches": ["위상차", "걸음새", "중앙 패턴 발생기"], "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch07.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 마디 잇기</a><a href="ch02.html">2 곡률</a><a href="ch03.html">3 굽힘 파도</a><a href="ch04.html">4 굵기의 네제곱</a><a href="ch05.html">5 비례 제어</a><a href="ch06.html">6 분산 제어</a><a href="ch07.html" class=on>7 박자 늦추기</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">문어 수학 연구실 · 7장</div>
+<h1>여덟 팔로 고르게 걸으려면 — 박자 늦추기</h1>
+<figure class="hero"><img src="img/preview_sea.webp" alt="넓은 바닥을 기어 다니는 문어 세 마리." width="1200" height="675"><figcaption>넓은 바닥을 기어 다니는 문어 세 마리.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 팔마다 미는 박자를 360 ÷ 8 = 45도씩 늦추면, 언제나 3~4개의 팔이 밀고 있어 몸이 고르게 나아갑니다.</li><li><b>왜 중요한가:</b> 여덟 팔이 한꺼번에 밀었다 쉬면 몸이 울컥울컥 움직이고 흔들립니다. 박자를 고르게 나누면 미는 힘의 합이 거의 일정합니다.</li><li><b>현장에서는:</b> 여러 다리 로봇, 노 젓기 팀, 자동차 엔진의 실린더 점화 순서, 여러 개의 선풍기 날개가 같은 원리를 씁니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 마디 잇기</span><i>→</i><span class="">2 곡률</span><i>→</i><span class="">3 굽힘 파도</span><i>→</i><span class="">4 굵기의 네제곱</span><i>→</i><span class="">5 비례 제어</span><i>→</i><span class="">6 분산 제어</span><i>→</i><span class="on">7 박자 늦추기</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>하루 씨, 노 젓는 배에 여덟 명이 타요. 모두 같은 박자로 저으면 배는 어떻게 갈까요?</div></div><div class="say "><img src="img/cast/haru.png" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>쭉 나갔다가, 다 같이 노를 들 때 멈칫하고… 울컥울컥 가겠네요.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>맞아요. 오늘은 박자를 조금씩 늦춰서 늘 누군가가 밀고 있게 해 봅니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 팔 하나는 &#x27;밀기 → 들어 올려 되돌아가기&#x27;를 되풀이합니다. 되돌아가는 동안에는 몸을 밀지 못합니다.</p>
+      <p><b>앞 방법의 한계</b> — 여덟 팔이 같은 박자면 반 박자 동안 여덟이 모두 밀고(힘 합 최대 8), 나머지 반 박자는 아무도 밀지 않습니다(0). 몸이 덜컥거리고 미끄러집니다.</p>
+      <p><b>해법</b> — 팔 i의 박자를 i × 45도만큼 늦춥니다: 힘ᵢ = sin(2π t ÷ 박자 − i × 45°). 한 바퀴(360도)를 여덟 팔이 고르게 나눠 가집니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 돌림노래처럼 한 사람씩 조금 늦게 시작하면, 늘 누군가는 노래하고 있습니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/haru.png" alt="하루"><div><b>하루</b> sin에서 45도씩 빼는 게 왜 힘을 고르게 해요?</div></div>
+      <p class="school">학교 수학으로 보면: 사인 함수와 주기, 원을 똑같이 나누기, 벡터의 합</p>
+      <div class="formula">팔 i의 힘 = sin(2π × t ÷ 박자 − i × 45°),  i = 0 ~ 7<br>미는 힘 합 = 양수인 힘만 더하기   ·   여덟 힘을 모두 더하면 언제나 0</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>2π t ÷ 박자</b></td><td>시간이 한 박자 지날 때 한 바퀴(360도) 도는 각도</td></tr><tr><td><b>i × 45°</b></td><td>팔마다 늦춘 각도. 360 ÷ 8 = 45</td></tr><tr><td><b>양수만 더하기</b></td><td>sin이 양수일 때 미는 중, 음수일 때 되돌아가는 중</td></tr><tr><td><b>모두 더하면 0</b></td><td>원 위에 45도 간격으로 놓은 화살표 8개를 이으면 제자리 → 몸이 앞뒤로 흔들리지 않음</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>45도씩 늦춤: 미는 힘 합은 최소 <b>2.414</b>(= 1 + √2), 최대 2.613 — 거의 일정</li><li>그때 미는 팔은 늘 <b>3~4개</b></li><li>모두 같은 박자(늦춤 0도): 미는 힘 합 0 ~ <b>8</b>, 미는 팔 0~8개 → 울컥울컥</li><li>팔 하나가 미는 시간 = 한 박자 2초의 절반 = <b>1.0초</b></li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="하루"><div><b>하루</b> 늘 서너 팔이 밀고 있으니 문어 몸은 거의 같은 빠르기로 미끄러지듯 가요. 박자 하나 바꿨을 뿐인데요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="왼쪽은 45도씩 늦춘 여덟 팔의 미는 힘 합이 2.4에서 2.6 사이로 거의 평평한 그래프, 오른쪽은 같은 박자 팔들의 힘 합이 0과 8 사이를 오가는 그래프">
+<rect width="860" height="300" fill="#fff"/>
+<g transform="translate(40,40)">
+<rect width="360" height="190" fill="#f6f8fb"/>
+<path d="M0 128 Q22 122 45 128 T90 128 T135 128 T180 128 T225 128 T270 128 T315 128 T360 128" fill="none" stroke="#e2577f" stroke-width="4"/>
+<path d="M0 190 Q45 60 90 190 T180 190 T270 190 T360 190" fill="none" stroke="#5b6878" stroke-width="1.5" opacity=".6"/>
+<text x="0" y="214" font-size="14" fill="#1b2430">45도씩 늦춤: 힘 합 2.41 ~ 2.61, 늘 3~4개가 밈</text>
+</g>
+<g transform="translate(460,40)">
+<rect width="360" height="190" fill="#f6f8fb"/>
+<path d="M0 190 Q22 0 45 0 Q67 0 90 190 L180 190 Q202 0 225 0 Q247 0 270 190 L360 190" fill="none" stroke="#e2577f" stroke-width="4"/>
+<text x="0" y="214" font-size="14" fill="#1b2430">모두 같은 박자: 힘 합 0 ↔ 8, 울컥울컥</text>
+</g>
+<text x="40" y="290" font-size="13" fill="#5b6878">빨강 = 미는 힘의 합 (세로 0 ~ 8), 회색 = 팔 하나의 힘</text>
+</svg><figcaption>한 바퀴(360도)를 여덟 팔이 45도씩 나눠 가지면, 미는 힘의 합이 거의 평평해집니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>박자 늦춤을 45도에서 0도로 내려 보세요. 오른쪽 그래프와 속도 막대가 어떻게 되나요?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>모든 팔이 한꺼번에 밀면 힘이 8배니까 가장 빠르겠죠!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>그래? 늦춤을 0으로 하고 그래프를 봐.</div></div><div class="say "><img src="img/cast/haru.png" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>힘이 8까지 갔다가 0으로 떨어져요. 평균은 45도일 때랑 똑같은 2.55인데, 반은 멈춰 있어요.</div></div></div>
+  <div id="anim" data-hint="분홍 팔이 지금 미는 팔, 회색 팔이 되돌아가는 팔입니다. 가운데 몸 크기가 출렁이면 힘이 고르지 않다는 뜻이에요." data-alt="여덟 팔로 고르게 걸으려면 — 박자 늦추기 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?lag=0">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch7.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch7.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="7장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>자동차 4기통 엔진은 실린더 네 개가 1-3-4-2 순서로 박자를 나눠 터집니다. 동시에 터지면 차가 덜컹거립니다. 줄넘기 긴 줄을 여럿이 돌 때도 박자를 나눠 들어갑니다.</p></div><div><h3>현장에서는</h3><p>여섯 다리·여덟 다리 로봇은 다리마다 박자를 늦춰 늘 몇 다리가 땅을 딛게 합니다(중앙 패턴 발생기, CPG). 배의 프로펠러 날개 수, 엔진 점화 순서, 여러 대의 펌프를 번갈아 돌리는 일도 같은 생각입니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>실제 문어는 이렇게 정해진 박자로 걷지 않습니다. 2015년 연구에서 문어는 기어갈 때 그때그때 알맞은 팔을 골라 늘였다 줄이며 밀었고, 일정한 순서나 박자가 없었습니다. 이 장의 45도 규칙은 여러 다리 로봇을 설계할 때 쓰는 방법으로, 문어 봇에 넣은 것입니다.</p><p class="kicker" style="margin:6px 0 0">Levy, G. et al. (2015) Arm coordination in octopus crawling involves unique motor control strategies, Current Biology 25(9) · Ijspeert, A. J. (2008) Central pattern generators for locomotion control in animals and robots, Neural Networks 21(4)</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch07_phase.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>np.sin(2 * np.pi * t / T - ph)</code></td><td>팔마다 늦춘 박자로 힘 계산</td></tr><tr><td><code>np.clip(F, 0, None).sum(1)</code></td><td>양수인 힘(미는 팔)만 더함</td></tr><tr><td><code>(F &gt; 1e-9).sum(1)</code></td><td>지금 미는 팔의 수</td></tr></table>
+    <pre class="code"><code># 7장 여덟 팔의 박자 — 팔마다 박자를 360 ÷ 8 = 45도씩 늦추면, 미는 팔의 수와 힘의 합이 늘 고르다.
+# 실행: python ch07_phase.py  →  ch07_phase.png
+import numpy as np
+import matplotlib.pyplot as plt
+
+N, T = 8, 2.0                                     # 팔 8개, 한 박자 2초
+def forces(t, lag_deg):
+    ph = np.radians(lag_deg) * np.arange(N)
+    return np.sin(2 * np.pi * t / T - ph)
+
+t = np.linspace(0, 4, 801)
+for lag in (45, 0):
+    F = np.array([forces(x, lag) for x in t])
+    push = np.clip(F, 0, None).sum(1)             # 미는 힘(양수)만 더함
+    count = (F &gt; 1e-9).sum(1)
+    print(f&quot;늦춤 {lag}도: 미는 힘 합 최소 {push.min():.3f}, 최대 {push.max():.3f}, 미는 팔 수 {count.min()}~{count.max()}개&quot;)
+print(f&quot;360 ÷ 8 = {360/N:.0f}도, 앞뒤 흔들림(모든 팔 힘의 합) 최대 {np.abs(np.array([forces(x,45) for x in t]).sum(1)).max():.6f}&quot;)
+print(f&quot;한 박자 동안 팔 하나가 미는 시간 = {T/2:.1f}초 (반 박자)&quot;)
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4), dpi=110)
+for ax, lag in ((a1, 45), (a2, 0)):
+    F = np.array([forces(x, lag) for x in t])
+    ax.plot(t, np.clip(F, 0, None).sum(1), color=&quot;#e2577f&quot;, lw=2.5, label=&quot;total push&quot;)
+    ax.plot(t, F[:, 0], color=&quot;#5b6878&quot;, lw=1, label=&quot;arm 1&quot;)
+    ax.set_ylim(-1.2, 8.5); ax.set_xlabel(&quot;time (s)&quot;); ax.legend(fontsize=8)
+a1.set_title(&quot;45 deg apart: push stays smooth&quot;); a2.set_title(&quot;All together: push, stop, push&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch07_phase.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">늦춤 45도: 미는 힘 합 최소 2.414, 최대 2.613, 미는 팔 수 3~4개
+늦춤 0도: 미는 힘 합 최소 0.000, 최대 8.000, 미는 팔 수 0~8개
+360 ÷ 8 = 45도, 앞뒤 흔들림(모든 팔 힘의 합) 최대 0.000000
+한 박자 동안 팔 하나가 미는 시간 = 1.0초 (반 박자)</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_09_octopus/blob/main/python/notebooks/ch07_phase.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch07_phase.webp" alt="여덟 팔로 고르게 걸으려면 — 박자 늦추기 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch07_phase.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 문어 봇 여덟 팔의 &#x27;박자 늦추기&#x27;를 계산하는 코드를 써 줘.
+- 팔 8개, 한 박자 2초. 팔 i의 힘 = sin(2π t / 2 − i × 늦춤), 늦춤은 라디안으로 바꿔 쓴다.
+- t = 0 ~ 4초를 801칸으로 나눠, 늦춤 45도와 0도 각각 &#x27;양수인 힘만 더한 합&#x27;의 최소·최대(소수 셋째)와 미는 팔 수의 최소~최대를 출력한다.
+- 360 ÷ 8과, 45도일 때 여덟 힘을 모두 더한 값의 절댓값 최대(소수 여섯째)를 출력한다.
+- 팔 하나가 한 박자 동안 미는 시간을 출력한다.
+- 그림: 두 경우의 미는 힘 합과 1번 팔의 힘을 나란히. 그래프 글자는 영어로.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>음수 힘까지 더해 &#x27;미는 힘 합&#x27;이 늘 0으로 나오는지 — 양수인 힘만 더해야 2.414 ~ 2.613이 나옵니다.</li><li>늦춤 45를 라디안으로 바꾸지 않고 sin 안에 그대로 넣는지 — 최소·최대가 엉뚱하게 흩어지면 의심하세요.</li><li>팔 번호를 1~8로 잡아 모든 팔이 45도씩 밀려도 결과는 같지만, 팔 수를 7로 잘못 세지 않았는지(360 ÷ 7) 확인하세요.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch07 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. 360 ÷ 8 = 45도씩 늦추면 늘 3~4개가 밉니다." data-wrong="한 바퀴 360도를 팔 8개에 똑같이 나눠 보세요."><b>질문 1. 팔 여덟 개가 한 바퀴(360도)를 고르게 나누려면 팔마다 몇 도씩 늦춰야 할까요?</b><div class="opts"><button class="opt" data-ok="0">8도</button><button class="opt" data-ok="1">45도</button><button class="opt" data-ok="0">90도</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 반 박자는 모두 밀고(8), 반 박자는 아무도 밀지 않습니다(0)." data-wrong="모든 팔이 동시에 밀고 동시에 쉬면 어떻게 될까요?"><b>질문 2. 여덟 팔을 같은 박자로 움직이면 미는 힘의 합은?</b><div class="opts"><button class="opt" data-ok="0">늘 2.5 근처</button><button class="opt" data-ok="1">0과 8 사이를 오간다</button><button class="opt" data-ok="0">늘 8</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 원 위에 45도 간격의 화살표 8개는 더하면 제자리라, 몸이 앞뒤로 흔들리지 않습니다." data-wrong="45도 간격 화살표 8개를 꼬리에 머리를 이어 보세요."><b>질문 3. 45도씩 늦춘 여덟 팔의 힘(음수 포함)을 모두 더하면?</b><div class="opts"><button class="opt" data-ok="1">늘 0</button><button class="opt" data-ok="0">늘 8</button><button class="opt" data-ok="0">늘 2.414</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch07.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>일곱 장을 모두 지나왔습니다. 마디 잇기로 팔 끝을, 곡률로 휘어진 정도를, 굽힘 파도로 뻗기를, 굵기의 네제곱으로 말린 끝을, 비례 제어로 겨누기를, 분산 제어로 여덟 팔의 의논을, 박자 늦추기로 고른 걸음을 만들었습니다. 이제 연습장에서 직접 문제를 풀어 보세요.</div></div></div>
+</section>
+
+<section class="step" id="more"><h2>더 깊이 — 같이 읽으면 좋은 연구실 해설</h2><ul><li><a href="https://adminmrobo.github.io/neural_network_atlas/">신경망 구조 도감 · 초파리 로봇 대전</a> — 몸 곳곳에 퍼진 신경과 중앙 뇌의 역할 나누기 <span class="kicker">(<a href="https://ahnboat.xyz/#/lab-server/rack02/deep-learning-models/deep-learning-a-to-z">ahnboat.xyz 서가</a>)</span></li><li><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/">딥러닝 A to Z · 초파리 특별편</a> — 작은 뇌가 박자를 만드는 방법 <span class="kicker">(<a href="https://ahnboat.xyz/#/lab-server/rack02/neuroscience/fruit-fly-special">ahnboat.xyz 서가</a>)</span></li><li><a href="https://adminmrobo.github.io/haru_3d_reinforcement_learning_01_lab/">하루의 실험실 EP.10 : 정답 대신 꿀 한 방울 — 강화학습 다섯 장면</a> — 걸음새를 보상으로 다듬는 또 다른 길 <span class="kicker">(<a href="https://ahnboat.xyz/#/lab-server/rack08/robotics-rl/ai-robotics">ahnboat.xyz 서가</a>)</span></li></ul><p class="kicker">adminmrobo.github.io의 다른 해설과, 같은 해설이 꽂힌 ahnboat.xyz 연구실 서가입니다.</p></section>
+
+<div class="pager"><a href="ch06.html"><small>← 앞 장</small>6장 분산 제어</a><a class="next" href="practice/"><small>마지막 장 →</small>실전 연습장</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>위상차</dt><dd>같은 박자로 움직이는 것들 사이의 늦은 정도(각도)</dd><dt>걸음새</dt><dd>여러 다리(팔)가 움직이는 순서와 박자</dd><dt>중앙 패턴 발생기</dt><dd>박자 신호를 스스로 만들어 다리들의 순서를 정하는 신경 회로(로봇에서는 프로그램)</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/octopus-core.js">octopus-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch07.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

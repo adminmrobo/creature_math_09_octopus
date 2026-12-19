@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>활동지 2장 · 문어 수학 연구실</title><link rel="icon" href="../img/favicon.svg">
+<style>
+ body { font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif; color:#1b2430; max-width:760px; margin:24px auto; padding:0 18px; line-height:1.7; }
+ h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:22px 0 8px; border-bottom:1px solid #d7dee6; padding-bottom:4px; }
+ .meta { color:#5b6878; font-size:13px; } .name { display:flex; gap:24px; margin:12px 0; font-size:14px; } .name span { flex:1; border-bottom:1px solid #9aa8b6; }
+ table { width:100%; border-collapse:collapse; font-size:14px; } td, th { border:1px solid #c9d3dd; padding:8px; vertical-align:top; height:34px; } th { background:#f3f6f9; text-align:left; }
+ .blank { border-bottom:1px dashed #9aa8b6; min-height:44px; color:#5b6878; font-size:13px; } .formula { font-family:ui-monospace,monospace; background:#fffaf2; border:1px dashed #e7cfa6; padding:8px 10px; border-radius:6px; }
+ .no-print { margin:10px 0; } .teacher { break-before:page; page-break-before:always; }
+ @media print { .no-print { display:none; } body { margin:0 auto; } }
+</style></head><body>
+<div class="no-print"><button onclick="print()">인쇄하기</button> · <a href="../ch02.html">2장 해설로</a></div>
+<div class="meta">문어 수학 연구실 · 활동지</div>
+<h1>2장 얼마나 휘었을까 — 곡률</h1>
+<div class="name"><span>이름: </span><span>날짜: </span></div>
+<p><b>오늘의 목표</b> — &#x27;얼마나 휘었나&#x27;를 길이 1만큼 갈 때 방향이 바뀌는 양, 곡률 κ로 나타냅니다.</p>
+<h2>1. 식을 말로 풀기</h2>
+<div class="formula">곡률 κ = 꺾인 각도(라디안) ÷ 길이,   반지름 R = 1 ÷ κ<br>곡률이 일정한 팔(길이 L)의 끝 = ( sin(κL) ÷ κ,  (1 − cos(κL)) ÷ κ )</div>
+<p class="blank">이 식이 하는 일을 한 문장으로: </p>
+<h2>2. 실험 기록 (해설 페이지 ④ 또는 놀이터에서)</h2>
+<table><tr><th style="width:34%">바꾼 것</th><th>보인 것</th><th style="width:30%">왜 그럴까?</th></tr><tr><td>곡률을 1.57, 3.14, 6.28로</td><td></td><td></td></tr><tr><td>곡률을 음수로</td><td></td><td></td></tr><tr><td>&#x27;1장의 마디 팔&#x27; 겹쳐 보기</td><td></td><td></td></tr></table>
+<h2>3. 확인 질문</h2><ol><li><p>곡률 κ = π/2 ≈ 1.571인 팔의 반지름은?</p><ol type="a"><li>1.571</li><li>0.637</li><li>90</li></ol><p class="blank">내 답과 이유: </p></li><li><p>곡률이 2π인 길이 1 팔의 끝은 어디일까요?</p><ol type="a"><li>(1, 0)</li><li>밑동 (0, 0)</li><li>(0, 1)</li></ol><p class="blank">내 답과 이유: </p></li><li><p>마디 수를 5, 10, 100개로 늘리면 원호 끝과의 차이는?</p><ol type="a"><li>0.142 → 0.071 → 0.007로 줄어든다</li><li>늘 같다</li><li>커진다</li></ol><p class="blank">내 답과 이유: </p></li></ol>
+<h2>4. AI 결과 확인 (해설 페이지 ⑦의 프롬프트)</h2>
+<table><tr><th style="width:30%">쓴 AI와 날짜</th><th>기준값 일치 (check_ai.py)</th><th>빼먹은 것·틀린 것</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>
+<div class="teacher"><h2>교사용 답</h2><ol><li>0.637 — 맞아요. R = 1 ÷ κ = 1 ÷ 1.571 = 0.637입니다.</li><li>밑동 (0, 0) — 맞아요. 2π라디안은 한 바퀴라, 반지름 0.159인 원을 한 바퀴 돌아 제자리로 옵니다.</li><li>0.142 → 0.071 → 0.007로 줄어든다 — 맞아요. 마디를 잘게 나눌수록 곡률로 구한 원호에 가까워집니다.</li></ol><p class="meta">숫자는 저장소의 python/ch02_curvature.py 실행 결과와 같습니다. 글 · 안상선 ((주)M-Robo 대표)</p></div>
+</body></html>

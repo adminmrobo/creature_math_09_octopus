@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마지막 장 · 실전 연습장 · 문어 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="로봇 팔 공방, 수족관 관리실, 탐사 로봇 기지 — 문어 수학을 가상 사업장에서 직접 운영해 보는 연습장">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="실전 연습장 · 문어 수학 연구실">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_09_octopus/img/og_cover.jpg">
+<link rel="icon" href="../img/favicon.svg">
+<link rel="stylesheet" href="../css/lab.css">
+<style>
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0 6px; }
+  .tabs a { text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:7px 14px; color:var(--ink); font-size:14px; }
+  .tabs a.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .sit { border:1px solid var(--line); background:var(--soft); border-radius:14px; padding:16px 18px; margin:16px 0; }
+  .sit h2 { margin:0 0 6px; font-size:19px; }
+  .ctlgrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
+  @media (max-width:760px){ .ctlgrid { grid-template-columns:1fr; } }
+  .ctlbox { border-radius:14px; padding:14px 16px; min-width:0; }
+  .ctlbox.env { background:#eef8f2; border:1px solid #cfe9da; }
+  .ctlbox.dec { background:#eef5fb; border:1px solid #d5e5f3; }
+  .ctlbox h3 { font-size:14px; margin:0 0 4px; }
+  .ctlbox label { display:flex; justify-content:space-between; font-size:13.5px; margin-top:8px; }
+  .ctlbox label .v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .ctlbox.env label .v { color:var(--ok); }
+  .ctlbox input[type=range] { width:100%; }
+  .ctlbox.env input { accent-color:var(--ok); } .ctlbox.dec input { accent-color:var(--accent); }
+  .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:14px 0; }
+  @media (max-width:760px){ .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .card { border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0; }
+  .card small { display:block; color:var(--sub); font-size:12px; line-height:1.4; }
+  .card b { font-size:20px; font-family:ui-monospace,monospace; }
+  .card.good { border-color:#bfe3cf; background:#f2faf5; } .card.good b { color:var(--ok); }
+  .card.bad { border-color:#f3d6de; background:#fdf6f8; } .card.bad b { color:#c2416b; }
+  .graphs { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:760px){ .graphs { grid-template-columns:1fr; } }
+  .graphs figure { margin:0; border:1px solid var(--line); border-radius:12px; padding:10px; min-width:0; }
+  .graphs svg { width:100%; height:auto; display:block; }
+  .graphs figcaption { font-size:12.5px; color:var(--sub); margin-top:4px; }
+  .missions { list-style:none; padding:0; margin:10px 0; }
+  .missions li { border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; display:flex; gap:10px; align-items:flex-start; }
+  .missions li .st { flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:13px; border:2px solid var(--line); color:var(--sub); }
+  .missions li.pass { border-color:#bfe3cf; background:#f2faf5; }
+  .missions li.pass .st { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .missions li small { display:block; color:var(--sub); font-size:12.5px; }
+  .back { font-size:14px; }
+  .wrapup { border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-top:56px; }
+</style>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록">
+  <a href="../index.html">처음</a><a href="../ch01.html">1 마디 잇기</a><a href="../ch02.html">2 곡률</a><a href="../ch03.html">3 굽힘 파도</a><a href="../ch04.html">4 굵기의 네제곱</a><a href="../ch05.html">5 비례 제어</a><a href="../ch06.html">6 분산 제어</a><a href="../ch07.html">7 박자 늦추기</a><a class="on" href="./">마지막 장 연습장</a><a href="../playground.html">놀이터</a>
+</nav>
+<div class="kicker">문어 수학 연구실 · 마지막 장</div>
+<h1>실전 연습장 — 문어 수학으로 사업장 운영해 보기</h1>
+<p class="lead">배운 계산을 가상 사업장 세 곳에서 직접 써 봅니다. 초록 상자는 바꿀 수 없는 <b>환경 조건</b>, 파랑 상자는 내가 정하는 <b>결정</b>입니다. 미션은 직접 값을 움직인 뒤에만 판정합니다.</p>
+
+<div class="tabs" role="tablist">
+  <a href="#grip" data-tab="grip">① 로봇 팔 공방</a>
+  <a href="#tank" data-tab="tank">② 수족관 관리실</a>
+  <a href="#rover" data-tab="rover">③ 탐사 로봇 기지</a>
+</div>
+
+<div id="scene"></div>
+
+<div class="wrapup">
+  <h2>세 장면이 함께 묻는 것</h2>
+  <p>세 곳 모두 "좋아 보이는 쪽으로 끝까지 밀면 다른 쪽에서 문제가 생긴다"는 것을 확인했습니다. 공방에서는 끝을 더 가늘게 하면 잘 감지만 끝이 꺾임 한도를 넘었고, 수족관에서는 세게 고칠수록 빨라지다가 어느 순간 팔이 덜덜 떨었으며, 탐사 로봇은 이웃과 너무 세게 맞추면 오히려 의견이 뒤집히고 박자를 모두 맞추면 울컥울컥 미끄러졌습니다. 환경이 바뀌어도 결론이 유지되는지 확인하는 습관이 AI가 낸 숫자를 판단할 때도 그대로 쓰입니다.</p>
+  <p class="relax">이 연습장의 숫자는 교육용 예시입니다. 실제 로봇 설계, 수족관 운영, 탐사 장비 판단의 권고가 아닙니다. 모형은 각 장에서 밝힌 대로 단순하게 만들었습니다(굵기의 네제곱만으로 정한 휘기 쉬움, 명령대로 곧장 움직이는 팔, 고리로 이어진 이웃 합의, 사인 모양 미는 힘).</p>
+</div>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 기록은 이 탭에만 남고 저장하지 않습니다.</footer>
+</main>
+
+<script type="module">
+const CAST = { doctor: ['박사', '../img/cast/doctor.png', 'doctor'], bot: ['주판봇', '../img/cast/jupanbot.png', 'bot'], fly: ['초파리', '../img/cast/fruitfly.png', 'fly'],
+  haru: ['하루', '../img/cast/haru.png', ''], sia: ['시아', '../img/cast/sia.png', ''], moa: ['모아', '../img/cast/moa.png', ''] };
+const f = (x, d = 2) => (Math.abs(x) < 1e-9 ? 0 : x).toFixed(d);
+const big = x => x >= 1e6 ? (x / 1e6).toFixed(2) + '백만' : Math.round(x).toLocaleString();
+
+// ── 작은 SVG 선 그래프 ───────────────────────────────────
+function chart({ w = 420, h = 240, xs, series, xmin, xmax, ymin, ymax, marks = [], vlines = [], bands = [], xlabel = '', ylabel = '', zero = false }) {
+  const L = 44, R = 12, T = 14, B = 34, X = x => L + (x - xmin) / (xmax - xmin) * (w - L - R), Y = y => T + (1 - (y - ymin) / (ymax - ymin)) * (h - T - B);
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${ylabel} 그래프"><rect width="${w}" height="${h}" fill="#fff"/>`;
+  for (const b of bands) s += `<rect x="${X(b[0])}" y="${T}" width="${Math.max(0, X(b[1]) - X(b[0]))}" height="${h - T - B}" fill="${b[2] || '#2e9d6a'}" opacity=".12"/>`;
+  s += `<line x1="${L}" y1="${h - B}" x2="${w - R}" y2="${h - B}" stroke="#c9d3dd"/><line x1="${L}" y1="${T}" x2="${L}" y2="${h - B}" stroke="#c9d3dd"/>`;
+  if (zero && ymin < 0 && ymax > 0) s += `<line x1="${L}" y1="${Y(0)}" x2="${w - R}" y2="${Y(0)}" stroke="#9bb7cc" stroke-dasharray="4 4"/>`;
+  for (const v of vlines) s += `<line x1="${X(v.x)}" y1="${T}" x2="${X(v.x)}" y2="${h - B}" stroke="${v.c}" stroke-dasharray="5 4"/><text x="${X(v.x) + 4}" y="${T + 12}" font-size="11" fill="${v.c}">${v.t}</text>`;
+  for (const sr of series) s += `<polyline fill="none" stroke="${sr.c}" stroke-width="2.2" points="${xs.map((x, i) => `${X(x).toFixed(1)},${Y(Math.max(ymin, Math.min(ymax, sr.y[i]))).toFixed(1)}`).join(' ')}"/>`;
+  for (const m of marks) s += `<circle cx="${X(m.x)}" cy="${Y(Math.max(ymin, Math.min(ymax, m.y)))}" r="${m.r || 6}" fill="${m.c}" stroke="#fff" stroke-width="2"/>${m.t ? `<text x="${X(m.x) > w - 90 ? X(m.x) - 8 : X(m.x) + 8}" y="${Y(Math.max(ymin, Math.min(ymax, m.y))) - 8}" font-size="11.5" fill="${m.c}" text-anchor="${X(m.x) > w - 90 ? 'end' : 'start'}">${m.t}</text>` : ''}`;
+  s += `<text x="${w - R}" y="${h - 8}" font-size="11.5" fill="#5b6878" text-anchor="end">${xlabel}</text><text x="${L}" y="${T - 2}" font-size="11.5" fill="#5b6878">${ylabel}</text>`;
+  s += `<text x="${L - 6}" y="${Y(ymax) + 10}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymax, 2)}</text><text x="${L - 6}" y="${Y(ymin)}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymin, 2)}</text>`;
+  s += `<text x="${L}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3">${f(xmin, 2)}</text><text x="${w - R}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(xmax, 2)}</text>`;
+  return s + '</svg>';
+}
+
+// ── 장면 ① 로봇 팔 공방 (4장·2장·1장) ──────────────────────
+const WRAP = 150, BASEMAX = 1.5;
+function gripCalc(v) {
+  const n = 600, L = v.L, ds = L / n, kap = [];
+  for (let i = 0; i < n; i++) { const s = (i + 0.5) * ds; kap.push(v.k0 / Math.pow(1 - v.tp * s / L, 4)); }
+  let wrap = 0; kap.forEach((k, i) => { if ((i + 0.5) * ds >= 0.6 * L) wrap += k * ds; });
+  const base = v.k0 / Math.pow(1 - v.tp * 0.2, 4), kmax = Math.max(...kap), klim = 3 / v.rho;
+  return { kap, wrap: wrap * 180 / Math.PI, base, kmax, klim, ok: wrap * 180 / Math.PI >= WRAP && base <= BASEMAX && kmax <= klim };
+}
+const GRIP = {
+  id: 'grip', title: '① 로봇 팔 공방', learn: [['../ch04.html', '4장 굵기의 네제곱'], ['../ch02.html', '2장 곡률'], ['../ch01.html', '1장 마디 잇기']],
+  situation: `물류 회사가 문어를 닮은 부드러운 로봇 팔로 둥근 병을 감아 들려고 합니다. 팔은 곧게 뻗어 다가간 뒤(밑동 20% 자리 곡률 ${BASEMAX} 이하), 끝 40%로 병을 ${WRAP}도 이상 감아야 합니다. 그런데 끝이 병보다 훨씬 작게 말리면(곡률이 3 ÷ 병 반지름을 넘으면) 재료가 접혀 찢어집니다. 끝 가늘기와 밑동 곡률(공기 압력)을 정해 주세요.`,
+  env: [{ k: 'rho', label: '병 반지름', min: 0.1, max: 0.4, step: 0.005, v: 0.25, d: 3 },
+        { k: 'L', label: '팔 길이', min: 1.0, max: 1.6, step: 0.05, v: 1.2, d: 2 }],
+  dec: [{ k: 'tp', label: '끝 가늘기 (끝 굵기 = 1 − 이 값)', min: 0, max: 0.8, step: 0.01, v: 0.2, d: 2 },
+        { k: 'k0', label: '밑동 곡률 (공기 압력)', min: 0.05, max: 1.5, step: 0.01, v: 0.4, d: 2 }],
+  compute(v) {
+    const r = gripCalc(v), n = r.kap.length;
+    // 구조 그림: 팔 모양 (곡률을 쌓아서)
+    const W = 420, H = 240, S = 120 / v.L * 1.2, x0 = 40, y0 = 180;
+    let th = 0, x = x0, y = y0, path = `M${x0} ${y0}`;
+    const ds = v.L / n;
+    for (let i = 0; i < n; i++) { th += r.kap[i] * ds; x += ds * Math.cos(th) * S; y -= ds * Math.sin(th) * S; if (i % 4 === 0) path += ` L${x.toFixed(1)} ${y.toFixed(1)}`; }
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="로봇 팔 모양"><rect width="${W}" height="${H}" fill="#fff"/>`;
+    svg += `<circle cx="${(x0 + 0.62 * v.L * S).toFixed(1)}" cy="${(y0 - v.rho * S).toFixed(1)}" r="${(v.rho * S).toFixed(1)}" fill="#eef5fb" stroke="#2f7fb8" stroke-dasharray="4 3"/>`;
+    svg += `<path d="${path}" fill="none" stroke="#e2577f" stroke-width="5" stroke-linecap="round"/><text x="250" y="30" font-size="12" fill="#2f7fb8">파랑 점선 = 병 (반지름 ${f(v.rho, 3)})</text><text x="250" y="50" font-size="12" fill="#e2577f">빨강 = 팔</text></svg>`;
+    const xs = [], ys = [], lim = []; for (let i = 0; i < n; i += 10) { xs.push((i + 0.5) / n); ys.push(Math.log10(r.kap[i])); lim.push(Math.log10(r.klim)); }
+    return {
+      res: r,
+      cards: [
+        { l: `끝 40%로 감는 각도 (${WRAP}도 이상)`, v: f(r.wrap, 0) + '도', good: r.wrap >= WRAP },
+        { l: `밑동 20% 곡률 (${BASEMAX} 이하)`, v: f(r.base, 2), good: r.base <= BASEMAX },
+        { l: `가장 큰 곡률 (한도 ${f(r.klim, 1)})`, v: f(r.kmax, 1), good: r.kmax <= r.klim },
+        { l: '끝은 밑동보다 몇 배 잘 휨 (1 ÷ r⁴)', v: f(1 / Math.pow(1 - v.tp, 4), 1) + '배', good: r.ok },
+      ],
+      g1: svg, g1c: '구조: 곡률을 쌓아 만든 팔 모양(1·2장). 끝이 가늘수록 끝만 돌돌 말립니다(4장).',
+      g2: chart({ xs, series: [{ c: '#e0952f', y: ys }, { c: '#e2577f', y: lim }], xmin: 0, xmax: 1, ymin: -1.5, ymax: 2, bands: [[0.6, 1, '#2e9d6a']], vlines: [{ x: 0.2, c: '#2f7fb8', t: '밑동 20%' }],
+        xlabel: '팔 위의 자리 (0 밑동 → 1 끝)', ylabel: 'log₁₀ 곡률 · 분홍 = 찢어지는 한도' }),
+      g2c: `성과: 자리마다 곡률(주황). 초록 구간(끝 40%)의 곡률을 모두 더한 값이 감는 각도입니다. 곡률 = ${f(v.k0, 2)} ÷ (1 − ${f(v.tp, 2)} × 자리)⁴.`,
+      talk: [
+        ['doctor', r.ok ? `밑동은 곧고(${f(r.base, 2)}), 끝으로 ${f(r.wrap, 0)}도를 감고, 가장 큰 곡률 ${f(r.kmax, 1)}도 한도 안이에요.` : r.kmax > r.klim ? `끝 곡률 ${f(r.kmax, 1)}이 한도 ${f(r.klim, 1)}을 넘어 재료가 접혀요. 끝 굵기가 조금만 줄어도 네제곱으로 커진다는 걸 기억하세요.` : r.base > BASEMAX ? `밑동이 ${f(r.base, 2)}로 휘어 병까지 곧게 못 가요. 압력을 줄이고 끝을 가늘게 해 보세요.` : `감는 각도가 ${f(r.wrap, 0)}도뿐이라 병이 빠져요. 끝 쪽만 더 휘게 하려면 무엇을 바꿀까요?`],
+        ['haru', `보고합니다. 끝 굵기 ${f(1 - v.tp, 2)}이면 끝은 밑동보다 1 ÷ ${f(1 - v.tp, 2)}⁴ = ${f(1 / Math.pow(1 - v.tp, 4), 1)}배 잘 휩니다.`],
+        ['fly', r.ok ? '잘 감네. 근데 압력을 1.5배로 올리면 더 꽉 잡지 않을까? 해 봐.' : '압력을 끝까지 올리면 잘 감기잖아. 1.5로 해 봐.'],
+        ['bot', r.kmax > r.klim ? '많이 감을수록 좋습니다! 찢어짐은 운입니다!' : '끝을 0.8까지 가늘게 하면 완벽하게 감깁니다!'],
+      ],
+    };
+  },
+  missions: [
+    { t: '곧게 다가가 꽉 감기', s: `감는 각도 ${WRAP}도 이상, 밑동 곡률 ${BASEMAX} 이하, 가장 큰 곡률이 한도 이하`, check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v, kmax: r.kmax }; return r.ok; } },
+    { t: '함정 관찰: 압력을 올리면 끝이 먼저 찢어진다', s: '맞춘 뒤 끝 가늘기는 그대로 두고 압력만 1.5배 이상 올려, 가장 큰 곡률이 한도를 넘는 것 보기',
+      check: (v, r, st) => !!st.m1 && v.tp === st.m1.tp && v.rho === st.m1.rho && v.L === st.m1.L && v.k0 >= 1.5 * st.m1.k0 - 1e-9 && r.kmax > r.klim },
+    { t: '조건이 바뀌어도: 다른 병으로 다시', s: '병 반지름을 처음 맞출 때의 0.6배 이하(또는 1.4배 이상)로 바꾸고 다시 세 조건 지키기 (팔 길이도 바꿔도 됨)',
+      check: (v, r, st) => !!st.m1 && (v.rho <= 0.6 * st.m1.rho + 1e-9 || v.rho >= 1.4 * st.m1.rho - 1e-9) && r.ok },
+  ],
+};
+
+// ── 장면 ② 수족관 관리실 (5장·3장) ────────────────────────
+const ERRMAX = 2, OVERMAX = 15, TARGET_DEG = 60, STEP_T = 0.1;
+function tankCalc(v) {
+  let a = 0, hist = [0], peak = 0, settle = -1;
+  for (let n = 1; n <= 200; n++) {
+    a = a + v.k * (TARGET_DEG - a) - v.d;                       // 물살이 매번 d도씩 밀어냄
+    if (!isFinite(a) || Math.abs(a) > 1e6) { a = Math.sign(a || 1) * 1e6; }
+    hist.push(a); peak = Math.max(peak, a);
+  }
+  const ss = -v.d / v.k, final = TARGET_DEG + ss;               // 버티는 자리: 오차 = d ÷ k
+  const stable = Math.abs(1 - v.k) < 1;
+  for (let n = 0; n < hist.length; n++) { if (hist.slice(n).every(x => Math.abs(x - final) <= 0.05 * TARGET_DEG)) { settle = n; break; } }
+  const over = stable ? Math.max(0, (peak - final) / TARGET_DEG * 100) : Infinity;
+  const reach = v.L / v.v, total = (settle < 0 ? Infinity : settle * STEP_T) + reach;
+  return { hist, ss: Math.abs(ss), over, settle, stable, reach, total, final,
+    ok: stable && Math.abs(ss) <= ERRMAX && over <= OVERMAX && total <= v.win && v.v <= 1.2 };
+}
+const TANK = {
+  id: 'tank', title: '② 수족관 관리실', learn: [['../ch05.html', '5장 비례 제어'], ['../ch03.html', '3장 굽힘 파도']],
+  situation: `수족관이 문어 팔 모양 먹이 로봇을 들였습니다. 0.1초마다 팔 방향을 고치며(비례 제어) 먹이 구멍(${TARGET_DEG}도)을 겨누고, 다 겨눈 뒤 굽힘 파도로 팔을 폅니다. 물살이 0.1초마다 팔을 조금씩 밀어냅니다. 남은 오차 ${ERRMAX}도 이하, 넘침 ${OVERMAX}% 이하, 겨누기 + 펴기를 물고기가 기다리는 시간 안에 끝내야 합니다. 굽힘 파도가 1초에 팔 길이 1.2배보다 빠르면 물살이 일어 물고기가 놀랍니다.`,
+  env: [{ k: 'd', label: '물살이 0.1초마다 미는 각도 (도)', min: 0, max: 4, step: 0.05, v: 1.5, d: 2 },
+        { k: 'win', label: '물고기가 기다리는 시간 (초)', min: 2, max: 6, step: 0.1, v: 3.5, d: 1 }],
+  dec: [{ k: 'k', label: '고치는 몫 k', min: 0.05, max: 2.3, step: 0.01, v: 0.2, d: 2 },
+        { k: 'v', label: '굽힘 파도 빠르기 (1초에 팔 길이의 몇 배)', min: 0.2, max: 2, step: 0.05, v: 0.5, d: 2 }],
+  compute(v) {
+    v.L = 1;
+    const r = tankCalc(v);
+    const xs = r.hist.slice(0, 41).map((_, i) => i * STEP_T);
+    const ks = [], es = []; for (let k = 0.05; k <= 2.3; k += 0.05) { ks.push(k); es.push(Math.min(20, v.d / k)); }
+    return {
+      res: r,
+      cards: [
+        { l: `남은 오차 = 물살 ÷ k (${ERRMAX}도 이하)`, v: r.stable ? f(r.ss, 2) + '도' : '떨림', good: r.stable && r.ss <= ERRMAX },
+        { l: `넘침 (${OVERMAX}% 이하)`, v: r.stable ? f(r.over, 0) + '%' : '∞', good: r.over <= OVERMAX },
+        { l: `겨누기 + 펴기 (${f(v.win, 1)}초 이하)`, v: isFinite(r.total) ? f(r.total, 1) + '초' : '끝나지 않음', good: r.total <= v.win },
+        { l: '굽힘 파도 빠르기 (1.2 이하)', v: f(v.v, 2), good: v.v <= 1.2 },
+      ],
+      g1: chart({ xs, series: [{ c: '#2f7fb8', y: r.hist.slice(0, 41) }, { c: '#2e9d6a', y: xs.map(() => TARGET_DEG) }], xmin: 0, xmax: 4, ymin: -20, ymax: 120, zero: true,
+        vlines: r.settle >= 0 && r.settle <= 40 ? [{ x: r.settle * STEP_T, c: '#e0952f', t: '겨누기 끝' }] : [], xlabel: '시간 (초)', ylabel: '팔 방향 (도) · 초록 = 먹이 구멍' }),
+      g1c: `구조: 0.1초마다 새 각도 = 각도 + k × (목표 − 각도) − 물살. 오차는 (1 − k) = ${f(1 - v.k, 2)}배씩 곱해집니다.`,
+      g2: chart({ xs: ks, series: [{ c: '#e0952f', y: es }], xmin: 0.05, xmax: 2.3, ymin: 0, ymax: 20, bands: [[1, 2, '#e2577f'], [2, 2.3, '#c2416b']],
+        marks: [{ x: v.k, y: Math.min(20, v.d / v.k), c: '#e2577f', t: '내 선택' }], xlabel: '고치는 몫 k', ylabel: '남은 오차 (도) · 분홍 구간 = 넘침, 진분홍 = 떨림' }),
+      g2c: `성과: 물살이 늘 밀면 오차가 끝까지 ${f(v.d, 2)} ÷ k만큼 남습니다. k를 키우면 줄지만 1을 넘으면 넘치고, 2를 넘으면 떱니다.`,
+      talk: [
+        ['doctor', r.ok ? `오차 ${f(r.ss, 2)}도, 넘침 ${f(r.over, 0)}%, ${f(r.total, 1)}초 만에 먹이를 줬어요.` : !r.stable ? `k = ${f(v.k, 2)}이면 1 − k = ${f(1 - v.k, 2)}, 크기가 1을 넘어 팔이 점점 크게 떨어요.` : r.ss > ERRMAX ? `물살 때문에 ${f(r.ss, 2)}도가 남아요. 남는 오차 = 물살 ÷ k예요.` : r.over > OVERMAX ? `먹이 구멍을 ${f(r.over, 0)}% 지나쳤다 돌아와요. k가 1을 넘었는지 보세요.` : v.v > 1.2 ? '굽힘 파도가 너무 빨라 물살이 일어요.' : `${f(r.total, 1)}초라 물고기가 기다리다 가 버려요. 펴기 시간 = 1 ÷ 빠르기예요.`],
+        ['sia', `보고합니다. 겨누기 ${r.settle >= 0 ? f(r.settle * STEP_T, 1) + '초' : '끝나지 않음'} + 펴기 1 ÷ ${f(v.v, 2)} = ${f(r.reach, 2)}초입니다.`],
+        ['fly', r.ok ? '물살이 두 배가 되면? 그래도 될까? 물살을 올려 봐.' : 'k를 끝까지 올리면 오차가 0이 되잖아. 2.3으로 해 봐.'],
+        ['bot', !r.stable ? '떨림은 열정의 표시입니다! 더 세게 고칩시다!' : '굽힘 파도를 2로 올리면 순식간입니다!'],
+      ],
+    };
+  },
+  missions: [
+    { t: '물살을 이기고 제때 먹이 주기', s: `오차 ${ERRMAX}도 이하, 넘침 ${OVERMAX}% 이하, 시간 안, 굽힘 파도 1.2 이하`, check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: '함정 관찰: 세게 고치면 넘친다', s: '맞춘 뒤 k만 1.2 이상으로 올려 넘침이 15%를 넘는 것 보기',
+      check: (v, r, st) => !!st.m1 && v.d === st.m1.d && v.k >= 1.2 && r.over > OVERMAX },
+    { t: '조건이 바뀌어도: 물살이 거세진 날', s: '물살을 처음 맞출 때의 1.5배 이상(0이었다면 1도 이상)으로 바꾸고 다시 네 조건 지키기',
+      check: (v, r, st) => !!st.m1 && v.d >= Math.max(1, 1.5 * st.m1.d) - 1e-9 && r.ok },
+  ],
+};
+
+// ── 장면 ③ 탐사 로봇 기지 (7장·6장) ────────────────────────
+const RIPMAX = 15, MINLEG = 3, ROUNDMAX = 40;
+function roverCalc(v) {
+  const N = v.N | 0, lag = v.lag * Math.PI / 180;
+  let mn = 1e9, mx = -1e9, sum = 0, cmin = 99;
+  const M = 720;
+  for (let j = 0; j < M; j++) {
+    const t = (j + 0.5) / M; let p = 0, c = 0;
+    for (let i = 0; i < N; i++) { const fz = Math.sin(2 * Math.PI * t - i * lag); if (fz > 1e-9) { p += fz; c++; } }
+    mn = Math.min(mn, p); mx = Math.max(mx, p); sum += p; cmin = Math.min(cmin, c);
+  }
+  const mean = sum / M, ripple = (mx - mn) / mean * 100;
+  // 합의: 1번 다리만 80, 나머지 0에서 차이가 1 아래로 내려가는 횟수
+  let h = Array(N).fill(0); h[0] = 80; let rounds = -1;
+  for (let r = 0; r <= 300; r++) {
+    const sp = Math.max(...h) - Math.min(...h);
+    if (!isFinite(sp) || sp > 1e6) break;
+    if (sp < 1) { rounds = r; break; }
+    h = h.map((x, i) => x + v.eps * (h[(i + N - 1) % N] - x + h[(i + 1) % N] - x));
+  }
+  return { ripple, mn, mx, mean, cmin, rounds, ok: ripple <= RIPMAX && cmin >= MINLEG && rounds >= 0 && rounds <= ROUNDMAX && v.eps <= 0.5 };
+}
+const ROVER = {
+  id: 'rover', title: '③ 탐사 로봇 기지', learn: [['../ch07.html', '7장 박자 늦추기'], ['../ch06.html', '6장 분산 제어']],
+  situation: `해저 탐사 기지가 문어 다리 로봇을 바위 바닥에 내려보냅니다. 다리들은 중앙 컴퓨터 없이 양옆 다리와만 신호를 주고받아 갈 방향을 맞추고(${ROUNDMAX}번 안에 차이 1도 아래), 박자를 늦춰 차례로 밉니다. 미는 힘이 출렁이는 폭은 평균의 ${RIPMAX}% 이하, 늘 ${MINLEG}개 이상의 다리가 바닥을 밀어야 미끄러지지 않습니다.`,
+  env: [{ k: 'N', label: '다리 수', min: 4, max: 12, step: 1, v: 8, d: 0 },
+        { k: 'noise', label: '바닥 거칠기 (보기용, 계산에는 안 씀)', min: 0, max: 1, step: 0.1, v: 0.3, d: 1 }],
+  dec: [{ k: 'lag', label: '다리마다 박자 늦춤 (도)', min: 0, max: 120, step: 1, v: 20, d: 0 },
+        { k: 'eps', label: '이웃과 맞추는 정도 ε', min: 0, max: 0.7, step: 0.01, v: 0.1, d: 2 }],
+  compute(v) {
+    const r = roverCalc(v), N = v.N | 0;
+    const ts = [], ps = []; for (let j = 0; j <= 120; j++) { const t = j / 60; let p = 0; for (let i = 0; i < N; i++) p += Math.max(0, Math.sin(2 * Math.PI * t - i * v.lag * Math.PI / 180)); ts.push(t); ps.push(p); }
+    const ls = [], rs = []; for (let lag = 0; lag <= 120; lag += 2) { ls.push(lag); rs.push(Math.min(300, roverCalc({ ...v, lag }).ripple)); }
+    return {
+      res: r,
+      cards: [
+        { l: `미는 힘 출렁임 (${RIPMAX}% 이하)`, v: f(Math.min(r.ripple, 999), 0) + '%', good: r.ripple <= RIPMAX },
+        { l: `늘 미는 다리 (${MINLEG}개 이상)`, v: r.cmin + '개', good: r.cmin >= MINLEG },
+        { l: `방향 맞추는 횟수 (${ROUNDMAX}번 이하)`, v: r.rounds >= 0 ? r.rounds + '번' : '못 맞춤', good: r.rounds >= 0 && r.rounds <= ROUNDMAX },
+        { l: 'ε (0.5 이하라야 안 튐)', v: f(v.eps, 2), good: v.eps <= 0.5 },
+      ],
+      g1: chart({ xs: ts, series: [{ c: '#e2577f', y: ps }], xmin: 0, xmax: 2, ymin: 0, ymax: Math.max(4, N), xlabel: '시간 (박자)', ylabel: '미는 힘의 합' }),
+      g1c: `구조: 두 박자 동안 미는 힘의 합. 360 ÷ ${N} = ${f(360 / N, 1)}도씩 늦추면 거의 평평해집니다.`,
+      g2: chart({ xs: ls, series: [{ c: '#e0952f', y: rs }], xmin: 0, xmax: 120, ymin: 0, ymax: 120, bands: [[0, 120, '#fff']], vlines: [{ x: 360 / N, c: '#2e9d6a', t: '360 ÷ 다리 수' }],
+        marks: [{ x: v.lag, y: Math.min(120, r.ripple), c: '#e2577f', t: '내 선택' }], xlabel: '박자 늦춤 (도)', ylabel: '출렁임 (% , 120에서 자름)' }),
+      g2c: `성과: 늦춤에 따른 출렁임. 다리 ${N}개가 한 바퀴를 고르게 나눌 때 가장 작습니다.`,
+      talk: [
+        ['doctor', r.ok ? `출렁임 ${f(r.ripple, 0)}%, 늘 ${r.cmin}개가 밀고, ${r.rounds}번 만에 방향을 맞췄어요.` : r.ripple > RIPMAX ? `미는 힘이 ${f(r.mn, 2)}에서 ${f(r.mx, 2)}까지 출렁여요. 한 바퀴 360도를 다리 ${N}개가 나누면 몇 도씩일까요?` : r.cmin < MINLEG ? `어떤 순간엔 ${r.cmin}개만 밀어 미끄러져요.` : v.eps > 0.5 ? `ε가 0.5를 넘으면 이웃을 지나쳐 의견이 뒤집혀요.` : `방향을 맞추는 데 ${r.rounds >= 0 ? r.rounds + '번' : '너무 오래'} 걸려요. 이웃과 더 세게 맞춰 보세요.`],
+        ['moa', `보고합니다. 늦춤 ${v.lag}도, 다리 ${N}개 → 미는 힘 ${f(r.mn, 2)} ~ ${f(r.mx, 2)}, 평균 ${f(r.mean, 2)}입니다.`],
+        ['fly', r.ok ? '다리가 하나 고장 나서 줄면? 다리 수를 바꿔 봐.' : '다 같이 밀면 제일 세잖아. 늦춤을 0으로 해 봐.'],
+        ['bot', v.eps > 0.5 ? '맞추는 건 세게 할수록 빠릅니다! 0.7로 갑시다!' : '중앙 컴퓨터 하나에 다 맡기면 깔끔합니다!'],
+      ],
+    };
+  },
+  missions: [
+    { t: '대장 없이 고르게 걷기', s: `출렁임 ${RIPMAX}% 이하, 늘 ${MINLEG}개 이상, ${ROUNDMAX}번 안에 방향 맞춤, ε 0.5 이하`, check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: '함정 관찰: 이웃과 너무 세게 맞추면', s: '맞춘 뒤 ε만 0.55 이상으로 올려 방향이 뒤집히며 못 맞추는(또는 ε 조건이 깨지는) 것 보기',
+      check: (v, r, st) => !!st.m1 && v.N === st.m1.N && v.eps >= 0.55 },
+    { t: '조건이 바뀌어도: 다리 수가 바뀐 로봇', s: '다리 수를 처음 맞출 때와 다르게(2개 이상 차이) 바꾸고 다시 네 조건 지키기',
+      check: (v, r, st) => !!st.m1 && Math.abs(v.N - st.m1.N) >= 2 && r.ok },
+  ],
+};
+
+// ── 공통 틀 ─────────────────────────────────────────────
+const SCENES = { grip: GRIP, tank: TANK, rover: ROVER };
+const MEM = {};                                    // 탭마다 값·미션 기록 (이 탭에만)
+const root = document.getElementById('scene');
+function render(id) {
+  const S = SCENES[id] || GRIP;
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === S.id));
+  const M = MEM[S.id] ||= { vals: Object.fromEntries([...S.env, ...S.dec].map(s => [s.k, s.v])), touched: false, pass: S.missions.map(() => false), st: {} };
+  const slider = (s, cls) => `<label for="${S.id}-${s.k}">${s.label}<span class="v" id="${S.id}-${s.k}-v"></span></label><input id="${S.id}-${s.k}" data-k="${s.k}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${M.vals[s.k]}">`;
+  root.innerHTML = `
+  <div class="sit"><h2>${S.title}</h2><p style="margin:0">${S.situation}</p></div>
+  <div class="ctlgrid"><div class="ctlbox env"><h3>환경 조건 (초록)</h3>${S.env.map(s => slider(s)).join('')}</div><div class="ctlbox dec"><h3>내 결정 (파랑)</h3>${S.dec.map(s => slider(s)).join('')}</div></div>
+  <div class="cards" id="cards"></div>
+  <div class="graphs"><figure><div id="g1"></div><figcaption id="g1c"></figcaption></figure><figure><div id="g2"></div><figcaption id="g2c"></figcaption></figure></div>
+  <div class="talk" id="talk"></div>
+  <h2 style="margin-top:28px">미션</h2><ul class="missions" id="ms"></ul>
+  <p class="back">배운 곳 다시 보기: ${S.learn.map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</p>`;
+  const all = [...S.env, ...S.dec];
+  let pending = false;
+  const update = () => {
+    for (const s of all) document.getElementById(`${S.id}-${s.k}-v`).textContent = (+M.vals[s.k]).toFixed(s.d ?? 2);
+    const out = S.compute(M.vals);
+    document.getElementById('cards').innerHTML = out.cards.map(c => `<div class="card ${c.good ? 'good' : 'bad'}"><small>${c.l}</small><b>${c.v}</b></div>`).join('');
+    document.getElementById('g1').innerHTML = out.g1; document.getElementById('g1c').textContent = out.g1c;
+    document.getElementById('g2').innerHTML = out.g2; document.getElementById('g2c').textContent = out.g2c;
+    document.getElementById('talk').innerHTML = out.talk.map(([k, t]) => `<div class="say ${CAST[k][2]}"><img src="${CAST[k][1]}" alt="${CAST[k][0]}" width="52" height="52"><div class="b"><span class="who">${CAST[k][0]}</span>${t}</div></div>`).join('');
+    S.missions.forEach((m, i) => { if (M.touched && !M.pass[i] && m.check(M.vals, out.res, M.st)) M.pass[i] = true; });
+    document.getElementById('ms').innerHTML = S.missions.map((m, i) => `<li class="${M.pass[i] ? 'pass' : ''}" data-i="${i}"><span class="st">${M.pass[i] ? '✓' : i + 1}</span><div><b>${m.t}</b><small>${m.s}</small></div></li>`).join('')
+      + (M.touched ? '' : '<li><span class="st">!</span><div><small>값을 직접 움직이면 판정이 시작됩니다.</small></div></li>');
+    window.__practice = { id: S.id, vals: M.vals, res: out.res, pass: M.pass.slice() };
+  };
+  root.querySelectorAll('input[type=range]').forEach(inp => inp.addEventListener('input', () => {
+    M.vals[inp.dataset.k] = +inp.value; M.touched = true;
+    if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; update(); }); }
+  }));
+  update();
+}
+const fromHash = () => render(location.hash.slice(1));
+addEventListener('hashchange', fromHash); fromHash();
+// 검사용: 값을 넣고 즉시 다시 계산
+window.__setPractice = (vals) => { const id = (location.hash.slice(1) || 'grip'); const S = SCENES[id] || GRIP, M = MEM[S.id]; Object.assign(M.vals, vals); M.touched = true;
+  for (const [k, v] of Object.entries(vals)) { const el = document.getElementById(`${S.id}-${k}`); if (el) el.value = v; } el_dispatch(S); };
+function el_dispatch(S) { const el = root.querySelector('input[type=range]'); el.dispatchEvent(new Event('input')); }
+</script>
+</body>
+</html>

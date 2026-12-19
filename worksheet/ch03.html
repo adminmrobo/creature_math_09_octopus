@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>활동지 3장 · 문어 수학 연구실</title><link rel="icon" href="../img/favicon.svg">
+<style>
+ body { font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif; color:#1b2430; max-width:760px; margin:24px auto; padding:0 18px; line-height:1.7; }
+ h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:22px 0 8px; border-bottom:1px solid #d7dee6; padding-bottom:4px; }
+ .meta { color:#5b6878; font-size:13px; } .name { display:flex; gap:24px; margin:12px 0; font-size:14px; } .name span { flex:1; border-bottom:1px solid #9aa8b6; }
+ table { width:100%; border-collapse:collapse; font-size:14px; } td, th { border:1px solid #c9d3dd; padding:8px; vertical-align:top; height:34px; } th { background:#f3f6f9; text-align:left; }
+ .blank { border-bottom:1px dashed #9aa8b6; min-height:44px; color:#5b6878; font-size:13px; } .formula { font-family:ui-monospace,monospace; background:#fffaf2; border:1px dashed #e7cfa6; padding:8px 10px; border-radius:6px; }
+ .no-print { margin:10px 0; } .teacher { break-before:page; page-break-before:always; }
+ @media print { .no-print { display:none; } body { margin:0 auto; } }
+</style></head><body>
+<div class="no-print"><button onclick="print()">인쇄하기</button> · <a href="../ch03.html">3장 해설로</a></div>
+<div class="meta">문어 수학 연구실 · 활동지</div>
+<h1>3장 팔은 어떻게 펴질까 — 굽힘 파도</h1>
+<div class="name"><span>이름: </span><span>날짜: </span></div>
+<p><b>오늘의 목표</b> — 문어는 말린 팔을 펼 때, 굽은 곳 하나를 밑동에서 끝으로 밀어 보냅니다. 굽은 곳의 자리는 빠르기 × 시간입니다.</p>
+<h2>1. 식을 말로 풀기</h2>
+<div class="formula">굽은 곳의 자리  s* = v × t<br>곡률 κ(s, t) = { s &lt; s* 이면 0(펴짐),  s &gt; s* 이면 말린 곡률 }  + 굽은 곳의 봉우리</div>
+<p class="blank">이 식이 하는 일을 한 문장으로: </p>
+<h2>2. 실험 기록 (해설 페이지 ④ 또는 놀이터에서)</h2>
+<table><tr><th style="width:34%">바꾼 것</th><th>보인 것</th><th style="width:30%">왜 그럴까?</th></tr><tr><td>빠르기 v를 0.25, 0.5, 1로</td><td></td><td></td></tr><tr><td>&#x27;한꺼번에 펴기&#x27; 켜기</td><td></td><td></td></tr><tr><td>팔 끝이 지나간 길 비교</td><td></td><td></td></tr></table>
+<h2>3. 확인 질문</h2><ol><li><p>굽은 곳의 빠르기가 1초에 팔 길이의 0.5배라면, 끝까지 가는 데 몇 초?</p><ol type="a"><li>0.5초</li><li>2초</li><li>5초</li></ol><p class="blank">내 답과 이유: </p></li><li><p>굽은 곳이 지나간 뒤 팔은 어떻게 되나요?</p><ol type="a"><li>곧게 펴진다</li><li>더 말린다</li><li>그대로 말려 있다</li></ol><p class="blank">내 답과 이유: </p></li><li><p>모든 마디를 한꺼번에 펴면 팔 끝은?</p><ol type="a"><li>먹이 쪽으로 곧장 간다</li><li>큰 원을 그리며 휘둘러진다</li><li>움직이지 않는다</li></ol><p class="blank">내 답과 이유: </p></li></ol>
+<h2>4. AI 결과 확인 (해설 페이지 ⑦의 프롬프트)</h2>
+<table><tr><th style="width:30%">쓴 AI와 날짜</th><th>기준값 일치 (check_ai.py)</th><th>빼먹은 것·틀린 것</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>
+<div class="teacher"><h2>교사용 답</h2><ol><li>2초 — 맞아요. 시간 = 길이 ÷ 빠르기 = 1 ÷ 0.5 = 2초입니다.</li><li>곧게 펴진다 — 맞아요. 지나간 자리는 곡률 0, 곧게 펴집니다. 앞은 아직 말려 있어요.</li><li>큰 원을 그리며 휘둘러진다 — 맞아요. 실험의 주황 길처럼 끝이 크게 휘둘러져 먹이를 쳐 버릴 수 있습니다.</li></ol><p class="meta">숫자는 저장소의 python/ch03_wave.py 실행 결과와 같습니다. 글 · 안상선 ((주)M-Robo 대표)</p></div>
+</body></html>

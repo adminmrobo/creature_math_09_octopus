@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>영상 렌더링 · creature_math_09_octopus</title>
+<!-- 이 페이지는 영상(octopus_build.mp4)을 한 장면씩 그리기 위한 것입니다. 브라우저에서 열면 그대로 재생됩니다. -->
+<style>
+  html, body { margin:0; background:#030a14; }
+  #frame { position:relative; width:720px; height:1280px; overflow:hidden; background:#030a14; font-family:'Noto Sans KR','Noto Sans CJK KR',sans-serif; }
+  #stage { position:absolute; left:0; top:0; width:720px; height:820px; }
+  #title { position:absolute; left:0; right:0; top:34px; text-align:center; color:#e8f4ff; transition:none; }
+  #title h1 { margin:0; font-size:40px; font-weight:700; letter-spacing:-0.5px; text-shadow:0 2px 18px rgba(0,0,0,.6); }
+  #title p { margin:6px 0 0; font-size:20px; color:#9fc3dc; }
+  #hud { position:absolute; left:24px; top:770px; font:15px 'DejaVu Sans Mono',monospace; color:#7fa7c2; }
+  #code { position:absolute; left:0; top:820px; width:720px; height:460px; background:#0b1219; border-top:1px solid #1d2b38; }
+  #bar { height:40px; display:flex; align-items:center; gap:8px; padding:0 18px; border-bottom:1px solid #1a2631; color:#6f8799; font:14px 'DejaVu Sans Mono',monospace; }
+  #bar i { width:11px; height:11px; border-radius:50%; display:inline-block; }
+  #lines { padding:14px 0 0; font:19px/1.75 'DejaVu Sans Mono',monospace; color:#d7e3ee; }
+  .ln { display:flex; white-space:pre; }
+  .ln .no { width:46px; text-align:right; padding-right:16px; color:#3d5163; }
+  .ln.active { background:rgba(127,211,255,.07); }
+  .kw { color:#ff9ac1; } .fn { color:#7fd3ff; } .num { color:#f2b155; } .cm { color:#5f7f62; } .arg { color:#c7a6ff; }
+  .cur { display:inline-block; width:10px; height:22px; background:#7fd3ff; vertical-align:-4px; }
+  #status { position:absolute; left:18px; bottom:14px; font:14px 'DejaVu Sans Mono',monospace; color:#6f8799; }
+  #end { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#fff; background:rgba(3,10,16,.0); opacity:0; }
+  #end h2 { font-size:44px; margin:0 0 10px; text-shadow:0 2px 20px rgba(0,0,0,.7); }
+</style>
+<script type="importmap">{ "imports": { "three": "../js/vendor/three/build/three.module.js", "three/addons/": "../js/vendor/three/addons/" } }</script>
+</head>
+<body>
+<div id="frame">
+  <div id="stage"></div>
+  <div id="title"><h1>문어 한 마리, 수학 몇 줄</h1><p>creature_math_09 · 문어 수학 연구실</p></div>
+  <div id="hud"></div>
+  <div id="code"><div id="bar"><i style="background:#ff6b6b"></i><i style="background:#ffd166"></i><i style="background:#06d6a0"></i>&nbsp; octopus_summary.py — 장별 요약 코드</div><div id="lines"></div><div id="status"></div></div>
+  <div id="end"><h2>코드 몇 줄 = 수학 일곱 가지</h2><p>마디 잇기 · 곡률 · 굽힘 파도 · 굵기의 네제곱</p><p>비례 제어 · 분산 제어 · 박자 늦추기</p><small>실제 코드와 해설: adminmrobo.github.io/creature_math_09_octopus</small></div>
+</div>
+<script type="module">
+import { Tank } from '../js/octopus-core.js';
+import { createView } from '../js/octopus-render.js';
+
+const FPS = 30, TOTAL = 40 * FPS;
+const CODE = [
+  { t: [['kw', 'import'], ['', ' octopus'], ['cm', '                  # 요약 코드']], at: 2.4 },
+  { t: [['', 'arm = octopus.'], ['fn', 'arm'], ['', '('], ['arg', 'segs'], ['', '='], ['num', '24'], ['', ')'], ['cm', '        # 1장']], at: 3.4 },
+  { t: [['', 'arm.'], ['fn', 'curl'], ['', '('], ['arg', 'kappa'], ['', '='], ['num', '.16'], ['', ')'], ['cm', '             # 2장']], at: 7.6 },
+  { t: [['', 'arm.'], ['fn', 'reach'], ['', '('], ['arg', 'speed'], ['', '='], ['num', '.6'], ['', ')'], ['cm', '             # 3장']], at: 11.5 },
+  { t: [['', 'arm.'], ['fn', 'taper'], ['', '('], ['num', '.65'], ['', ', '], ['arg', 'power'], ['', '='], ['num', '4'], ['', ')'], ['cm', '       # 4장']], at: 15.5 },
+  { t: [['', 'arm.'], ['fn', 'aim'], ['', '('], ['arg', 'k'], ['', '='], ['num', '.12'], ['', ')'], ['cm', '                 # 5장']], at: 19.5 },
+  { t: [['', 'arms.'], ['fn', 'talk'], ['', '('], ['arg', 'eps'], ['', '='], ['num', '.25'], ['', ')'], ['cm', '              # 6장']], at: 23.5 },
+  { t: [['', 'arms.'], ['fn', 'walk'], ['', '('], ['arg', 'lag'], ['', '='], ['num', '45'], ['', ')'], ['cm', '               # 7장']], at: 27.5 },
+];
+const TYPE = 1.0;
+const ramp = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+const ease = x => x * x * (3 - 2 * x);
+
+const tank = new Tank({ segs: 3, curl: 0, taper: 0, speed: 0, talk: 0, detail: 0.05, glow: 0, film: 0 }, { count: 1, food: 0, seed: 7 });
+tank.foodCount = 0; tank.foods = []; tank.show.floor = 0;
+const view = createView(document.getElementById('stage'), tank, { capture: true, pixelRatio: 1 });
+view.setFollow(false);
+const O = tank.main;
+
+const lines = document.getElementById('lines');
+function drawCode(t) {
+  let html = '', active = -1;
+  CODE.forEach((L, n) => {
+    if (t < L.at) return;
+    const full = L.t.map(x => x[1]).join(''), shown = Math.floor(full.length * Math.min(1, (t - L.at) / TYPE));
+    let left = shown, h = '';
+    for (const [cls, s] of L.t) { if (left <= 0) break; const part = s.slice(0, left); left -= part.length; h += cls ? `<span class="${cls}">${part.replace(/</g, '&lt;')}</span>` : part.replace(/</g, '&lt;'); }
+    const typing = shown < full.length; if (typing || n === CODE.length - 1 || t < (CODE[n + 1]?.at ?? 1e9)) active = n;
+    const cursor = (n === active && Math.floor(t * 2) % 2 === 0) ? '<span class="cur"></span>' : '';
+    html += `<div class="ln${n === active ? ' active' : ''}"><span class="no">${n + 1}</span>${h}${cursor}</div>`;
+  });
+  lines.innerHTML = html;
+}
+const hud = document.getElementById('hud'), status = document.getElementById('status'), title = document.getElementById('title'), end = document.getElementById('end');
+const near = (ang, d) => ({ x: O.pos[0] + Math.cos(O.heading + ang) * d, z: O.pos[2] + Math.sin(O.heading + ang) * d, id: tank.nextId++ });
+let frameNo = -1, f1 = false, f2 = false, f3 = false, f4 = false, cam = { x: 0, z: 0 };
+function frame(n, draw = true) {
+  if (n !== frameNo + 1) throw new Error('frames must be sequential');
+  frameNo = n;
+  const t = n / FPS, P = tank.p;
+  const appear = ease(ramp(t, 4.4, 7.0)), curl = ease(ramp(t, 8.6, 10.6)), taper = ease(ramp(t, 16.5, 18.5)), look = ease(ramp(t, 23.5, 24.5)), walk = ease(ramp(t, 28.5, 29.5));
+  P.detail = 0.05 + 0.95 * appear; P.segs = Math.round(3 + 21 * appear);
+  P.curl = 0.16 * curl + 0.12 * taper * 0; P.taper = 0.65 * taper;
+  view.uniforms.uShade.value = 0.3 + 0.7 * curl; P.film = 0.25 * curl; P.glow = 0.55 * curl;
+  tank.show.floor = look > 0.05 ? 1 : 0;
+  if (t >= 12.0 && !f1) { f1 = true; tank.foods.push(near(0.9, 2.3)); }
+  if (t >= 20.0 && !f2) { f2 = true; tank.foods.push(near(-1.9, 2.2)); }
+  if (t >= 24.0 && !f3) { f3 = true; P.talk = 0.25; tank.foods.push(near(2.6, 4.3)); }
+  if (t >= 28.5 && !f4) { f4 = true; tank.foodCount = 3; }
+  P.speed = 0.5 * walk;
+  tank.step(1 / FPS);
+  if (!draw) return;
+  cam.x += (O.pos[0] - cam.x) * 0.05; cam.z += (O.pos[2] - cam.z) * 0.05;
+  const tg = view.controls.target; tg.set(cam.x, 0.6, cam.z);
+  const dist = 6.2 + 1.5 * curl + 2.2 * look, az = 0.35 + 0.02 * t, el = 0.62 + 0.15 * look;
+  view.camera.position.set(tg.x + dist * Math.sin(az) * Math.cos(el), tg.y + dist * Math.sin(el), tg.z + dist * Math.cos(az) * Math.cos(el));
+  view.camera.lookAt(tg);
+  view.render(1 / FPS);
+  title.style.opacity = String(1 - ramp(t, 2.0, 3.2));
+  end.style.opacity = String(ease(ramp(t, 36.0, 37.2)));
+  end.style.background = `rgba(3,10,20,${0.55 * ease(ramp(t, 36.0, 37.2))})`;
+  hud.textContent = t < 4 ? '' : `글자 ${tank.count.toLocaleString()} · 마디 ${P.segs}개 · 미는 팔 ${O.count}개 · 먹은 먹이 ${tank.eaten}`;
+  drawCode(t);
+  status.textContent = `● ${t.toFixed(1)}s  ·  ${Math.min(CODE.length, CODE.filter(L => t >= L.at).length)}/${CODE.length}줄`;
+}
+window.VID = { frame, TOTAL, FPS, tank, view };
+if (!new URLSearchParams(location.search).has('capture')) {
+  let n = 0; const tick = () => { if (n < TOTAL) { frame(n++); setTimeout(tick, 1000 / FPS); } }; tick();
+}
+</script>
+</body>
+</html>

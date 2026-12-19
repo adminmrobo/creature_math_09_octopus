@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg">
+<title>문어 놀이터 · creature_math_09_octopus</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<style>
+  :root { --ink:#1b2430; --sub:#5b6878; --line:#e3e8ee; --accent:#2f7fb8; --amber:#e0952f; --coral:#e2577f; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; }
+  header { padding:22px 28px 10px; }
+  header h1 { margin:0; font-size:22px; letter-spacing:-0.3px; }
+  header p { margin:6px 0 0; color:var(--sub); font-size:14px; }
+  .wrap { display:grid; grid-template-columns: minmax(0,1fr) 330px; gap:22px; padding:10px 28px 28px; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+  .stage { position:relative; height:min(78vh, 860px); min-height:460px; border-radius:16px; overflow:hidden; background:#02060b; box-shadow:0 6px 24px rgba(10,30,50,.18); }
+  .stage canvas { display:block; cursor:grab; }
+  .status { margin-top:10px; font-family:'JetBrains Mono','D2Coding',ui-monospace,monospace; font-size:13px; color:var(--sub); display:flex; flex-wrap:wrap; gap:18px; }
+  .status b { color:var(--ink); font-weight:600; }
+  .status .live { color:var(--accent); }
+  .panel { border:1px solid var(--line); border-radius:14px; padding:16px 16px 10px; align-self:start; }
+  .panel h2 { font-size:15px; margin:0 0 4px; }
+  .panel h2 + p { margin:0 0 12px; font-size:12.5px; color:var(--sub); line-height:1.5; }
+  .group { border-top:1px solid var(--line); padding:10px 0 4px; }
+  .group h3 { margin:0 0 6px; font-size:12.5px; color:var(--sub); font-weight:600; }
+  .row { margin:8px 0 10px; }
+  .row label { display:flex; justify-content:space-between; font-size:13px; }
+  .row label code { font-size:11.5px; color:var(--sub); margin-left:6px; }
+  .row label span.v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .row input[type=range] { width:100%; accent-color:var(--accent); }
+  .row small.hint { display:block; font-size:11.5px; color:var(--sub); line-height:1.45; margin-top:-2px; }
+  .row small.hint a { color:var(--accent); }
+  .btns { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 8px; }
+  button { border:1px solid var(--line); background:#f7f9fb; color:var(--ink); border-radius:8px; padding:6px 10px; font:inherit; font-size:12.5px; cursor:pointer; }
+  button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  canvas#graph { width:100%; height:86px; display:block; border:1px solid var(--line); border-radius:8px; background:#fbfcfd; }
+  .hint { font-size:12px; color:var(--sub); line-height:1.5; margin:6px 0 0; }
+  footer { padding:0 28px 26px; font-size:12px; color:var(--sub); }
+  footer a { color:var(--accent); }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./js/vendor/three/build/three.module.js",
+  "three/addons/": "./js/vendor/three/addons/"
+} }
+</script>
+<link rel="icon" href="img/favicon.svg">
+</head>
+<body>
+<header>
+  <h1>문어 놀이터 <span style="font-weight:400;color:var(--sub);font-size:15px">· 숫자와 자모로 만든 문어</span></h1>
+  <p>끌면 돌아가고, 휠이나 두 손가락으로 가까이 가면 머리는 숫자, 팔 살갗은 자음, 빨판은 'ㅇ', 눈은 모음으로 되어 있는 것이 보입니다. 값을 바꾸며(넓은 화면은 오른쪽, 폰은 아래) 수학이 팔 움직임을 어떻게 바꾸는지 확인해 보세요.</p>
+</header>
+
+<div class="wrap">
+  <div>
+    <div class="stage" id="stage"></div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <aside class="panel">
+    <h2>값 바꿔 보기</h2>
+    <p>괄호 안 영문은 엔진(<code>js/octopus-core.js</code>) 속 이름입니다.</p>
+
+    <div class="group">
+      <h3>문어 수</h3>
+      <div class="btns" id="countBtns">
+        <button data-n="1" class="on">1마리</button><button data-n="3">3마리 바다</button>
+      </div>
+      <canvas id="graph"></canvas>
+      <small class="hint">빨강 = 지금 미는 힘의 합, 점선 = 평균 8/π · <a href="ch07.html">7장</a></small>
+    </div>
+
+    <div class="group">
+      <h3>팔 모양 · 1장 마디 / 2장 곡률 / 4장 가는 끝</h3>
+      <div class="row"><label>팔 하나의 마디 수<code>segs</code><span class="v" id="v-segs"></span></label><input type="range" id="segs" min="3" max="40" step="1"><small class="hint">3이면 꺾인 막대, 40이면 매끄러운 곡선 · <a href="ch01.html">1장</a></small></div>
+      <div class="row"><label>밑동 곡률<code>curl</code><span class="v" id="v-curl"></span></label><input type="range" id="curl" min="0" max="0.8" step="0.01"><small class="hint">0이면 곧은 팔, 올리면 돌돌 말림 · <a href="ch02.html">2장</a></small></div>
+      <div class="row"><label>끝이 가늘어지는 정도<code>taper</code><span class="v" id="v-taper"></span></label><input type="range" id="taper" min="0" max="0.8" step="0.01"><small class="hint">끝 굵기 = 1 − taper. 가늘수록 끝이 더 말림 · <a href="ch04.html">4장</a></small></div>
+      <div class="btns"><button id="pow">굵기의 네제곱 (맞음)</button></div>
+      <div class="row"><label>팔 길이<code>armLen</code><span class="v" id="v-armLen"></span></label><input type="range" id="armLen" min="1.2" max="4" step="0.05"></div>
+    </div>
+
+    <div class="group">
+      <h3>뻗기 · 3장 굽힘 파도 / 5장 비례 제어</h3>
+      <div class="row"><label>굽힘 파도 빠르기<code>bendSpeed</code><span class="v" id="v-bendSpeed"></span></label><input type="range" id="bendSpeed" min="0.1" max="2" step="0.05"><small class="hint">1초에 팔 길이의 몇 배만큼 굽은 곳이 달려감 · <a href="ch03.html">3장</a></small></div>
+      <div class="row"><label>비례 제어 세기<code>gain</code><span class="v" id="v-gain"></span></label><input type="range" id="gain" min="0.01" max="2.2" step="0.01"><small class="hint">1/30초마다 오차의 몇 배를 고칠까. 2를 넘기면 팔이 덜덜 · <a href="ch05.html">5장</a></small></div>
+    </div>
+
+    <div class="group">
+      <h3>여덟 팔 · 6장 분산 제어 / 7장 박자</h3>
+      <div class="row"><label>이웃과 맞추는 정도<code>talk</code><span class="v" id="v-talk"></span></label><input type="range" id="talk" min="0" max="0.5" step="0.01"><small class="hint">0이면 팔들이 서로 모름 · <a href="ch06.html">6장</a></small></div>
+      <div class="row"><label>팔마다 박자 늦춤(도)<code>lag</code><span class="v" id="v-lag"></span></label><input type="range" id="lag" min="0" max="90" step="1"><small class="hint">45도면 고르게, 0이면 모두 함께 밀어 울컥울컥 · <a href="ch07.html">7장</a></small></div>
+      <div class="row"><label>한 박자(초)<code>beat</code><span class="v" id="v-beat"></span></label><input type="range" id="beat" min="0.6" max="5" step="0.1"></div>
+      <div class="row"><label>기어가는 빠르기<code>speed</code><span class="v" id="v-speed"></span></label><input type="range" id="speed" min="0" max="1.5" step="0.05"></div>
+    </div>
+
+    <div class="group">
+      <h3>빛</h3>
+      <div class="row"><label>표면 글자 밀도<code>detail</code><span class="v" id="v-detail"></span></label><input type="range" id="detail" min="0.2" max="2" step="0.05"></div>
+      <div class="row"><label>가장자리 빛 지수<code>fresnel</code><span class="v" id="v-fresnel"></span></label><input type="range" id="fresnel" min="0.5" max="6" step="0.1"></div>
+      <div class="row"><label>번짐 세기<code>glow</code><span class="v" id="v-glow"></span></label><input type="range" id="glow" min="0" max="3" step="0.05"><small class="hint">너무 올리면 화면이 하얗게 번짐</small></div>
+    </div>
+
+    <div class="group">
+      <div class="btns">
+        <button id="pause">일시정지</button>
+        <button id="zoom">글자 가까이 보기</button>
+        <button id="food">먹이 더 놓기</button>
+        <button id="reset">처음 값으로</button>
+      </div>
+      <p class="hint">초파리처럼 값을 끝까지 밀어 보세요. 박자 늦춤을 0으로 하면 문어가 울컥울컥 나아가고, 비례 제어 세기를 2.1로 하면 팔이 덜덜 떱니다. 7장과 5장에서 이유를 볼 수 있어요.</p>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  creature_math_09_octopus · 글 · 안상선 ((주)M-Robo 대표) · 엔진 <a href="js/octopus-core.js">octopus-core.js</a> · 그리기 Three.js (MIT) · <a href="index.html">처음으로</a>
+</footer>
+
+<script type="module">
+import { Tank, DEFAULTS, MEAN_PUSH } from './js/octopus-core.js';
+import { createView } from './js/octopus-render.js';
+
+const Q = new URLSearchParams(location.search);
+const capture = Q.has('capture');
+const keys = ['segs', 'curl', 'taper', 'armLen', 'bendSpeed', 'gain', 'talk', 'lag', 'beat', 'speed', 'detail', 'fresnel', 'glow'];
+const fmt = { segs: 0, curl: 2, taper: 2, armLen: 2, bendSpeed: 2, gain: 2, talk: 2, lag: 0, beat: 1, speed: 2, detail: 2, fresnel: 1, glow: 2 };
+const preset = {};                                   // 주소로 값 미리 정하기: playground.html?lag=0&gain=2.1
+for (const k of [...keys, 'power']) if (Q.has(k) && isFinite(+Q.get(k))) preset[k] = +Q.get(k);
+const tank = new Tank(preset, { count: +(Q.get('n') || 1) });
+const view = createView(document.getElementById('stage'), tank, { capture, pixelRatio: capture ? 1 : undefined });
+addEventListener('resize', view.resize);
+const hist = [];
+const powBtn = document.getElementById('pow');
+function syncPow() { powBtn.textContent = tank.p.power === 4 ? '굵기의 네제곱 (맞음)' : '굵기의 제곱 (AI 실수)'; powBtn.classList.toggle('on', tank.p.power !== 4); }
+powBtn.onclick = () => { tank.p.power = tank.p.power === 4 ? 2 : 4; syncPow(); };
+function syncUI() {
+  for (const k of keys) { document.getElementById(k).value = tank.p[k]; document.getElementById('v-' + k).textContent = (+tank.p[k]).toFixed(fmt[k]); }
+  syncPow();
+}
+for (const k of keys) document.getElementById(k).addEventListener('input', e => {
+  tank.p[k] = +e.target.value; document.getElementById('v-' + k).textContent = (+tank.p[k]).toFixed(fmt[k]);
+});
+syncUI();
+function setCount(n) {
+  tank.start = n; tank.rebuild(); hist.length = 0;
+  document.querySelectorAll('#countBtns button').forEach(x => x.classList.toggle('on', +x.dataset.n === n));
+  view.setFollow(true, n > 1); view.zoomTo(n > 1 ? 26 : 11);
+}
+document.querySelectorAll('#countBtns button').forEach(b => b.addEventListener('click', () => setCount(+b.dataset.n)));
+if (tank.start > 1) { view.setFollow(true, true); view.zoomTo(26); }
+let paused = false;
+document.getElementById('pause').onclick = e => { paused = !paused; e.target.textContent = paused ? '다시 움직이기' : '일시정지'; e.target.classList.toggle('on', paused); };
+document.getElementById('zoom').onclick = () => { view.setFollow(true, false); view.zoomTo(3.2); };
+document.getElementById('food').onclick = () => { tank.foodCount = Math.min(12, tank.foodCount + 2); while (tank.foods.length < tank.foodCount) tank.addFood(); };
+document.getElementById('reset').onclick = () => { Object.assign(tank.p, DEFAULTS); tank.foodCount = 3; setCount(1); syncUI(); };
+
+// 미는 힘 그래프 (7장)
+const gc = document.getElementById('graph'), g = gc.getContext('2d');
+function drawGraph() {
+  const w = gc.clientWidth, h = gc.clientHeight, dpr = devicePixelRatio || 1;
+  if (gc.width !== w * dpr) { gc.width = w * dpr; gc.height = h * dpr; }
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+  const pad = 8, top = 8, bot = h - 16, span = 8;
+  const Y = v => bot - v / 8 * (bot - top), now = tank.time, X = t => pad + (t - (now - span)) / span * (w - 2 * pad);
+  g.strokeStyle = '#e3e8ee'; g.beginPath(); g.moveTo(pad, bot); g.lineTo(w - pad, bot); g.stroke();
+  g.strokeStyle = '#e0952f'; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(pad, Y(MEAN_PUSH)); g.lineTo(w - pad, Y(MEAN_PUSH)); g.stroke(); g.setLineDash([]);
+  g.strokeStyle = '#e2577f'; g.lineWidth = 2; g.beginPath(); hist.forEach(([t, v], i) => i ? g.lineTo(X(t), Y(v)) : g.moveTo(X(t), Y(v))); g.stroke(); g.lineWidth = 1;
+  g.fillStyle = '#5b6878'; g.font = '11px sans-serif';
+  g.fillText('최근 8초 · 세로 = 미는 힘의 합 (0 ~ 8)', pad, h - 3);
+}
+
+const statusEl = document.getElementById('status');
+let fps = 30, last = performance.now();
+function status() {
+  const m = tank.main;
+  statusEl.innerHTML =
+    `<span>글자 <b>${tank.count.toLocaleString()}</b></span>` +
+    `<span>문어 <b>${tank.cells.length}</b></span>` +
+    `<span>미는 팔 <b>${m ? m.count : '-'}</b>개</span>` +
+    `<span>먹이를 느낀 팔 <b>${m ? m.arms.filter(a => a.sense).length : '-'}</b>개</span>` +
+    `<span>먹은 먹이 <b>${tank.eaten}</b></span>` +
+    `<span class="live">● ${paused ? '멈춤' : '움직이는 중'} · ${Math.round(fps)} fps</span>`;
+}
+const DT = 1 / 30; let acc = 0;
+function tick() { tank.step(DT); hist.push([tank.time, tank.main ? tank.main.push : 0]); while (hist.length && hist[0][0] < tank.time - 8) hist.shift(); }
+function loop(now) {
+  const real = Math.min(0.1, (now - last) / 1000); last = now;
+  fps = fps * 0.95 + (1 / Math.max(real, 1e-3)) * 0.05;
+  if (!paused) { acc += real; let k = 0; while (acc >= DT && k++ < 3) { tick(); acc -= DT; } if (k >= 3) acc = 0; }
+  view.render(real); drawGraph(); status();
+  requestAnimationFrame(loop);
+}
+if (capture) {
+  window.OCTO = { tank, view, step(n = 1) { for (let i = 0; i < n; i++) tick(); }, center(d) { view.zoomTo(d ?? view.camera.position.distanceTo(view.controls.target)); }, render() { view.render(DT); drawGraph(); status(); } };
+  window.OCTO.render();
+} else requestAnimationFrame(loop);
+</script>
+</body>
+</html>

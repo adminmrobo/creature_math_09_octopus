@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1장 팔 끝은 어디에 있을까 — 마디 잇기 · 문어 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="뼈가 없는 문어 팔을 짧은 마디 여러 개로 나누고, 꺾은 각도를 차례로 더해 가며 팔 끝 위치를 구합니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="1장 팔 끝은 어디에 있을까 — 마디 잇기">
+<meta property="og:description" content="뼈가 없는 문어 팔을 짧은 마디 여러 개로 나누고, 꺾은 각도를 차례로 더해 가며 팔 끝 위치를 구합니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_09_octopus/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "팔 끝은 어디에 있을까 — 마디 잇기", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "문어 수학 연구실"}, "teaches": ["정기구학", "누적 각도", "삼각비"], "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch01.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html" class=on>1 마디 잇기</a><a href="ch02.html">2 곡률</a><a href="ch03.html">3 굽힘 파도</a><a href="ch04.html">4 굵기의 네제곱</a><a href="ch05.html">5 비례 제어</a><a href="ch06.html">6 분산 제어</a><a href="ch07.html">7 박자 늦추기</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">문어 수학 연구실 · 1장</div>
+<h1>팔 끝은 어디에 있을까 — 마디 잇기</h1>
+<figure class="hero"><img src="img/preview_one.webp" alt="3D 놀이터 속 문어 한 마리. 머리는 숫자, 팔 살갗은 자음, 빨판은 ㅇ 글자로 되어 있다." width="1200" height="675"><figcaption>3D 놀이터 속 문어 한 마리. 머리는 숫자, 팔 살갗은 자음, 빨판은 ㅇ 글자로 되어 있다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 뼈가 없는 문어 팔을 짧은 마디 여러 개로 나누고, 꺾은 각도를 차례로 더해 가며 팔 끝 위치를 구합니다.</li><li><b>왜 중요한가:</b> 팔 끝이 어디에 있는지 알아야 먹이를 잡을 수 있습니다. 마디마다 &#x27;앞 마디 방향 + 내 각도&#x27;만 기억하면 아무리 구불구불한 팔도 계산됩니다.</li><li><b>현장에서는:</b> 로봇 팔, 애니메이션 캐릭터의 꼬리와 머리카락, 굴착기 팔, 거북이 그림(터틀 그래픽)이 같은 계산을 씁니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="on">1 마디 잇기</span><i>→</i><span class="">2 곡률</span><i>→</i><span class="">3 굽힘 파도</span><i>→</i><span class="">4 굵기의 네제곱</span><i>→</i><span class="">5 비례 제어</span><i>→</i><span class="">6 분산 제어</span><i>→</i><span class="">7 박자 늦추기</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>시아 씨, 문어 팔에는 뼈도 관절도 없습니다. 그런데 팔 끝이 어디 있는지는 어떻게 알 수 있을까요?</div></div><div class="say "><img src="img/cast/sia.png" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>팔이 휘어 있으니 자로 한 번에 잴 수는 없겠어요. 조금씩 나눠서 재면 될까요?</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>좋아요. 오늘은 팔을 짧은 막대 열 개로 보고, 막대마다 조금씩 꺾어 이어 봅니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 문어 팔은 어디서든 휘어집니다. 팔 끝 위치를 한 번에 구하는 공식이 없습니다.</p>
+      <p><b>앞 방법의 한계</b> — 마디마다 &#x27;바닥에서 몇 도 기울었나&#x27;를 따로 정하면, 마디 하나를 바꿀 때 나머지가 모두 어긋납니다. 각 마디의 기울기가 앞 마디에 달려 있기 때문입니다.</p>
+      <p><b>해법</b> — 마디마다 &#x27;앞 마디에서 몇 도 더 꺾었나&#x27;만 정하고, 밑동부터 각도를 차례로 더해 갑니다. 그 방향으로 마디 길이만큼 가면 다음 이음매가 나옵니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> &#x27;앞으로 10걸음, 오른쪽으로 9도 돌기&#x27;를 열 번 하면 어디에 서 있을까요? 도는 각도는 계속 쌓입니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/sia.png" alt="시아"><div><b>시아</b> cos, sin이 나와요. 각도를 왜 더하고, cos랑 sin은 왜 써요?</div></div>
+      <p class="school">학교 수학으로 보면: 삼각비(cos, sin), 좌표, 여러 개 더하기(Σ)</p>
+      <div class="formula">k번째 마디 방향  θₖ = θₖ₋₁ + 꺾은 각도<br>다음 이음매 = 지금 이음매 + 마디 길이 × (cos θₖ, sin θₖ)</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>θₖ (세타 k)</b></td><td>k번째 마디가 가리키는 방향. 앞 마디 방향에 이번에 꺾은 만큼을 더함</td></tr><tr><td><b>cos θ, sin θ</b></td><td>길이 1짜리 막대가 θ 방향일 때 가로로 가는 몫과 세로로 가는 몫</td></tr><tr><td><b>마디 길이</b></td><td>팔 길이 ÷ 마디 수. 여기서는 1 ÷ 10 = 0.1</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>첫 마디: 방향 9도 → 0.1 × (cos 9°, sin 9°) = <b>(0.0988, 0.0156)</b></li><li>둘째 마디: 방향 9 + 9 = 18도 → 이음매 <b>(0.1939, 0.0465)</b></li><li>열째 마디: 방향 9 × 10 = 90도 → 팔 끝 <b>(0.585, 0.685)</b>, 끝은 위를 향함</li><li>(실수) 각도를 더하지 않고 마디마다 9도로 두면 끝 (0.988, 0.156) → 휘지 않고 기운 막대</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.png" alt="시아"><div><b>시아</b> 각도를 쌓아 가니까 마디 하나하나는 조금씩만 꺾어도 팔 전체는 90도나 휘네요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="왼쪽은 마디 열 개가 9도씩 꺾이며 이어져 위로 휘는 팔, 오른쪽은 각도를 더하지 않아 9도 기운 곧은 막대">
+<rect width="860" height="300" fill="#fff"/>
+<line x1="60" y1="260" x2="360" y2="260" stroke="#c9d3dd" stroke-dasharray="4 5"/>
+<polyline points="60,260 89.6,255.3 118.2,246.1 145.0,232.4 169.0,214.8 190.0,193.8 207.6,169.8 221.2,143.0 230.4,114.5 235.1,84.8 235.1,54.8" fill="none" stroke="#e2577f" stroke-width="7" stroke-linecap="round"/>
+<g fill="#1b2430"><circle cx="60" cy="260" r="4"/><circle cx="89.6" cy="255.3" r="4"/><circle cx="118.2" cy="246.1" r="4"/><circle cx="145" cy="232.4" r="4"/><circle cx="169" cy="214.8" r="4"/><circle cx="190" cy="193.8" r="4"/><circle cx="207.6" cy="169.8" r="4"/><circle cx="221.2" cy="143" r="4"/><circle cx="230.4" cy="114.5" r="4"/><circle cx="235.1" cy="84.8" r="4"/><circle cx="235.1" cy="54.8" r="6" fill="#e0952f"/></g>
+<text x="96" y="276" font-size="13" fill="#5b6878">9°</text><text x="150" y="252" font-size="13" fill="#5b6878">9+9+9 = 27°</text>
+<text x="246" y="58" font-size="14" fill="#e0952f">끝 (0.585, 0.685), 90°</text>
+<text x="40" y="294" font-size="14" fill="#5b6878">각도를 더해 가면: 마디마다 조금씩, 팔 전체는 둥글게</text>
+<line x1="520" y1="260" x2="820" y2="260" stroke="#c9d3dd" stroke-dasharray="4 5"/>
+<line x1="520" y1="260" x2="816.4" y2="213.2" stroke="#5b6878" stroke-width="7" stroke-linecap="round"/>
+<circle cx="816.4" cy="213.2" r="6" fill="#e0952f"/><text x="700" y="200" font-size="14" fill="#5b6878">끝 (0.988, 0.156)</text>
+<text x="500" y="294" font-size="14" fill="#5b6878">마디마다 같은 9°로 두면: 휘지 않고 기운 막대</text>
+</svg><figcaption>방향은 &#x27;쌓이는 값&#x27;입니다. 마디마다 꺾은 각도를 밑동부터 더해야 팔이 휩니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>마디마다 꺾는 각도를 바꿔 보세요. 9도면 팔 끝이 위를 봅니다.</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>마디마다 9도씩 기울이면 되죠? 계산 끝입니다!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>정말? &#x27;각도를 더하지 않기&#x27;를 켜 봐.</div></div><div class="say "><img src="img/cast/sia.png" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>팔이 하나도 안 휘고 비스듬한 막대가 돼요. 9도는 &#x27;바닥에서&#x27;가 아니라 &#x27;앞 마디에서&#x27; 꺾은 각도였어요.</div></div></div>
+  <div id="anim" data-hint="흰 점이 마디 이음매입니다. ▶를 누르면 마디가 하나씩 붙습니다." data-alt="팔 끝은 어디에 있을까 — 마디 잇기 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?segs=6">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch1.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch1.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="1장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>눈을 감고 &#x27;열 걸음 가고 오른쪽으로 조금 돌기&#x27;를 되풀이하면 큰 원을 그리며 걷게 됩니다. 도는 각도가 한 번씩 쌓이기 때문입니다.</p></div><div><h3>현장에서는</h3><p>산업용 로봇 팔은 관절 각도를 밑동부터 차례로 더해 손끝 위치를 계산합니다(정기구학). 게임 캐릭터의 꼬리, 밧줄, 머리카락도 짧은 마디를 이어 같은 방식으로 움직입니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>진짜 문어 팔에는 정해진 마디가 없고, 어디서든 늘어나고 줄어들고 비틀립니다. 여기서는 길이가 같은 마디가 한 평면에서만 꺾인다고 단순하게 봤습니다. 마디 수가 적으면 실제 곡선과 차이가 나는데(마디 10개일 때 끝 위치가 0.07 어긋남), 2장에서 이 차이를 없애는 &#x27;곡률&#x27;을 봅니다.</p><p class="kicker" style="margin:6px 0 0">문어 팔의 마디 없는 움직임: Yekutieli, Y. et al. (2005) Dynamic model of the octopus arm I, Journal of Neurophysiology 94(2)</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch01_segments.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>th += np.radians(bend_deg)</code></td><td>앞 마디 방향에 이번에 꺾은 각도를 더함 (도 → 라디안으로 바꿔서)</td></tr><tr><td><code>x.append(x[-1] + ds * np.cos(th))</code></td><td>지금 이음매에서 마디 길이만큼 θ 방향으로 감 (가로)</td></tr><tr><td><code>accumulate=False</code></td><td>실수 흉내: 각도를 쌓지 않고 마디마다 같은 방향</td></tr></table>
+    <pre class="code"><code># 1장 마디 잇기 — 팔을 짧은 마디로 나누고, 각도를 차례로 &#x27;더해 가며&#x27; 마디를 이어 끝 위치를 구한다.
+# 실행: python ch01_segments.py  →  ch01_segments.png
+import numpy as np
+import matplotlib.pyplot as plt
+
+def arm(n=10, L=1.0, bend_deg=9.0, accumulate=True):
+    ds = L / n
+    x, y, th = [0.0], [0.0], 0.0
+    for k in range(n):
+        if accumulate:
+            th += np.radians(bend_deg)          # 앞 마디의 방향 + 이 마디에서 꺾은 만큼
+        else:
+            th = np.radians(bend_deg)           # (실수) 마디마다 같은 방향
+        x.append(x[-1] + ds * np.cos(th)); y.append(y[-1] + ds * np.sin(th))
+    return np.array(x), np.array(y), np.degrees(th)
+
+for b in (0, 9):
+    x, y, th = arm(bend_deg=b)
+    print(f&quot;마디 10개, 마디마다 {b}도: 끝 방향 {th:.0f}도, 끝 위치 ({x[-1]:.3f}, {y[-1]:.3f})&quot;)
+x, y, _ = arm(bend_deg=9)
+print(f&quot;첫 마디 끝 ({x[1]:.4f}, {y[1]:.4f}), 둘째 마디 끝 ({x[2]:.4f}, {y[2]:.4f})&quot;)
+xw, yw, thw = arm(bend_deg=9, accumulate=False)
+print(f&quot;(실수) 각도를 더하지 않으면: 끝 위치 ({xw[-1]:.3f}, {yw[-1]:.3f}) — 휘지 않고 9도 기운 막대&quot;)
+x20, y20, _ = arm(n=20, bend_deg=4.5)
+print(f&quot;마디 20개, 마디마다 4.5도: 끝 위치 ({x20[-1]:.3f}, {y20[-1]:.3f})&quot;)
+
+fig, ax = plt.subplots(figsize=(6, 5), dpi=110)
+for (xx, yy), c, lab in (((x, y), &quot;#e2577f&quot;, &quot;add angles (correct)&quot;), ((xw, yw), &quot;#5b6878&quot;, &quot;same angle each (mistake)&quot;), ((x20, y20), &quot;#2f7fb8&quot;, &quot;20 segments x 4.5 deg&quot;)):
+    ax.plot(xx, yy, &quot;-o&quot;, color=c, ms=3, label=lab)
+ax.set_aspect(&quot;equal&quot;); ax.grid(alpha=.3); ax.legend(fontsize=8)
+ax.set_title(&quot;Octopus arm as chained segments (10 x 9 deg = 90 deg)&quot;)
+ax.set_xlabel(&quot;x&quot;); ax.set_ylabel(&quot;y&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch01_segments.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">마디 10개, 마디마다 0도: 끝 방향 0도, 끝 위치 (1.000, 0.000)
+마디 10개, 마디마다 9도: 끝 방향 90도, 끝 위치 (0.585, 0.685)
+첫 마디 끝 (0.0988, 0.0156), 둘째 마디 끝 (0.1939, 0.0465)
+(실수) 각도를 더하지 않으면: 끝 위치 (0.988, 0.156) — 휘지 않고 9도 기운 막대
+마디 20개, 마디마다 4.5도: 끝 위치 (0.611, 0.661)</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_09_octopus/blob/main/python/notebooks/ch01_segments.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch01_segments.webp" alt="팔 끝은 어디에 있을까 — 마디 잇기 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch01_segments.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 문어 팔을 &#x27;마디 잇기&#x27;로 그리는 코드를 써 줘.
+- 팔 길이 1을 마디 n개로 나눈다. 마디마다 앞 마디보다 bend_deg도 더 꺾는다(각도를 누적한다).
+- 다음 이음매 = 지금 이음매 + 마디 길이 × (cos θ, sin θ). 각도는 라디안으로 바꿔 쓴다.
+- 마디 10개, 마디마다 0도와 9도일 때 끝 방향(도)과 끝 위치를 소수 셋째 자리까지 출력한다.
+- 9도일 때 첫 마디 끝과 둘째 마디 끝을 소수 넷째 자리까지 출력한다.
+- 비교: 각도를 누적하지 않고 마디마다 9도로 둔 경우의 끝 위치를 출력한다.
+- 마디 20개, 마디마다 4.5도일 때 끝 위치를 출력한다.
+- 그림: 세 경우를 한 그림에 점과 선으로 그린다. 그래프 글자는 영어로.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>각도를 누적하지 않는지 — 9도에서 끝이 (0.585, 0.685)가 아니라 (0.988, 0.156)이면 마디마다 같은 방향을 쓴 것입니다.</li><li>도를 라디안으로 바꾸지 않고 np.cos(9)처럼 넣는지 — 끝 위치가 엉뚱하게 음수로 나오면 의심하세요.</li><li>마디 길이를 1 ÷ n이 아니라 1로 두어 팔이 n배 길어지지 않았는지 확인하세요.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch01 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. 각도는 쌓이므로 9 × 10 = 90도, 팔 끝이 위를 봅니다." data-wrong="각 마디는 앞 마디에서 9도 &#x27;더&#x27; 꺾어요. 열 번 쌓으면 몇 도일까요?"><b>질문 1. 마디 10개가 마디마다 9도씩 꺾이면 팔 끝은 처음보다 몇 도 돌아가 있나요?</b><div class="opts"><button class="opt" data-ok="0">9도</button><button class="opt" data-ok="1">90도</button><button class="opt" data-ok="0">10도</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 모든 마디가 같은 방향이라 휘지 않습니다. 끝은 (0.988, 0.156)이에요." data-wrong="마디가 모두 같은 방향을 가리키면 곧은 선이 돼요."><b>질문 2. 마디마다 같은 9도로 두는(각도를 더하지 않는) 팔은 어떤 모양이 될까요?</b><div class="opts"><button class="opt" data-ok="0">둥글게 휜다</button><button class="opt" data-ok="1">9도 기운 곧은 막대가 된다</button><button class="opt" data-ok="0">한 바퀴 감긴다</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 둘 다 90도 돌지만 끝은 (0.611, 0.661)과 (0.585, 0.685)로 조금 다릅니다. 2장에서 이 차이를 봅니다." data-wrong="4.5 × 20과 9 × 10을 비교해 보세요. 위치는 마디 수에 따라 조금 달라요."><b>질문 3. 마디 20개가 4.5도씩 꺾인 팔은 마디 10개가 9도씩 꺾인 팔과 비교하면?</b><div class="opts"><button class="opt" data-ok="1">끝 방향은 같고 위치는 조금 다르다</button><button class="opt" data-ok="0">완전히 같다</button><button class="opt" data-ok="0">끝 방향이 반이다</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch01.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>마디를 이으면 팔 끝을 구할 수 있습니다. 그런데 마디를 몇 개로 나누느냐에 따라 답이 조금씩 달라졌죠. 다음 장에서는 마디 수와 상관없는 &#x27;휘어진 정도&#x27;, 곡률을 봅니다.</div></div></div>
+</section>
+
+<section class="step" id="more"><h2>더 깊이 — 같이 읽으면 좋은 연구실 해설</h2><ul><li><a href="https://adminmrobo.github.io/nabla_field_lab/">같은 ∇, 다른 현장 — 로봇 팔이 닿는 곳</a> — 마디 각도를 바꾸면 팔 끝이 어디로 가는지 <span class="kicker">(<a href="https://ahnboat.xyz/#/lab-server/rack05/mathematics/calculus">ahnboat.xyz 서가</a>)</span></li><li><a href="https://adminmrobo.github.io/hello_space_lab/">나는 어디에 있는가? — 좌표계로 본 매핑</a> — 마디마다 자기 좌표를 들고 다니는 이유 <span class="kicker">(<a href="https://ahnboat.xyz/#/lab-server/rack05/mathematics/coordinate-space">ahnboat.xyz 서가</a>)</span></li><li><a href="https://adminmrobo.github.io/math_basic_for_ai_dictionary/03_vector_ops.html">수리 도감 03장 벡터 연산 — 더하기·내적·길이·각도</a> — 짧은 화살표를 이어 더하는 법 <span class="kicker">(<a href="https://ahnboat.xyz/#/lab-server/rack05/mathematics/math-for-ai">ahnboat.xyz 서가</a>)</span></li></ul><p class="kicker">adminmrobo.github.io의 다른 해설과, 같은 해설이 꽂힌 ahnboat.xyz 연구실 서가입니다.</p></section>
+
+<div class="pager"><a href="index.html"><small>← 처음으로</small>문어 수학 연구실</a><a class="next" href="ch02.html"><small>다음 장 →</small>2장 곡률</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>정기구학</dt><dd>관절 각도를 밑동부터 차례로 더해 끝 위치를 구하는 계산</dd><dt>누적 각도</dt><dd>앞 마디 방향에 이번에 꺾은 각도를 더해 얻는 방향</dd><dt>삼각비</dt><dd>방향 θ로 길이 1만큼 갈 때 가로 몫 cos θ, 세로 몫 sin θ</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/octopus-core.js">octopus-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch01.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>활동지 6장 · 문어 수학 연구실</title><link rel="icon" href="../img/favicon.svg">
+<style>
+ body { font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif; color:#1b2430; max-width:760px; margin:24px auto; padding:0 18px; line-height:1.7; }
+ h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:22px 0 8px; border-bottom:1px solid #d7dee6; padding-bottom:4px; }
+ .meta { color:#5b6878; font-size:13px; } .name { display:flex; gap:24px; margin:12px 0; font-size:14px; } .name span { flex:1; border-bottom:1px solid #9aa8b6; }
+ table { width:100%; border-collapse:collapse; font-size:14px; } td, th { border:1px solid #c9d3dd; padding:8px; vertical-align:top; height:34px; } th { background:#f3f6f9; text-align:left; }
+ .blank { border-bottom:1px dashed #9aa8b6; min-height:44px; color:#5b6878; font-size:13px; } .formula { font-family:ui-monospace,monospace; background:#fffaf2; border:1px dashed #e7cfa6; padding:8px 10px; border-radius:6px; }
+ .no-print { margin:10px 0; } .teacher { break-before:page; page-break-before:always; }
+ @media print { .no-print { display:none; } body { margin:0 auto; } }
+</style></head><body>
+<div class="no-print"><button onclick="print()">인쇄하기</button> · <a href="../ch06.html">6장 해설로</a></div>
+<div class="meta">문어 수학 연구실 · 활동지</div>
+<h1>6장 여덟 팔은 어떻게 의논할까 — 분산 제어</h1>
+<div class="name"><span>이름: </span><span>날짜: </span></div>
+<p><b>오늘의 목표</b> — 여덟 팔이 뇌의 명령을 기다리지 않고, 양옆 팔하고만 이야기해 갈 방향을 맞춥니다. 새 값 = 내 값 + ε × (이웃과의 차이 합).</p>
+<h2>1. 식을 말로 풀기</h2>
+<div class="formula">새 값ᵢ = 값ᵢ + ε × [(값ᵢ₋₁ − 값ᵢ) + (값ᵢ₊₁ − 값ᵢ)]<br>주고받는 양이 서로 같아서 합(평균)은 그대로, 차이는 매번 줄어듦</div>
+<p class="blank">이 식이 하는 일을 한 문장으로: </p>
+<h2>2. 실험 기록 (해설 페이지 ④ 또는 놀이터에서)</h2>
+<table><tr><th style="width:34%">바꾼 것</th><th>보인 것</th><th style="width:30%">왜 그럴까?</th></tr><tr><td>ε를 0, 0.25, 0.5로</td><td></td><td></td></tr><tr><td>ε를 0.6으로</td><td></td><td></td></tr><tr><td>&#x27;1번 팔이 먹이를 계속 느낌&#x27; 켜기</td><td></td><td></td></tr></table>
+<h2>3. 확인 질문</h2><ol><li><p>1번 팔 80도, 나머지 일곱 팔 0도에서 이웃끼리 충분히 이야기하면 모두 몇 도로 모일까요?</p><ol type="a"><li>80도</li><li>40도</li><li>10도</li></ol><p class="blank">내 답과 이유: </p></li><li><p>ε = 0.25로 한 번 이야기했을 때, 80도였던 1번 팔의 새 값은?</p><ol type="a"><li>60도</li><li>40도</li><li>20도</li></ol><p class="blank">내 답과 이유: </p></li><li><p>한 팔이 먹이를 계속 느끼며 80도를 붙들면 다른 팔들은?</p><ol type="a"><li>모두 80도로 모인다</li><li>10도로 모인다</li><li>그대로 0도</li></ol><p class="blank">내 답과 이유: </p></li></ol>
+<h2>4. AI 결과 확인 (해설 페이지 ⑦의 프롬프트)</h2>
+<table><tr><th style="width:30%">쓴 AI와 날짜</th><th>기준값 일치 (check_ai.py)</th><th>빼먹은 것·틀린 것</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>
+<div class="teacher"><h2>교사용 답</h2><ol><li>10도 — 맞아요. 주고받는 양이 같아 합 80이 그대로이니 평균 80 ÷ 8 = 10도로 모입니다.</li><li>40도 — 맞아요. 80 + 0.25 × (0 − 80 + 0 − 80) = 80 − 40 = 40도입니다.</li><li>모두 80도로 모인다 — 맞아요. 붙드는 팔이 있으면 평균이 아니라 그 팔의 값으로 모입니다. 한 팔이 무리를 이끕니다.</li></ol><p class="meta">숫자는 저장소의 python/ch06_consensus.py 실행 결과와 같습니다. 글 · 안상선 ((주)M-Robo 대표)</p></div>
+</body></html>

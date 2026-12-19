@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2장 얼마나 휘었을까 — 곡률 · 문어 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="&#x27;얼마나 휘었나&#x27;를 길이 1만큼 갈 때 방향이 바뀌는 양, 곡률 κ로 나타냅니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="2장 얼마나 휘었을까 — 곡률">
+<meta property="og:description" content="&#x27;얼마나 휘었나&#x27;를 길이 1만큼 갈 때 방향이 바뀌는 양, 곡률 κ로 나타냅니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_09_octopus/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "얼마나 휘었을까 — 곡률", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "문어 수학 연구실"}, "teaches": ["곡률", "곡률 반지름", "라디안"], "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch02.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 마디 잇기</a><a href="ch02.html" class=on>2 곡률</a><a href="ch03.html">3 굽힘 파도</a><a href="ch04.html">4 굵기의 네제곱</a><a href="ch05.html">5 비례 제어</a><a href="ch06.html">6 분산 제어</a><a href="ch07.html">7 박자 늦추기</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">문어 수학 연구실 · 2장</div>
+<h1>얼마나 휘었을까 — 곡률</h1>
+<figure class="hero"><img src="img/preview_curl.webp" alt="팔 끝이 돌돌 말린 문어. 끝으로 갈수록 가늘고 더 많이 휜다." width="1200" height="675"><figcaption>팔 끝이 돌돌 말린 문어. 끝으로 갈수록 가늘고 더 많이 휜다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> &#x27;얼마나 휘었나&#x27;를 길이 1만큼 갈 때 방향이 바뀌는 양, 곡률 κ로 나타냅니다.</li><li><b>왜 중요한가:</b> 곡률은 마디를 몇 개로 나누든 같은 값입니다. 곡률이 일정하면 팔은 반지름 1/κ인 원의 일부가 되어 끝 위치를 공식 하나로 구합니다.</li><li><b>현장에서는:</b> 도로와 철길의 굽은 정도(곡선 반지름), 롤러코스터 설계, 안경 렌즈, 자동차 핸들 각도가 모두 곡률로 계산됩니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 마디 잇기</span><i>→</i><span class="on">2 곡률</span><i>→</i><span class="">3 굽힘 파도</span><i>→</i><span class="">4 굵기의 네제곱</span><i>→</i><span class="">5 비례 제어</span><i>→</i><span class="">6 분산 제어</span><i>→</i><span class="">7 박자 늦추기</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>하루 씨, 1장에서 마디 10개로 9도씩 꺾었습니다. 마디 20개로 하면 몇 도씩 꺾어야 같은 팔이 될까요?</div></div><div class="say "><img src="img/cast/haru.png" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>마디가 두 배면 각도는 반, 4.5도요! 그런데 끝 위치가 0.585에서 0.611로 조금 바뀌었어요.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>그 차이를 없애려면 &#x27;마디마다 몇 도&#x27;가 아니라 &#x27;길이 1마다 몇 도&#x27;로 말해야 합니다. 그것이 곡률입니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 마디마다 꺾은 각도는 마디를 어떻게 나누느냐에 따라 달라집니다. 같은 팔을 두 사람이 다른 숫자로 말하게 됩니다.</p>
+      <p><b>앞 방법의 한계</b> — 마디 수를 늘리면 실제 모양에 가까워지지만 끝이 없습니다. 마디 100개도 정답과 0.007 차이가 납니다.</p>
+      <p><b>해법</b> — 꺾인 각도를 그 사이 길이로 나눕니다: κ = 각도(라디안) ÷ 길이. 9도 ÷ 0.1 = 4.5도 ÷ 0.05 = 길이 1마다 90도. κ가 일정하면 팔은 반지름 1/κ인 원호입니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 자동차 핸들을 한 각도로 꽉 잡고 달리면 차는 원을 그립니다. 핸들을 많이 꺾을수록(곡률이 클수록) 원이 작아집니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/haru.png" alt="하루"><div><b>하루</b> 라디안이 뭐고, 왜 1/κ가 반지름이에요?</div></div>
+      <p class="school">학교 수학으로 보면: 호의 길이 = 반지름 × 중심각(라디안), 원의 둘레 2πR</p>
+      <div class="formula">곡률 κ = 꺾인 각도(라디안) ÷ 길이,   반지름 R = 1 ÷ κ<br>곡률이 일정한 팔(길이 L)의 끝 = ( sin(κL) ÷ κ,  (1 − cos(κL)) ÷ κ )</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>라디안</b></td><td>각도를 &#x27;반지름 1인 원에서 호의 길이&#x27;로 잰 것. 180도 = π ≈ 3.14</td></tr><tr><td><b>κ (카파)</b></td><td>길이 1마다 방향이 바뀌는 양. 0이면 곧은 팔</td></tr><tr><td><b>R = 1/κ</b></td><td>호의 길이 = R × 각도 이므로, 길이 1에 각도 κ면 R × κ = 1</td></tr><tr><td><b>κL</b></td><td>팔 전체가 돈 각도</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>9도 = 0.157라디안, 마디 길이 0.1 → κ = 0.157 ÷ 0.1 = <b>1.571</b> (= π/2)</li><li>반지름 R = 1 ÷ 1.571 = <b>0.637</b> → 팔 끝 = (sin(π/2) ÷ 1.571, (1 − cos(π/2)) ÷ 1.571) = <b>(0.637, 0.637)</b></li><li>마디 5개 → 차이 0.142, 마디 10개 → 0.071, 마디 100개 → <b>0.007</b>: 마디를 늘리면 원호 답에 다가감</li><li>κ = 2π = 6.283이면 반지름 0.159, 팔이 한 바퀴 돌아 끝이 밑동 (0, 0)으로 돌아옴</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="하루"><div><b>하루</b> 곡률 하나만 알면 마디를 몇 개로 나누든 같은 팔이네요. 1장 답이 조금 달랐던 건 마디가 성글어서였어요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="길이가 같은 팔 네 개. 곡률 0.5, π/2, π, 2π로 갈수록 반지름이 작아지고 많이 말린다">
+<rect width="860" height="300" fill="#fff"/>
+<g transform="translate(120,250)">
+<line x1="0" y1="0" x2="260" y2="0" stroke="#c9d3dd" stroke-dasharray="4 5"/>
+<path d="M0 0 A520 520 0 0 0 254.6 -64.5" fill="none" stroke="#5b6878" stroke-width="6" stroke-linecap="round"/>
+<path d="M0 0 A165.5 165.5 0 0 0 165.5 -165.5" fill="none" stroke="#e2577f" stroke-width="7" stroke-linecap="round"/>
+<path d="M0 0 A82.8 82.8 0 0 0 0 -165.5" fill="none" stroke="#e0952f" stroke-width="6" stroke-linecap="round"/>
+<circle cx="0" cy="-41.4" r="41.4" fill="none" stroke="#2f7fb8" stroke-width="6"/>
+<circle cx="165.5" cy="-165.5" r="5" fill="#e2577f"/>
+<line x1="0" y1="0" x2="0" y2="-165.5" stroke="#e2577f" stroke-dasharray="3 4"/>
+<text x="6" y="-90" font-size="13" fill="#e2577f">R = 0.637</text>
+<text x="172" y="-170" font-size="13" fill="#e2577f">끝 (0.637, 0.637)</text>
+<text x="262" y="-60" font-size="13" fill="#5b6878">κ = 0.5</text><text x="-60" y="-160" font-size="13" fill="#e0952f">κ = π</text><text x="-70" y="-30" font-size="13" fill="#2f7fb8">κ = 2π</text>
+</g>
+<g transform="translate(560,40)" font-size="14" fill="#1b2430">
+<text x="0" y="20">같은 길이 1, 다른 곡률</text>
+<text x="0" y="56" fill="#5b6878">κ = 0.5  → 반지름 2, 살짝 휨</text>
+<text x="0" y="84" fill="#e2577f">κ = π/2 → 반지름 0.637, 4분의 1 바퀴</text>
+<text x="0" y="112" fill="#e0952f">κ = π    → 반지름 0.318, 반 바퀴</text>
+<text x="0" y="140" fill="#2f7fb8">κ = 2π  → 반지름 0.159, 한 바퀴</text>
+<text x="0" y="184" fill="#5b6878">곡률이 클수록 원이 작아짐: R = 1 ÷ κ</text>
+</g>
+</svg><figcaption>곡률은 &#x27;길이 1마다 몇 라디안 도나&#x27;입니다. 곡률이 일정하면 팔은 원의 일부가 됩니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>곡률 κ를 1.57로 두면 팔 끝이 위를 봅니다. 파란 점선 원과 겹쳐 보세요.</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>곡률 90이면 90도 휜 팔이죠. 숫자가 같으니까요!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>정말? 슬라이더를 끝까지 올려 봐. 7만 돼도 팔이 한 바퀴 넘게 감기는데?</div></div><div class="say "><img src="img/cast/haru.png" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>곡률은 라디안으로 재요. 90을 넣으면 반지름이 0.011, 팔이 점 하나 안에서 열네 바퀴나 돌아요.</div></div></div>
+  <div id="anim" data-hint="주황 점이 팔을 따라가며 방향이 얼마나 도는지 보여 줍니다. &#x27;1장의 마디 팔&#x27;을 켜면 비교할 수 있어요." data-alt="얼마나 휘었을까 — 곡률 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?curl=0.4&segs=40">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch2.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch2.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="2장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>고속도로 굽은 길에는 &#x27;곡선 반지름 500 m&#x27; 같은 기준이 있습니다. 반지름이 작을수록(곡률이 클수록) 급커브라 속도를 줄여야 합니다.</p></div><div><h3>현장에서는</h3><p>철길과 도로 설계, 롤러코스터 레일, 렌즈 깎기, 로봇 청소기의 회전 경로가 곡률로 계산됩니다. 연속체 로봇(뱀·문어처럼 휘는 로봇)은 &#x27;곡률이 일정한 토막 여러 개&#x27;로 팔 모양을 나타내는 방법을 널리 씁니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>문어 팔의 곡률은 한 팔 안에서도 자리마다 다르고, 팔은 평면 밖으로 비틀리기도 합니다. 여기서는 한 평면에서 곡률이 일정한 경우만 공식으로 풀었습니다. 곡률이 자리마다 다르면 1장처럼 잘게 나눠 더해야 합니다(3·4장이 그렇게 합니다).</p><p class="kicker" style="margin:6px 0 0">연속체 로봇의 일정 곡률 모델: Webster, R. J. & Jones, B. A. (2010) Design and Kinematic Modeling of Constant Curvature Continuum Robots: A Review, International Journal of Robotics Research 29(13)</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch02_curvature.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>k = np.radians(9) / 0.1</code></td><td>곡률 = 꺾인 각도(라디안) ÷ 길이</td></tr><tr><td><code>np.sin(kappa * L) / kappa</code></td><td>원호 끝의 가로 위치 (반지름 1/κ인 원)</td></tr><tr><td><code>np.cumsum(np.full(n, k / n))</code></td><td>마디 n개로 나눠 각도를 쌓는 1장 방식 (비교용)</td></tr></table>
+    <pre class="code"><code># 2장 곡률 — 얼마나 휘었나 = 길이 1만큼 갈 때 방향이 바뀌는 양. 곡률 κ가 일정하면 반지름 1/κ인 원의 일부가 된다.
+# 실행: python ch02_curvature.py  →  ch02_curvature.png
+import numpy as np
+import matplotlib.pyplot as plt
+
+def arc_tip(kappa, L=1.0):
+    if abs(kappa) &lt; 1e-12: return L, 0.0
+    return np.sin(kappa * L) / kappa, (1 - np.cos(kappa * L)) / kappa
+
+k = np.radians(9) / 0.1                       # 마디 0.1마다 9도
+print(f&quot;곡률 κ = 9도 ÷ 0.1 = {k:.4f} (라디안/길이), 반지름 1/κ = {1/k:.3f}&quot;)
+tx, ty = arc_tip(k)
+print(f&quot;곡률이 일정한 팔(길이 1)의 끝: ({tx:.3f}, {ty:.3f})&quot;)
+for kk in (np.pi, 2 * np.pi):
+    tx2, ty2 = arc_tip(kk)
+    print(f&quot;κ = {kk:.3f}: 반지름 {1/kk:.3f}, 끝 ({tx2:.3f}, {ty2:.3f})&quot;)
+print(f&quot;(실수) 도 단위 90을 그대로 쓰면 κ = 90 → 반지름 {1/90:.4f}: 팔이 작은 점 안에서 14바퀴 돌아버림 ({90/(2*np.pi):.1f}바퀴)&quot;)
+
+# 마디 수를 늘리면 1장의 마디 팔이 원호에 가까워진다
+for n in (5, 10, 100):
+    th = np.cumsum(np.full(n, k / n))          # 길이 1/n 마디마다 κ/n 씩 꺾기
+    x, y = np.sum(np.cos(th)) / n, np.sum(np.sin(th)) / n
+    print(f&quot;마디 {n}개로 이으면 끝 ({x:.4f}, {y:.4f}), 원호와의 차이 {np.hypot(x - tx, y - ty):.4f}&quot;)
+
+fig, ax = plt.subplots(figsize=(6, 5), dpi=110)
+s = np.linspace(0, 1, 200)
+for kk, c in ((np.pi / 2, &quot;#e2577f&quot;), (np.pi, &quot;#e0952f&quot;), (2 * np.pi, &quot;#2f7fb8&quot;), (0.5, &quot;#5b6878&quot;)):
+    ax.plot(np.sin(kk * s) / kk, (1 - np.cos(kk * s)) / kk, color=c, lw=2.5, label=f&quot;kappa = {kk:.2f}, R = {1/kk:.2f}&quot;)
+ax.set_aspect(&quot;equal&quot;); ax.grid(alpha=.3); ax.legend(fontsize=8)
+ax.set_title(&quot;Same length 1, different curvature&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch02_curvature.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">곡률 κ = 9도 ÷ 0.1 = 1.5708 (라디안/길이), 반지름 1/κ = 0.637
+곡률이 일정한 팔(길이 1)의 끝: (0.637, 0.637)
+κ = 3.142: 반지름 0.318, 끝 (0.000, 0.637)
+κ = 6.283: 반지름 0.159, 끝 (-0.000, 0.000)
+(실수) 도 단위 90을 그대로 쓰면 κ = 90 → 반지름 0.0111: 팔이 작은 점 안에서 14바퀴 돌아버림 (14.3바퀴)
+마디 5개로 이으면 끝 (0.5314, 0.7314), 원호와의 차이 0.1416
+마디 10개로 이으면 끝 (0.5853, 0.6853), 원호와의 차이 0.0707
+마디 100개로 이으면 끝 (0.6316, 0.6416), 원호와의 차이 0.0071</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_09_octopus/blob/main/python/notebooks/ch02_curvature.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch02_curvature.webp" alt="얼마나 휘었을까 — 곡률 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch02_curvature.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 &#x27;곡률이 일정한 문어 팔&#x27;을 그리는 코드를 써 줘.
+- 곡률 κ = 꺾인 각도(라디안) ÷ 길이. 마디 0.1마다 9도인 팔의 κ와 반지름 1/κ를 출력한다.
+- 곡률이 일정한 길이 L 팔의 끝 = (sin(κL)/κ, (1 − cos(κL))/κ). L = 1일 때 끝 위치를 소수 셋째 자리까지 출력한다. κ = 0이면 (L, 0).
+- κ = π와 κ = 2π일 때 반지름과 끝 위치를 출력한다.
+- 같은 곡률을 마디 5, 10, 100개로 나눠 각도를 쌓아 끝을 구하고, 원호 끝과의 거리를 출력한다.
+- 그림: κ = π/2, π, 2π, 0.5 네 팔을 한 그림에 그린다. 그래프 글자는 영어로.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>도를 라디안으로 바꾸지 않았는지 — κ가 1.571이 아니라 90으로 나오면 그 실수입니다.</li><li>κ = 0일 때 0으로 나누기 오류가 나는지 — 곧은 팔은 따로 (L, 0)을 돌려줘야 합니다.</li><li>끝 공식의 sin과 cos를 바꿔 써서 끝이 (0.637, 0.637)이 아닌 값이 나오지 않는지 κ = π로 확인하세요(정답 (0, 0.637)).</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch02 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. R = 1 ÷ κ = 1 ÷ 1.571 = 0.637입니다." data-wrong="곡률이 클수록 원은 작아져요. 반지름은 1 ÷ κ입니다."><b>질문 1. 곡률 κ = π/2 ≈ 1.571인 팔의 반지름은?</b><div class="opts"><button class="opt" data-ok="0">1.571</button><button class="opt" data-ok="1">0.637</button><button class="opt" data-ok="0">90</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 2π라디안은 한 바퀴라, 반지름 0.159인 원을 한 바퀴 돌아 제자리로 옵니다." data-wrong="2π라디안은 몇 도인가요? 한 바퀴 돌면 어디로 올까요?"><b>질문 2. 곡률이 2π인 길이 1 팔의 끝은 어디일까요?</b><div class="opts"><button class="opt" data-ok="0">(1, 0)</button><button class="opt" data-ok="1">밑동 (0, 0)</button><button class="opt" data-ok="0">(0, 1)</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 마디를 잘게 나눌수록 곡률로 구한 원호에 가까워집니다." data-wrong="마디가 촘촘할수록 곡선을 더 잘 따라가요."><b>질문 3. 마디 수를 5, 10, 100개로 늘리면 원호 끝과의 차이는?</b><div class="opts"><button class="opt" data-ok="1">0.142 → 0.071 → 0.007로 줄어든다</button><button class="opt" data-ok="0">늘 같다</button><button class="opt" data-ok="0">커진다</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch02.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>곡률로 팔 모양을 말할 수 있게 되었습니다. 그런데 문어는 팔을 뻗을 때 이 곡률을 마디마다 따로 정하지 않습니다. 다음 장에서 문어가 쓰는 놀라운 지름길을 봅니다.</div></div></div>
+</section>
+
+<section class="step" id="more"><h2>더 깊이 — 같이 읽으면 좋은 연구실 해설</h2><ul><li><a href="https://adminmrobo.github.io/covariant_chase_lab/">주판봇의 초파리 추적 대작전 ① 공변미분 — 진짜로 꺾인 만큼만 재기</a> — &#x27;얼마나 꺾였나&#x27;를 재는 또 다른 눈 <span class="kicker">(<a href="https://ahnboat.xyz/#/lab-server/rack05/mathematics/calculus">ahnboat.xyz 서가</a>)</span></li><li><a href="https://adminmrobo.github.io/curved_space_lab/">굽은 지구 구조 작전 — 무인도 세 곳의 조난 신호와 최단 거리</a> — 곡률이 있는 땅에서 길이 어떻게 휘는지 <span class="kicker">(<a href="https://ahnboat.xyz/#/lab-server/rack05/coordinate-space/space">ahnboat.xyz 서가</a>)</span></li><li><a href="https://adminmrobo.github.io/topology_ai_lab/appendix_gauss_bonnet.html">위상수학 교실 부록 · 휘어짐을 모두 더하면 — 가우스–보네</a> — 곡률을 끝까지 더하면 꺾인 각도가 된다 <span class="kicker">(<a href="https://ahnboat.xyz/#/lab-server/rack05/mathematics/topology">ahnboat.xyz 서가</a>)</span></li></ul><p class="kicker">adminmrobo.github.io의 다른 해설과, 같은 해설이 꽂힌 ahnboat.xyz 연구실 서가입니다.</p></section>
+
+<div class="pager"><a href="ch01.html"><small>← 앞 장</small>1장 마디 잇기</a><a class="next" href="ch03.html"><small>다음 장 →</small>3장 굽힘 파도</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>곡률</dt><dd>곡선을 따라 길이 1만큼 갈 때 방향이 바뀌는 양(라디안). κ = 1/R</dd><dt>곡률 반지름</dt><dd>그 자리에서 곡선과 가장 잘 맞는 원의 반지름 1/κ</dd><dt>라디안</dt><dd>반지름 1인 원에서 호의 길이로 잰 각도. 180도 = π</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/octopus-core.js">octopus-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch02.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

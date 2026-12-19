@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6장 여덟 팔은 어떻게 의논할까 — 분산 제어 · 문어 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="여덟 팔이 뇌의 명령을 기다리지 않고, 양옆 팔하고만 이야기해 갈 방향을 맞춥니다. 새 값 = 내 값 + ε × (이웃과의 차이 합).">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="6장 여덟 팔은 어떻게 의논할까 — 분산 제어">
+<meta property="og:description" content="여덟 팔이 뇌의 명령을 기다리지 않고, 양옆 팔하고만 이야기해 갈 방향을 맞춥니다. 새 값 = 내 값 + ε × (이웃과의 차이 합).">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_09_octopus/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "여덟 팔은 어떻게 의논할까 — 분산 제어", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "문어 수학 연구실"}, "teaches": ["분산 제어", "합의 알고리즘", "말초 신경계"], "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch06.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 마디 잇기</a><a href="ch02.html">2 곡률</a><a href="ch03.html">3 굽힘 파도</a><a href="ch04.html">4 굵기의 네제곱</a><a href="ch05.html">5 비례 제어</a><a href="ch06.html" class=on>6 분산 제어</a><a href="ch07.html">7 박자 늦추기</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">문어 수학 연구실 · 6장</div>
+<h1>여덟 팔은 어떻게 의논할까 — 분산 제어</h1>
+<figure class="hero"><img src="img/preview_sea.webp" alt="넓은 바닥을 기어 다니는 문어 세 마리." width="1200" height="675"><figcaption>넓은 바닥을 기어 다니는 문어 세 마리.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 여덟 팔이 뇌의 명령을 기다리지 않고, 양옆 팔하고만 이야기해 갈 방향을 맞춥니다. 새 값 = 내 값 + ε × (이웃과의 차이 합).</li><li><b>왜 중요한가:</b> 중앙 뇌가 팔 8개 × 마디 24개 = 192개 각도를 모두 정하면 너무 바쁩니다. 이웃끼리 맞추면 팔마다 이웃 둘만 보면 되고, 평균은 그대로 지켜집니다.</li><li><b>현장에서는:</b> 드론 떼 비행, 전력망의 주파수 맞추기, 센서 네트워크, 블록체인처럼 &#x27;대장 없이 의견 모으기&#x27;에 같은 계산을 씁니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 마디 잇기</span><i>→</i><span class="">2 곡률</span><i>→</i><span class="">3 굽힘 파도</span><i>→</i><span class="">4 굵기의 네제곱</span><i>→</i><span class="">5 비례 제어</span><i>→</i><span class="on">6 분산 제어</span><i>→</i><span class="">7 박자 늦추기</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>모아 씨, 반 친구 여덟 명이 둥글게 앉아 소풍 장소를 정해요. 선생님 없이 옆 친구하고만 이야기할 수 있다면?</div></div><div class="say "><img src="img/cast/moa.png" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>옆 친구 의견을 조금씩 따라가다 보면… 결국 다 비슷해지겠네요?</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>맞아요. 문어 팔도 그렇게 합니다. 이웃 팔의 신경끼리 고리처럼 이어져 있거든요.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 여덟 팔이 제각각 먹이를 느끼거나 장애물에 닿습니다. 문어 전체는 한 방향으로 가야 합니다.</p>
+      <p><b>앞 방법의 한계</b> — 뇌가 모든 팔의 모든 마디를 정하면 한 번에 192개 각도를 계산해야 하고, 팔에서 뇌까지 신호가 오가는 동안 늦어집니다. 뇌 하나가 고장 나면 모두 멈춥니다.</p>
+      <p><b>해법</b> — 팔마다 &#x27;가고 싶은 방향&#x27; 값을 갖고, 양옆 팔과의 차이를 조금씩 줄입니다. 먹이를 직접 느낀 팔은 제 값을 붙들고, 나머지는 이웃을 따라 모입니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 둥글게 앉아 귓속말로 옆 사람과 의견을 반씩 맞추다 보면, 대장이 없어도 모두의 생각이 한 점으로 모입니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/moa.png" alt="모아"><div><b>모아</b> 이웃이랑 맞추기만 하는데 왜 평균이 그대로예요?</div></div>
+      <p class="school">학교 수학으로 보면: 평균, 합, 반복해서 곱해지는 비율</p>
+      <div class="formula">새 값ᵢ = 값ᵢ + ε × [(값ᵢ₋₁ − 값ᵢ) + (값ᵢ₊₁ − 값ᵢ)]<br>주고받는 양이 서로 같아서 합(평균)은 그대로, 차이는 매번 줄어듦</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>i − 1, i + 1</b></td><td>양옆 팔. 8번 팔의 옆은 1번 팔(고리)</td></tr><tr><td><b>ε (엡실론)</b></td><td>이웃 쪽으로 얼마나 다가갈까. 0이면 이야기 안 함</td></tr><tr><td><b>평균이 그대로</b></td><td>내가 이웃 쪽으로 간 만큼 이웃도 내 쪽으로 옴 → 더하면 0</td></tr><tr><td><b>ε ≤ 0.5</b></td><td>너무 크면 이웃을 지나쳐 거꾸로 튐</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>처음: 1번 팔만 먹이를 느껴 80도, 나머지 0도 → 평균 <b>10도</b>, 차이 80도</li><li>ε = 0.25로 1번 이야기: 1번 팔 80 + 0.25 × (0 − 80 + 0 − 80) = <b>40도</b>, 양옆 팔 0 + 0.25 × 80 = 20도</li><li>10번 뒤 평균 <b>10.0도</b>(그대로), 차이 8.21도 → 24번이면 차이가 1도 아래</li><li>(실수) ε = 0.6: 1번 뒤 1번 팔 <b>−16도</b> — 이웃을 지나쳐 거꾸로 튐</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.png" alt="모아"><div><b>모아</b> 모두 조금씩만 주고받으니 전체 합은 그대로고, 어느새 다 같은 10도로 모이네요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="왼쪽은 뇌가 팔 여덟 개 모두와 선으로 이어진 중앙 제어, 오른쪽은 팔이 양옆 팔과만 고리로 이어진 분산 제어">
+<rect width="860" height="300" fill="#fff"/>
+<g transform="translate(200,140)">
+<g stroke="#c9d3dd" stroke-width="2"><line x1="0" y1="0" x2="0" y2="-100"/><line x1="0" y1="0" x2="71" y2="-71"/><line x1="0" y1="0" x2="100" y2="0"/><line x1="0" y1="0" x2="71" y2="71"/><line x1="0" y1="0" x2="0" y2="100"/><line x1="0" y1="0" x2="-71" y2="71"/><line x1="0" y1="0" x2="-100" y2="0"/><line x1="0" y1="0" x2="-71" y2="-71"/></g>
+<circle r="30" fill="#e2577f"/><text y="5" font-size="14" fill="#fff" text-anchor="middle">뇌</text>
+<g fill="#f9d7cf" stroke="#e2577f"><circle cx="0" cy="-100" r="14"/><circle cx="71" cy="-71" r="14"/><circle cx="100" cy="0" r="14"/><circle cx="71" cy="71" r="14"/><circle cx="0" cy="100" r="14"/><circle cx="-71" cy="71" r="14"/><circle cx="-100" cy="0" r="14"/><circle cx="-71" cy="-71" r="14"/></g>
+<text x="-140" y="150" font-size="14" fill="#5b6878">중앙 제어: 뇌가 192개 각도를 모두</text>
+</g>
+<g transform="translate(620,140)">
+<polygon points="0,-100 71,-71 100,0 71,71 0,100 -71,71 -100,0 -71,-71" fill="none" stroke="#2e9d6a" stroke-width="3"/>
+<circle r="30" fill="#f6f8fb" stroke="#c9d3dd"/><text y="5" font-size="13" fill="#5b6878" text-anchor="middle">방향만</text>
+<g fill="#f9d7cf" stroke="#e2577f"><circle cx="0" cy="-100" r="14" fill="#cfeedd" stroke="#2e9d6a"/><circle cx="71" cy="-71" r="14"/><circle cx="100" cy="0" r="14"/><circle cx="71" cy="71" r="14"/><circle cx="0" cy="100" r="14"/><circle cx="-71" cy="71" r="14"/><circle cx="-100" cy="0" r="14"/><circle cx="-71" cy="-71" r="14"/></g>
+<text x="18" y="-108" font-size="12" fill="#2e9d6a">먹이 느낌 80°</text>
+<text x="-140" y="150" font-size="14" fill="#5b6878">분산 제어: 팔마다 이웃 둘과만</text>
+</g>
+</svg><figcaption>분산 제어에서는 팔이 양옆 팔과만 이야기합니다. 그래도 평균은 지켜지고 의견은 한 점으로 모입니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>▶를 누르면 0.4초마다 팔들이 이웃과 한 번씩 이야기합니다. 막대가 어떻게 바뀌나요?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>빨리 모이려면 ε를 0.6으로 올리면 되겠죠!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>해 봐. 1번 팔 막대를 잘 봐.</div></div><div class="say "><img src="img/cast/moa.png" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>1번 팔이 80도에서 −16도로 확 뒤집혀요. 이웃 쪽으로 너무 많이 가서 지나친 거예요. 0.5까지만 올려야 해요.</div></div></div>
+  <div id="anim" data-hint="&#x27;1번 팔이 먹이를 계속 느낌&#x27;을 켜면 모든 팔이 80도로 모입니다. 붙드는 팔 하나가 무리를 이끕니다." data-alt="여덟 팔은 어떻게 의논할까 — 분산 제어 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?talk=0.05">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch6.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch6.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="6장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>박수를 치는 관객은 지휘자 없이도 옆 사람 소리를 들으며 어느새 박자를 맞춥니다. 철새 떼, 물고기 떼도 이웃 몇 마리만 보고 방향을 맞춥니다.</p></div><div><h3>현장에서는</h3><p>여러 드론이 대형을 맞추는 군집 비행, 발전소들이 전력망 주파수를 맞추는 일, 센서들이 평균 온도를 함께 계산하는 일에 &#x27;합의(컨센서스) 알고리즘&#x27;을 씁니다. 대장이 없어 한 곳이 고장 나도 나머지가 계속 일합니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>실제 문어 신경 5억 개 가운데 약 3분의 2가 팔에 있고, 이웃 팔의 신경끼리는 몸통 쪽 고리 신경으로 이어져 있습니다. 하지만 팔들이 정확히 이 식으로 의견을 맞춘다는 증거는 아닙니다. 여기서는 &#x27;이웃끼리만 이야기해도 모일 수 있다&#x27;는 원리를 가장 단순한 식으로 보였습니다. 또 각도는 360도에서 다시 0이 되므로, 엔진에서는 차이를 −180~180도로 바꿔 씁니다.</p><p class="kicker" style="margin:6px 0 0">Hochner, B. (2012) An embodied view of octopus neurobiology, Current Biology 22(20) · Olfati-Saber, R. et al. (2007) Consensus and cooperation in networked multi-agent systems, Proceedings of the IEEE 95(1)</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch06_consensus.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>np.roll(h, 1) - h + np.roll(h, -1) - h</code></td><td>왼쪽 이웃과의 차이 + 오른쪽 이웃과의 차이 (고리처럼 이어짐)</td></tr><tr><td><code>h + e * (...)</code></td><td>그 합의 ε배만큼 이웃 쪽으로 다가감</td></tr><tr><td><code>np.ptp(x)</code></td><td>가장 큰 값 − 가장 작은 값 (의견 차이)</td></tr></table>
+    <pre class="code"><code># 6장 분산 제어 — 여덟 팔이 양옆 팔과만 이야기해 갈 방향을 맞춘다. 새 값 = 내 값 + ε × (이웃과의 차이 합).
+# 합(평균)은 그대로이고 차이만 줄어든다.
+# 실행: python ch06_consensus.py  →  ch06_consensus.png
+import numpy as np
+import matplotlib.pyplot as plt
+
+h0 = np.array([80, 0, 0, 0, 0, 0, 0, 0], float)  # 1번 팔만 먹이를 느낌(80도), 나머지는 0도
+eps = 0.25
+def step(h, e=eps):
+    return h + e * (np.roll(h, 1) - h + np.roll(h, -1) - h)   # 양옆 이웃 (원형으로 이어짐)
+
+h, hist = h0.copy(), [h0.copy()]
+for _ in range(40):
+    h = step(h); hist.append(h.copy())
+hist = np.array(hist)
+print(f&quot;처음 평균 {h0.mean():.1f}도, 처음 차이(최대 − 최소) {np.ptp(h0):.0f}도&quot;)
+print(&quot;1번 뒤:&quot;, &quot; &quot;.join(f&quot;{x:.0f}&quot; for x in hist[1]))
+print(f&quot;10번 뒤 평균 {hist[10].mean():.1f}도, 차이 {np.ptp(hist[10]):.2f}도&quot;)
+n1 = next(i for i, x in enumerate(hist) if np.ptp(x) &lt; 1)
+print(f&quot;차이가 1도 아래로: {n1}번&quot;)
+lam = 1 - 2 * eps * (1 - np.cos(2 * np.pi / 8))
+print(f&quot;가장 느리게 줄어드는 몫: 1 − 2ε(1 − cos 45°) = {lam:.4f}&quot;)
+hb = step(h0, 0.6)
+print(f&quot;(실수) ε = 0.6이면 1번 뒤 1번 팔 {hb[0]:.0f}도 → 거꾸로 튐, 이웃 {hb[1]:.0f}도&quot;)
+print(f&quot;중앙 뇌가 모든 마디를 정하면 한 번에 8 × 24 = {8*24}개 각도, 팔끼리 이야기하면 팔마다 2개&quot;)
+
+fig, ax = plt.subplots(figsize=(7, 4.2), dpi=110)
+cols = plt.cm.viridis(np.linspace(0, 1, 8))
+for i in range(8): ax.plot(hist[:, i], color=cols[i], label=f&quot;arm {i+1}&quot;)
+ax.axhline(h0.mean(), color=&quot;k&quot;, ls=&quot;:&quot;, lw=1, label=&quot;average 10&quot;)
+ax.set_xlabel(&quot;round&quot;); ax.set_ylabel(&quot;heading (deg)&quot;); ax.legend(fontsize=7, ncol=3)
+ax.set_title(&quot;Each arm talks only to its two neighbours&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch06_consensus.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">처음 평균 10.0도, 처음 차이(최대 − 최소) 80도
+1번 뒤: 40 20 0 0 0 0 0 20
+10번 뒤 평균 10.0도, 차이 8.21도
+차이가 1도 아래로: 24번
+가장 느리게 줄어드는 몫: 1 − 2ε(1 − cos 45°) = 0.8536
+(실수) ε = 0.6이면 1번 뒤 1번 팔 -16도 → 거꾸로 튐, 이웃 48도
+중앙 뇌가 모든 마디를 정하면 한 번에 8 × 24 = 192개 각도, 팔끼리 이야기하면 팔마다 2개</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_09_octopus/blob/main/python/notebooks/ch06_consensus.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch06_consensus.webp" alt="여덟 팔은 어떻게 의논할까 — 분산 제어 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch06_consensus.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 문어 여덟 팔의 &#x27;분산 제어(이웃끼리 합의)&#x27;를 흉내 내는 코드를 써 줘.
+- 팔 8개가 고리로 이어져 있다(1번의 이웃은 8번과 2번). 처음 값: 1번 80도, 나머지 0도.
+- 한 번 이야기할 때 새 값ᵢ = 값ᵢ + ε × ((왼쪽 − 값ᵢ) + (오른쪽 − 값ᵢ)), ε = 0.25. 모든 팔을 동시에 바꾼다.
+- 출력: 처음 평균과 차이(최대 − 최소), 1번 뒤 여덟 값(정수), 10번 뒤 평균과 차이(소수 둘째), 차이가 1도 아래로 내려가는 횟수.
+- 1 − 2ε(1 − cos 45°)를 소수 넷째 자리까지 출력한다.
+- 비교: ε = 0.6으로 1번 이야기한 뒤 1번 팔과 2번 팔 값을 출력한다.
+- 그림: 40번 동안 여덟 팔의 값 변화와 평균선. 그래프 글자는 영어로.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>팔 값을 하나씩 차례로 바꿔(바뀐 값을 바로 이웃 계산에 써서) 평균이 10에서 벗어나는지 — 동시에 바꿔야 평균이 그대로입니다.</li><li>고리로 잇지 않고 1번과 8번을 끝으로 두는지 — 1번 뒤 8번 팔이 20이 아니라 0이면 그 실수입니다.</li><li>ε를 0.5보다 크게 두고도 경고 없이 지나가는지, ε = 0.6에서 1번 팔이 −16도로 뒤집히는지 확인하세요.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch06 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. 주고받는 양이 같아 합 80이 그대로이니 평균 80 ÷ 8 = 10도로 모입니다." data-wrong="합은 변하지 않아요. 80을 팔 여덟 개에 고르게 나눠 보세요."><b>질문 1. 1번 팔 80도, 나머지 일곱 팔 0도에서 이웃끼리 충분히 이야기하면 모두 몇 도로 모일까요?</b><div class="opts"><button class="opt" data-ok="0">80도</button><button class="opt" data-ok="0">40도</button><button class="opt" data-ok="1">10도</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 80 + 0.25 × (0 − 80 + 0 − 80) = 80 − 40 = 40도입니다." data-wrong="양옆 차이는 각각 −80이에요. 합에 0.25를 곱해 80에 더해 보세요."><b>질문 2. ε = 0.25로 한 번 이야기했을 때, 80도였던 1번 팔의 새 값은?</b><div class="opts"><button class="opt" data-ok="0">60도</button><button class="opt" data-ok="1">40도</button><button class="opt" data-ok="0">20도</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 붙드는 팔이 있으면 평균이 아니라 그 팔의 값으로 모입니다. 한 팔이 무리를 이끕니다." data-wrong="실험에서 &#x27;1번 팔이 먹이를 계속 느낌&#x27;을 켜 보세요."><b>질문 3. 한 팔이 먹이를 계속 느끼며 80도를 붙들면 다른 팔들은?</b><div class="opts"><button class="opt" data-ok="1">모두 80도로 모인다</button><button class="opt" data-ok="0">10도로 모인다</button><button class="opt" data-ok="0">그대로 0도</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch06.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>여덟 팔이 갈 방향을 함께 정했습니다. 이제 정말로 걸어갈 차례입니다. 여덟 팔이 한꺼번에 밀면 어떻게 될까요? 마지막 장에서 박자를 봅니다.</div></div></div>
+</section>
+
+<section class="step" id="more"><h2>더 깊이 — 같이 읽으면 좋은 연구실 해설</h2><ul><li><a href="https://adminmrobo.github.io/graph_theory_lab/01_graph_fundamentals.html">그래프 이론 연구실 01 그래프 기초 — 점과 선으로 관계 적기</a> — 여덟 팔의 고리를 점과 선으로 보기 <span class="kicker">(<a href="https://ahnboat.xyz/#/lab-server/rack05/mathematics/graph-theory">ahnboat.xyz 서가</a>)</span></li><li><a href="https://adminmrobo.github.io/graph_theory_lab/09_spectral_graph_theory.html">그래프 이론 연구실 09 스펙트럼 그래프 이론</a> — 합의가 얼마나 빨리 맞춰지는지 정하는 그래프의 숫자 <span class="kicker">(<a href="https://ahnboat.xyz/#/lab-server/rack05/mathematics/graph-theory">ahnboat.xyz 서가</a>)</span></li><li><a href="https://adminmrobo.github.io/blockchain_finance_ch03/3-01_pow-vs-pos.html">블록체인 3장 · 작업증명과 지분증명</a> — 대장 없이 모두가 같은 장부에 합의하는 다른 방법 <span class="kicker">(<a href="https://ahnboat.xyz/#/lab-server/rack06/blockchain/blockchain-finance">ahnboat.xyz 서가</a>)</span></li></ul><p class="kicker">adminmrobo.github.io의 다른 해설과, 같은 해설이 꽂힌 ahnboat.xyz 연구실 서가입니다.</p></section>
+
+<div class="pager"><a href="ch05.html"><small>← 앞 장</small>5장 비례 제어</a><a class="next" href="ch07.html"><small>다음 장 →</small>7장 박자 늦추기</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>분산 제어</dt><dd>중앙 대장 없이 부분들이 이웃과 정보를 주고받아 함께 결정하는 방식</dd><dt>합의 알고리즘</dt><dd>이웃과의 차이를 조금씩 줄여 모두의 값을 평균으로 모으는 반복 계산</dd><dt>말초 신경계</dt><dd>뇌 밖에 있는 신경. 문어는 신경의 약 3분의 2가 팔에 있음</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/octopus-core.js">octopus-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch06.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>
