@@ -6,7 +6,9 @@
 
 생물 수학 시리즈 9편 · 1편 [해파리](https://github.com/adminmrobo/creature_math_01_jellyfish) · 2편 [슬라임](https://github.com/adminmrobo/creature_math_02_slime) · 3편 [아메바](https://github.com/adminmrobo/creature_math_03_amoeba) · 4편 [바이러스](https://github.com/adminmrobo/creature_math_04_virus)
 
-![미리 보기](img/preview_one.webp)
+![연구실 식구 표지](img/cover_octopus.webp)
+
+![3D 놀이터 미리 보기](img/preview_one.webp)
 
 ## 들어 있는 것
 
@@ -61,7 +63,11 @@ python3 -m http.server 8000
 
 ## 그림
 
-표지와 장면 그림 4장은 GPT 이미지 생성(치비 피규어 화풍)으로 만들 예정입니다(요청 목록 `img/jobs/gpt_jobs_r1.jsonl`). 그림이 들어오기 전에는 3D 미리 보기로 대신합니다. 연구실 공통 수위 기준을 따릅니다.
+`img/`의 표지와 장면 그림 4장은 GPT 이미지 생성(치비 피규어 화풍)으로 만들었습니다(요청 목록 `img/jobs/gpt_jobs_r1.jsonl`, 문어 봇 설정 시트 `img/refs/ref_octopusbot_sheet.png`). 연구실 공통 수위 기준을 따랐습니다.
+
+![표지](img/cover_octopus.webp)
+
+![문어 봇이 여덟 팔을 차례로 내디디며 걷는 장면](img/scene_04_eight_arms_march.webp)
 
 ## 참고
 

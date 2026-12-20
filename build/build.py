@@ -410,13 +410,13 @@ BODY = """</style>
 
 def index_page():
     head = open(os.path.join(ROOT, "build", "index_head.html"), encoding="utf-8").read()
-    cover = ("img/cover_octopus.webp", "연구실 식구 표지: 하얀 연구실 가운데에서 주황빛 문어 봇이 여덟 팔을 펼치고, 팔 하나는 곧게 뻗어 모아가 내민 먹이를 향하고 나머지 팔 끝은 돌돌 말려 있다. 시아는 줄자로 팔을 재고, 하루는 쪼그려 앉아 말린 끝을 보고, 박사가 가리키고, 주판봇은 박자표를 들고, 초파리는 팔 하나에 매달려 있다") \
+    cover = ("img/cover_octopus.webp", "연구실 식구 표지: 하얀 연구실 가운데에서 주황빛 문어 봇이 여덟 팔을 펼치고, 팔 하나는 모아가 내민 새우 쪽으로 뻗어 있고 팔 끝마다 돌돌 말려 있다. 시아는 줄자로 팔을 재고, 하루는 두 손으로 턱을 괴고 쪼그려 앉아 있고, 박사가 손가락을 들어 가리키고, 주판봇은 박자표를 들고, 초파리는 팔 하나에 매달려 있다") \
         if exists("img/cover_octopus.webp") else PREVIEWS["one"]
     ws = " · ".join(f'<a href="worksheet/{c["slug"]}.html">{c["num"]}장</a>' for c in CHAPTERS)
     kg = "\n".join(f'<dt>{E(a)}</dt><dd>{E(b)} <a href="{c["slug"]}.html">({c["num"]}장)</a></dd>' for c in CHAPTERS for a, b in c["kg"])
     gallery = [("sia", "1·2장 마디와 곡률", "시아가 팔을 마디마다 잽니다. 마디마다 조금씩 꺾인 각도가 쌓여 팔 전체가 둥근 호를 그립니다."),
                ("moa", "3·5장 뻗기와 겨누기", "모아가 내민 먹이 쪽으로 굽은 곳 하나가 달려갑니다. 지나간 자리는 곧게 펴지고, 팔 방향은 오차를 줄여 가며 먹이를 겨눕니다."),
-               ("haru", "4장 말린 끝", "가는 끝은 굵은 밑동보다 120배 넘게 잘 휩니다. 그래서 끝만 달팽이처럼 돌돌 말립니다."),
+               ("haru", "4장 말린 끝", "가는 끝은 굵은 밑동보다 120배 넘게 잘 휩니다. 그래서 굵은 밑동은 곧게 버티고, 가는 끝만 말립니다."),
                ("march", "6·7장 여덟 팔", "팔끼리 이웃과 의논해 방향을 맞추고, 45도씩 늦춘 박자로 차례로 내디딥니다.")]
     gal = ""
     if all(exists(SCENES[k][0]) for k, _, _ in gallery):
