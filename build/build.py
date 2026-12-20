@@ -47,9 +47,9 @@ def chapter_refs(c):
         from refs import REFS, SHELF
     except ImportError:
         return ""
-    items = "".join(f'<li><a href="{u}">{E(t)}</a> — {E(why)} <span class="kicker">(<a href="{SHELF[sh]}">ahnboat.xyz 서가</a>)</span></li>' for t, u, why, sh in REFS.get(c["num"], []))
+    items = "".join(f'<li><a href="{u}">{E(t)}</a> — {E(why)}</li>' for t, u, why, sh in REFS.get(c["num"], []))
     if not items: return ""
-    return f'''<section class="step" id="more"><h2>더 깊이 — 같이 읽으면 좋은 연구실 해설</h2><ul>{items}</ul><p class="kicker">adminmrobo.github.io의 다른 해설과, 같은 해설이 꽂힌 ahnboat.xyz 연구실 서가입니다.</p></section>'''
+    return f'''<section class="step" id="more"><h2>더 깊이 — 같이 읽으면 좋은 연구실 해설</h2><ul>{items}</ul><p class="kicker">adminmrobo.github.io에 있는 같은 연구실의 다른 해설입니다.</p></section>'''
 
 def page(c):
     m, w = c["math"], c["why"]
