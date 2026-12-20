@@ -308,15 +308,14 @@ def exists(p): return os.path.exists(os.path.join(ROOT, p))
 
 def refs_html():
     try:
-        from refs import REFS, SHELF
+        from refs import REFS
     except ImportError:
         return ""
-    out = []
-    for c in CHAPTERS:
-        lis = "".join(f'<li><a href="{E(u)}">{E(t)}</a> <span>— {E(d)} (<a href="{SHELF[sh]}">ahnboat.xyz 서가</a>)</span></li>' for t, u, d, sh in REFS.get(c["num"], []))
-        if lis: out.append(f'<div class="refs-group"><h3>{c["num"]}장 · {E(c["short"])}</h3><ul>{lis}</ul></div>')
-    return ('<h2 id="refs">함께 읽으면 좋은 글 — 참고 학습</h2>\n  <p class="toc-lead">adminmrobo.github.io의 다른 해설과, 같은 해설이 꽂힌 ahnboat.xyz 연구실 서가입니다. 장을 읽기 전이나 뒤에 곁들여 보세요.</p>\n  <div class="refs">'
-            + "".join(out) + "</div>")
+    rows = "".join(f'<tr><td style="white-space:nowrap">{c["num"]}장</td><td><a href="{E(u)}">{E(t)}</a></td><td>{E(d)}</td></tr>' for c in CHAPTERS for t, u, d, sh in REFS.get(c["num"], []))
+    if not rows: return ""
+    return ('<h2 id="refs">참고 학습 — 함께 읽으면 좋은 글</h2>\n  <p style="font-size:14px;color:var(--sub);margin:0 0 8px">같은 연구실의 다른 해설 가운데, 이 편의 장과 이어지는 글을 골랐습니다(목록 기준 2026-12-19).</p>\n'
+            f'  <table>\n    <tr><th>장</th><th>글</th><th>이어지는 점</th></tr>{rows}\n  </table>\n'
+            '  <p style="font-size:14px;margin-top:4px"><b>더 보기</b>: <a href="https://adminmrobo.github.io/">adminmrobo.github.io 전체 해설</a> · <a href="https://ahnboat.xyz/articlestudy/">ahnboat.xyz 글 모음 (Article &amp; Study)</a></p>')
 
 VID_BUILD = """<h2>영상 — 코드 한 줄마다 완성되는 문어 (40초)</h2>
   <video src="video/octopus_build.mp4" poster="video/poster.webp" controls playsinline preload="none" style="width:100%;max-width:400px;display:block;margin:0 auto;border-radius:14px;border:1px solid var(--line)" aria-label="코드가 한 줄씩 늘어날 때마다 문어가 마디 잇기, 곡률, 굽힘 파도, 가는 끝, 겨누기, 팔끼리 의논, 박자 걷기 순서로 완성되는 40초 영상"></video>
