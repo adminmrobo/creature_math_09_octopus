@@ -434,4 +434,5 @@ def index_page():
 
 if __name__ == "__main__":
     with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f: f.write(index_page())
+    import blueprint; blueprint.inject(ROOT)   # 첫 화면 설계도 + 부품별 수학 원리 카드(build/blueprint_conf.py)
     print("wrote index.html")
