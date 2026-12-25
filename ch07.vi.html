@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch07.html", "en": "ch07.en.html", "zh": "ch07.zh.html", "ja": "ch07.ja.html", "uz": "ch07.uz.html", "ru": "ch07.ru.html", "vi": "ch07.vi.html"}, "cur": "vi", "auto": true, "key": "creature_math_09_octopus_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 7 Đi đều với tám tay thế nào — Điều chỉnh nhịp · Phòng thí nghiệm toán bạch tuộc</title>
+<meta name="author" content="Ahn Sangsun (Giám đốc điều hành M-Robo)">
+<meta name="description" content="Nếu làm trễ nhịp lực đẩy của mỗi tay đi 360 ÷ 8 = 45 độ, thì lúc nào cũng có 3 đến 4 tay đang đẩy và cơ thể tiến đều.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Chương 7 Muốn bước đều bằng tám tay thì sao? — Làm chậm nhịp">
+<meta property="og:description" content="Nếu làm trễ nhịp lực đẩy của mỗi tay đi 360 ÷ 8 = 45 độ, thì lúc nào cũng có 3 đến 4 tay đang đẩy và cơ thể tiến đều.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_09_octopus/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "여덟 팔로 고르게 걸으려면 — 박자 늦추기", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "문어 수학 연구실"}, "teaches": ["위상차", "걸음새", "중앙 패턴 발생기"], "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch07.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Chương 7 Đi đều với tám tay thế nào — Điều chỉnh nhịp · Phòng thí nghiệm toán bạch tuộc">
+<meta name="dc.title" content="Chương 7 Đi đều với tám tay thế nào — Điều chỉnh nhịp · Phòng thí nghiệm toán bạch tuộc">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Phòng thí nghiệm Toán học bạch tuộc · creature_math_09_octopus">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch07.html"><link rel="alternate" hreflang="en" href="ch07.en.html"><link rel="alternate" hreflang="zh-CN" href="ch07.zh.html"><link rel="alternate" hreflang="ja" href="ch07.ja.html"><link rel="alternate" hreflang="uz" href="ch07.uz.html"><link rel="alternate" hreflang="ru" href="ch07.ru.html"><link rel="alternate" hreflang="vi" href="ch07.vi.html"><link rel="alternate" hreflang="x-default" href="ch07.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Danh mục chương"><a href="index.html">Trang đầu</a><a href="ch01.html">1 Nối đốt</a><a href="ch02.html">2 Độ cong</a><a href="ch03.html">3 Sóng uốn</a><a href="ch04.html">4 Lũy thừa bốn của độ dày</a><a href="ch05.html">5 Điều khiển tỉ lệ</a><a href="ch06.html">6 Điều khiển phân tán</a><a href="ch07.html" class=on>7 Điều chỉnh nhịp</a><a href="practice/">Bài luyện cuối</a><a href="playground.html">Sân chơi</a></nav>
+<div class="kicker">Phòng thí nghiệm toán bạch tuộc · Chương 7</div>
+<h1>Đi đều với tám tay thế nào — Điều chỉnh nhịp</h1>
+<figure class="hero"><img src="img/scene_04_eight_arms_march.webp" alt="Trên nền phòng thí nghiệm trắng, robot bạch tuộc lần lượt đặt từng tay xuống để bước đi. Gốc các tay được nối với nhau bằng dây chuỗi hạt sáng thành vòng tròn; AbaBot cầm bảng nhịp với các chấm được tô xen kẽ và đi theo; ruồi giấm treo ở đầu tay đang nhấc lên; Moa chỉ về phía thức ăn trên nền." width="1200" height="675"><figcaption>Trên nền phòng thí nghiệm trắng, robot bạch tuộc lần lượt đặt từng tay xuống để bước đi. Gốc các tay được nối với nhau bằng dây chuỗi hạt sáng thành vòng tròn; AbaBot cầm bảng nhịp với các chấm được tô xen kẽ và đi theo; ruồi giấm treo ở đầu tay đang nhấc lên; Moa chỉ về phía thức ăn trên nền.</figcaption></figure>
+
+<div class="three">
+  <h3>Dành cho người mới — chương này trong 3 dòng</h3>
+  <ol><li><b>Việc gì:</b> Nếu làm trễ nhịp lực đẩy của mỗi tay đi 360 ÷ 8 = 45 độ, thì lúc nào cũng có 3 đến 4 tay đang đẩy và cơ thể tiến đều.</li><li><b>Tại sao quan trọng:</b> Khi tám tay cùng đẩy rồi cùng nghỉ, thân bạch tuộc giật từng nhịp và rung lắc. Nếu chia đều nhịp, tổng lực đẩy gần như không đổi.</li><li><b>Ngoài hiện trường:</b> Robot nhiều chân, đội chèo thuyền, thứ tự đánh lửa của xi-lanh động cơ ô tô và cánh quạt nhiều lá đều dùng nguyên lý này.</li></ol>
+  <p class="note">Không cần biết công thức hay code. Mã Python nằm trong hộp gấp ở cuối trang.</p>
+  <div class="map" aria-label="Bản đồ toàn bộ"><span class="">1 Nối đốt</span><i>→</i><span class="">2 Độ cong</span><i>→</i><span class="">3 Sóng uốn</span><i>→</i><span class="">4 Lũy thừa bốn của độ dày</span><i>→</i><span class="">5 Điều khiển tỉ lệ</span><i>→</i><span class="">6 Điều khiển phân tán</span><i>→</i><span class="on">7 Lệch nhịp</span></div>
+</div>
+<nav class="jump" aria-label="Đi tắt trong chương này"><a href="#situation">① Tình huống</a><a href="#why">② Vì sao</a><a href="#diagram">③ Hình</a><a href="#experiment">④ Thí nghiệm</a><a href="#meaning">⑤ Ý nghĩa</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Prompt</a><a href="#quiz">⑧ Câu hỏi</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Tình huống — câu hỏi hôm nay</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Haru, có tám người cùng chèo một chiếc thuyền. Nếu cả tám chèo cùng nhịp thì thuyền sẽ đi thế nào?</div></div><div class="say "><img src="img/cast/haru.png" alt="Haru" width="52" height="52"><div class="b"><span class="who">Haru</span>Thuyền sẽ lao đi, rồi khi cả tám cùng nhấc mái chèo thì khựng lại… giật từng cái đi thôi.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Đúng vậy. Hôm nay ta sẽ lệch nhịp từng chút một để luôn có ai đó đang đẩy.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Vì sao dùng cách này</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Vì sao dùng cách này</h3>
+      <p><b>Tình huống</b> — Mỗi tay lặp lại “đẩy → nhấc lên quay về”. Trong lúc quay về, tay đó không đẩy được thân.</p>
+      <p><b>Hạn chế của cách trước</b> — Nếu tám tay cùng nhịp, cả tám đẩy trong nửa nhịp (tổng lực tối đa 8), còn nửa nhịp kia không ai đẩy (0). Thân giật và trượt.</p>
+      <p><b>Giải pháp</b> — Trễ nhịp của tay i là i × 45 độ: lựcᵢ = sin(2π t ÷ chu kỳ − i × 45°). Tám tay chia đều một vòng tròn (360 độ).</p>
+      <div class="easy"><b>Nói đơn giản</b> Giống bài hát đuổi: mỗi người bắt đầu hơi muộn một chút thì luôn có người đang hát.</div>
+    </div>
+    <div class="box math">
+      <h3>Trợ lý không giỏi toán sẽ hỏi thay bạn</h3>
+      <div class="qa"><img src="img/cast/haru.png" alt="Haru"><div><b>Haru</b> Trừ đi 45 độ trong sin thì tại sao lực lại đều?</div></div>
+      <p class="school">Nhìn theo toán học ở trường: hàm sin và chu kỳ, chia đều đường tròn, tổng các vectơ</p>
+      <div class="formula">Lực của tay i = sin(2π × t ÷ chu kỳ − i × 45°),  i = 0 ~ 7<br>Tổng lực đẩy = cộng các lực dương   ·   Cộng cả tám lực luôn bằng 0</div>
+      <table class="parts"><tr><th>Mảnh</th><th>Cách đọc và ý nghĩa</th></tr><tr><td><b>2π t ÷ chu kỳ</b></td><td>Góc quay một vòng (360 độ) khi thời gian trôi qua một chu kỳ</td></tr><tr><td><b>i × 45°</b></td><td>Góc trễ của mỗi tay. 360 ÷ 8 = 45</td></tr><tr><td><b>Chỉ cộng số dương</b></td><td>Khi sin dương là đang đẩy, khi âm là đang quay về</td></tr><tr><td><b>Cộng hết thì bằng 0</b></td><td>Nối tám mũi tên đặt cách nhau 45 độ trên đường tròn thì về đúng chỗ cũ → thân không lắc tới lui</td></tr></table>
+      <h3 style="margin-top:12px">Thử tính bằng số</h3>
+      <ul class="calc"><li>Trễ 45 độ: tổng lực đẩy tối thiểu là <b>2.414</b>(= 1 + √2), tối đa 2.613 — gần như không đổi</li><li>Lúc đó luôn có <b>3~4 tay</b> đang đẩy</li><li>Cùng nhịp (trễ 0 độ): tổng lực đẩy từ 0 đến <b>8</b>, số tay đang đẩy từ 0 đến 8 → giật từng nhịp</li><li>Thời gian một tay đẩy = nửa chu kỳ 2 giây = <b>1.0 giây</b></li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="Haru"><div><b>Haru</b> Luôn có vài tay đang đẩy nên thân bạch tuộc trượt đi đều đều. Chỉ thay đổi một chút về nhịp thôi mà.</div></div>
+    </div>
+  </div>
+  <p class="relax">Có thể dừng ở đây một lát. Kết quả trên sẽ xuất hiện đúng y như vậy trong bảng thí nghiệm và mã Python bên dưới.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Xem bằng hình</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="Bên trái là đồ thị tổng lực đẩy của tám tay trễ 45 độ, nằm phẳng trong khoảng 2.4 đến 2.6. Bên phải là tổng lực của các tay cùng nhịp, dao động giữa 0 và 8">
+<rect width="860" height="300" fill="#fff"/>
+<g transform="translate(40,40)">
+<rect width="360" height="190" fill="#f6f8fb"/>
+<path d="M0 128 Q22 122 45 128 T90 128 T135 128 T180 128 T225 128 T270 128 T315 128 T360 128" fill="none" stroke="#e2577f" stroke-width="4"/>
+<path d="M0 190 Q45 60 90 190 T180 190 T270 190 T360 190" fill="none" stroke="#5b6878" stroke-width="1.5" opacity=".6"/>
+<text x="0" y="214" font-size="14" fill="#1b2430">Trễ 45 độ: tổng lực 2.41 ~ 2.61, luôn có 3~4 tay đẩy</text>
+</g>
+<g transform="translate(460,40)">
+<rect width="360" height="190" fill="#f6f8fb"/>
+<path d="M0 190 Q22 0 45 0 Q67 0 90 190 L180 190 Q202 0 225 0 Q247 0 270 190 L360 190" fill="none" stroke="#e2577f" stroke-width="4"/>
+<text x="0" y="214" font-size="14" fill="#1b2430">Cùng nhịp: tổng lực 0 ↔ 8, giật từng nhịp</text>
+</g>
+<text x="40" y="290" font-size="13" fill="#5b6878">Đỏ = tổng lực đẩy (trục dọc 0 ~ 8), xám = lực của một tay</text>
+</svg><figcaption>Khi tám tay chia một vòng tròn (360 độ) mỗi tay 45 độ, tổng lực đẩy gần như phẳng.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Tự thử thay đổi</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Thử giảm độ trễ từ 45 độ xuống 0 độ. Đồ thị bên phải và thanh tốc độ thay đổi thế nào?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">AbaBot</span>Nếu mọi tay cùng đẩy một lúc thì lực gấp 8 lần, chắc là nhanh nhất!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Ruồi giấm" width="52" height="52"><div class="b"><span class="who">Ruồi giấm</span>Thật à? Đặt độ trễ là 0 rồi nhìn đồ thị đi.</div></div><div class="say "><img src="img/cast/haru.png" alt="Haru" width="52" height="52"><div class="b"><span class="who">Haru</span>Lực tăng lên 8 rồi rơi về 0. Trung bình vẫn là 2.55 như khi trễ 45 độ, nhưng nửa thời gian thì đứng yên.</div></div></div>
+  <div id="anim" data-hint="분홍 팔이 지금 미는 팔, 회색 팔이 되돌아가는 팔입니다. 가운데 몸 크기가 출렁이면 힘이 고르지 않다는 뜻이에요." data-alt="여덟 팔로 고르게 걸으려면 — 박자 늦추기 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?lag=0">Thử đổi giá trị này trong sân chơi 3D →</a>
+  <details class="fold"><summary>Xem lại bằng video ngắn 15 giây <span class="sub">video/shorts/short_ch7.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch7.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="Video ngắn 15 giây chương 7: câu hỏi, màn hình thí nghiệm, ba dòng chữ số"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ Những con số này có ý nghĩa gì</h2>
+  <div class="cols"><div><h3>Trong đời thường</h3><p>Động cơ 4 xi-lanh của ô tô nổ theo thứ tự 1-3-4-2, chia nhịp cho từng xi-lanh. Nếu nổ cùng lúc xe sẽ giật. Khi nhiều người quay dây nhảy dài, người nhảy cũng vào nhịp theo lượt.</p></div><div><h3>Ngoài hiện trường</h3><p>Robot sáu chân, tám chân trễ nhịp từng chân để luôn có vài chân chạm đất (bộ phát mẫu trung tâm, CPG). Số lá cánh quạt tàu, thứ tự đánh lửa động cơ, việc luân phiên chạy nhiều bơm đều theo ý tưởng này.</p></div></div>
+  <div class="limit"><h3>Hạn chế của phương pháp này — ở đây chỉ xét đơn giản</h3><p>Bạch tuộc thật không đi theo nhịp cố định như vậy. Nghiên cứu năm 2015 cho thấy bạch tuộc khi bò chọn tay phù hợp để duỗi rồi co lại đẩy, không có thứ tự hay nhịp nào cố định. Quy tắc 45 độ trong chương này là cách dùng khi thiết kế robot nhiều chân, được đưa vào bạch tuộc robot.</p><p class="kicker" style="margin:6px 0 0">Levy, G. et al. (2015) Arm coordination in octopus crawling involves unique motor control strategies, Current Biology 25(9) · Ijspeert, A. J. (2008) Central pattern generators for locomotion control in animals and robots, Neural Networks 21(4)</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Kiểm tra cùng giá trị bằng Python</h2>
+  <p>Đoạn mã dưới đây chép nguyên phép tính của chương này. Kèm theo kết quả thực chạy và hình vẽ.</p>
+  <details class="fold"><summary>Nhìn theo mã Python của giáo án (không biết cũng không sao) <span class="sub">python/ch07_phase.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Một dòng mã</th><th>Ý nghĩa</th></tr><tr><td><code>np.sin(2 * np.pi * t / T - ph)</code></td><td>Tính lực với nhịp trễ của từng tay</td></tr><tr><td><code>np.clip(F, 0, None).sum(1)</code></td><td>Chỉ cộng lực dương (tay đang đẩy)</td></tr><tr><td><code>(F &gt; 1e-9).sum(1)</code></td><td>Số tay đang đẩy lúc này</td></tr></table>
+    <pre class="code"><code># Chương 7 nhịp của tám tay — mỗi tay trễ 360 ÷ 8 = 45 độ, số tay đẩy và tổng lực luôn đều.
+# Chạy: python ch07_phase.py  →  ch07_phase.png
+import numpy as np
+import matplotlib.pyplot as plt
+
+N, T = 8, 2.0                                     # 8 tay, một chu kỳ 2 giây
+def forces(t, lag_deg):
+    ph = np.radians(lag_deg) * np.arange(N)
+    return np.sin(2 * np.pi * t / T - ph)
+
+t = np.linspace(0, 4, 801)
+for lag in (45, 0):
+    F = np.array([forces(x, lag) for x in t])
+    push = np.clip(F, 0, None).sum(1)             # chỉ cộng lực đẩy (dương)
+    count = (F &gt; 1e-9).sum(1)
+    print(f&quot;Trễ {lag} độ: tổng lực đẩy tối thiểu {push.min():.3f}, tối đa {push.max():.3f}, số tay đẩy {count.min()}~{count.max()}&quot;)
+print(f&quot;360 ÷ 8 = {360/N:.0f} độ, lắc tới lui (tổng lực tất cả tay) tối đa {np.abs(np.array([forces(x,45) for x in t]).sum(1)).max():.6f}&quot;)
+print(f&quot;Thời gian một tay đẩy trong một chu kỳ = {T/2:.1f} giây (nửa chu kỳ)&quot;)
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4), dpi=110)
+for ax, lag in ((a1, 45), (a2, 0)):
+    F = np.array([forces(x, lag) for x in t])
+    ax.plot(t, np.clip(F, 0, None).sum(1), color=&quot;#e2577f&quot;, lw=2.5, label=&quot;total push&quot;)
+    ax.plot(t, F[:, 0], color=&quot;#5b6878&quot;, lw=1, label=&quot;arm 1&quot;)
+    ax.set_ylim(-1.2, 8.5); ax.set_xlabel(&quot;time (s)&quot;); ax.legend(fontsize=8)
+a1.set_title(&quot;45 deg apart: push stays smooth&quot;); a2.set_title(&quot;All together: push, stop, push&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch07_phase.png&quot;)
+</code></pre>
+    <h3>Kết quả khi chạy</h3>
+    <div class="out">Trễ 45 độ: tổng lực đẩy tối thiểu 2.414, tối đa 2.613, số tay đẩy 3~4
+Trễ 0 độ: tổng lực đẩy tối thiểu 0.000, tối đa 8.000, số tay đẩy 0~8
+360 ÷ 8 = 45 độ, lắc tới lui (tổng lực tất cả tay) tối đa 0.000000
+Thời gian một tay đẩy trong một chu kỳ = 1.0 giây (nửa chu kỳ)</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_09_octopus/blob/main/python/notebooks/ch07_phase.ipynb">Chạy ngay trên Colab (không cần cài đặt) →</a></p>
+  <figure class="result"><img src="img/py/ch07_phase.webp" alt="Để tám tay đi đều — đồ thị kết quả chạy mã Python lệch nhịp" loading="lazy"><figcaption class="kicker">Kết quả chạy python/ch07_phase.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ Nhờ AI viết đoạn mã này thì viết prompt thế nào</h2>
+  <div class="prompt"><h3>Prompt để AI tạo mã</h3><button class="btn copy">Sao chép prompt</button><pre>Viết mã Python (numpy, matplotlib) tính “lệch nhịp” của tám tay bạch tuộc robot.
+- Tám tay, một chu kỳ 2 giây. Lực của tay i = sin(2π t / 2 − i × độ trễ), đổi độ trễ sang radian.
+- Chia t = 0 ~ 4 giây thành 801 điểm; với độ trễ 45 và 0 độ, in ra min·max (ba chữ số thập phân) của “tổng lực dương” và khoảng số tay đẩy min~max.
+- In 360 ÷ 8, và giá trị tuyệt đối lớn nhất của tổng lực tám tay khi trễ 45 độ (sáu chữ số thập phân).
+- In thời gian một tay đẩy trong một chu kỳ.
+- Hình vẽ: đặt cạnh nhau tổng lực đẩy của hai trường hợp và lực của tay 1. Chữ trên đồ thị viết bằng tiếng Anh.</pre></div>
+  <div class="aicheck"><h3>Góc đánh giá AI — kiểm tra điều này trước trong mã AI đưa ra</h3><ol><li>Có cộng cả lực âm vào “tổng lực đẩy” thì luôn ra 0 không — chỉ cộng lực dương mới ra khoảng 2.414 ~ 2.613.</li><li>Có đưa trễ 45 trực tiếp vào sin mà không đổi sang radian không — nếu min·max phân tán lạ thường thì hãy nghi ngờ.</li><li>Đánh số tay từ 1~8 thì kết quả vẫn giống nếu mọi tay trễ 45 độ, nhưng hãy kiểm tra không đếm nhầm thành 7 tay (360 ÷ 7).</li></ol>
+  <p class="kicker" style="margin:8px 0 0">Danh sách trên là các lỗi thường gặp khi viết mã kiểu này. Để kiểm tra thực tế, hãy lưu mã do AI viết thành <code>ai.py</code> rồi đối chiếu với giá trị chuẩn bằng <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch07 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Câu hỏi kiểm tra</h2>
+  <div class="quiz" data-right="맞아요. 360 ÷ 8 = 45도씩 늦추면 늘 3~4개가 밉니다." data-wrong="한 바퀴 360도를 팔 8개에 똑같이 나눠 보세요."><b>Câu hỏi 1. Để tám tay chia đều một vòng tròn (360 độ), mỗi tay cần trễ bao nhiêu độ?</b><div class="opts"><button class="opt" data-ok="0">8 độ</button><button class="opt" data-ok="1">45 độ</button><button class="opt" data-ok="0">90°</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 반 박자는 모두 밀고(8), 반 박자는 아무도 밀지 않습니다(0)." data-wrong="모든 팔이 동시에 밀고 동시에 쉬면 어떻게 될까요?"><b>Câu hỏi 2. Nếu tám tay cùng nhịp, tổng lực đẩy là bao nhiêu?</b><div class="opts"><button class="opt" data-ok="0">Luôn gần 2.5</button><button class="opt" data-ok="1">Dao động giữa 0 và 8</button><button class="opt" data-ok="0">Luôn bằng 8</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 원 위에 45도 간격의 화살표 8개는 더하면 제자리라, 몸이 앞뒤로 흔들리지 않습니다." data-wrong="45도 간격 화살표 8개를 꼬리에 머리를 이어 보세요."><b>Câu hỏi 3. Cộng hết lực của tám tay trễ 45 độ (kể cả lực âm) thì được bao nhiêu?</b><div class="opts"><button class="opt" data-ok="1">Luôn bằng 0</button><button class="opt" data-ok="0">Luôn bằng 8</button><button class="opt" data-ok="0">Luôn bằng 2.414</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch07.html">Phiếu hoạt động in được (3 câu hỏi · bảng ghi thí nghiệm · bảng kiểm kết quả AI · đáp án giáo viên) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Chúng ta đã đi qua cả bảy chương. Nối đốt để chỉ đầu tay, độ cong để đo mức uốn, sóng uốn để cho tay duỗi ra, lũy thừa bốn của độ dày để tạo đầu cuốn, điều khiển tỉ lệ để nhắm, điều khiển phân tán để tám tay bàn bạc, và lệch nhịp để tạo bước đi đều. Bây giờ hãy tự giải bài trong sổ luyện tập.</div></div></div>
+</section>
+
+<section class="step" id="more"><h2>Đọc thêm — bài giải thích của phòng thí nghiệm nên đọc cùng</h2><ul><li><a href="https://adminmrobo.github.io/neural_network_atlas/">Bản đồ mạng nơ-ron · Trận đấu robot ruồi giấm</a> — Phân chia vai trò của mạng thần kinh lan khắp cơ thể và não trung tâm</li><li><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/">Học sâu từ A đến Z · Đặc biệt về ruồi giấm</a> — Cách não nhỏ tạo ra nhịp</li><li><a href="https://adminmrobo.github.io/haru_3d_reinforcement_learning_01_lab/">Phòng thí nghiệm của Haru EP.10 : Không có đáp án, chỉ có một giọt mật — năm cảnh học tăng cường</a> — Một con đường khác để tinh chỉnh dáng đi bằng phần thưởng</li></ul><p class="kicker">Các bài giải thích khác của cùng phòng thí nghiệm trên adminmrobo.github.io.</p></section>
+
+<div class="pager"><a href="ch06.html"><small>← Chương trước</small>Chương 6 Điều khiển phân tán</a><a class="next" href="practice/"><small>Chương cuối →</small>Sổ luyện tập thực hành</a></div>
+
+<section id="kg" aria-label="Chỉ mục tri thức">
+  <h3>Chỉ mục tri thức</h3>
+  <dl><dt>Độ lệch pha</dt><dd>Mức trễ (góc) giữa các thứ chuyển động cùng nhịp</dd><dt>Dáng đi</dt><dd>Thứ tự và nhịp chuyển động của nhiều chân (tay)</dd><dt>Bộ phát mẫu trung tâm</dt><dd>Mạch thần kinh tự tạo tín hiệu nhịp và định thứ tự các chân (trong robot là chương trình)</dd></dl>
+  <p class="kicker">Các khái niệm và quan hệ của mọi chương có trong <a href="index.html#export">gói xuất ở trang đầu</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch07", "nodes": [{"id": "lab:method/s09-01", "type": "Method", "label": {"ko": "SUM", "en": "SUM"}, "page": "ch07", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "crime", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "범위의 숫자를 더하거나 평균을 구해요."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch07", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/variance", "type": "Concept", "label": {"ko": "분산", "en": "variance"}, "page": "ch07", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "math", "econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다."}}, {"id": "lab:concept/model-as-engine", "type": "Concept", "label": {"ko": "엔진 (모델)", "en": "Model as engine"}, "page": "ch07", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch07", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/curvature", "type": "Concept", "label": {"ko": "곡률", "en": "Curvature", "vi": "Độ cong"}, "page": "ch07", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["geom", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch07", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/radian", "type": "Concept", "label": {"ko": "라디안", "en": "Radian", "vi": "Radian"}, "page": "ch07", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "호의 길이로 잰 각도."}}, {"id": "lab:topic/spreadsheets-automation", "type": "Topic", "label": {"ko": "스프레드시트 자동화", "en": "Spreadsheet automation"}, "page": "ch07", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/distance-angle", "type": "Topic", "label": {"ko": "거리와 각", "en": "Distance and angle"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}], "edges": [{"s": "lab:method/s09-01", "p": "lab:broader", "o": "lab:topic/spreadsheets-automation", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/variance", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/model-as-engine", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#meaning", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/curvature", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/radian", "p": "lab:broader", "o": "lab:topic/distance-angle", "anchor": "#prompt", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/07","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"7장 여덟 팔로 고르게 걸으려면 — 박자 늦추기 · 문어 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"문어 수학 연구실 · creature_math_09_octopus","schema:about":[{"@id":"lab:method/s09-01"},{"@id":"lab:concept/prompt"},{"@id":"lab:concept/variance"},{"@id":"lab:concept/model-as-engine"},{"@id":"lab:term/judgment"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:method/s09-01","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SUM","@language":"ko"},{"@value":"SUM","@language":"en"}],"skos:definition":[{"@value":"범위의 숫자를 더하거나 평균을 구해요.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/spreadsheets-automation"}],"skos:broader":[{"@id":"lab:topic/spreadsheets-automation"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/variance","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분산","@language":"ko"},{"@value":"variance","@language":"en"}],"skos:definition":[{"@value":"값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:concept/model-as-engine","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"엔진 (모델)","@language":"ko"},{"@value":"Model as engine","@language":"en"}],"skos:definition":[{"@value":"판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/curvature","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"곡률","@language":"ko"},{"@value":"Curvature","@language":"en"}],"skos:definition":[{"@value":"닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/radian","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"라디안","@language":"ko"},{"@value":"Radian","@language":"en"}],"skos:definition":[{"@value":"호의 길이로 잰 각도.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/distance-angle"}],"skos:broader":[{"@id":"lab:topic/distance-angle"}]},{"@id":"lab:topic/spreadsheets-automation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"스프레드시트 자동화","@language":"ko"},{"@value":"Spreadsheet automation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/distance-angle","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"거리와 각","@language":"ko"},{"@value":"Distance and angle","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Chương 7 Đi đều với tám tay thế nào — Điều chỉnh nhịp · Phòng thí nghiệm toán bạch tuộc", "number": "07", "series": "Phòng thí nghiệm Toán học bạch tuộc · creature_math_09_octopus", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/s09-01", "lab:concept/prompt", "lab:concept/variance", "lab:concept/model-as-engine", "lab:term/judgment"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch07.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 7장 여덟 팔로 고르게 걸으려면 — 박자 늦추기 · 문어 수학 연구실. 문어 수학 연구실 · creature_math_09_octopus, v1.1.", "title_ko": "7장 여덟 팔로 고르게 걸으려면 — 박자 늦추기 · 문어 수학 연구실", "series_ko": "문어 수학 연구실 · creature_math_09_octopus", "suggestedCitation_ko": "안상선 (2026). 7장 여덟 팔로 고르게 걸으려면 — 박자 늦추기 · 문어 수학 연구실. 문어 수학 연구실 · creature_math_09_octopus, v1.1.", "language": ["vi"], "translationOf": "ch07.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Bài viết · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">giới thiệu</a>) · Giám đốc M-Robo · Hình: GPT image · Engine <a href="js/octopus-core.js">octopus-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch07.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

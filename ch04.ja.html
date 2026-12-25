@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch04.html", "en": "ch04.en.html", "zh": "ch04.zh.html", "ja": "ch04.ja.html", "uz": "ch04.uz.html", "ru": "ch04.ru.html", "vi": "ch04.vi.html"}, "cur": "ja", "auto": true, "key": "creature_math_09_octopus_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第4章 なぜ先端だけくるくる巻けるのか — 太さの4乗 · タコ数学研究室</title>
+<meta name="author" content="アン・サンソン（株式会社M-Robo 代表）">
+<meta name="description" content="丸い棒が曲がりにくさは、太さ（半径）の4乗に比例します。だから先端に向かって細くなるタコの腕は、先端がずっとよく曲がります。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="4章 なぜ先だけくるくる巻く？ — 太さの四乗">
+<meta property="og:description" content="丸い棒が曲がりにくさは、太さ（半径）の4乗に比例します。だから先端に向かって細くなるタコの腕は、先端がずっとよく曲がります。">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_09_octopus/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "왜 끝만 돌돌 말릴까 — 굵기의 네제곱", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "문어 수학 연구실"}, "teaches": ["굽힘 강성", "단면 2차 모멘트", "가늘어지는 팔"], "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch04.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="第4章 なぜ先端だけくるくる巻けるのか — 太さの4乗 · タコ数学研究室">
+<meta name="dc.title" content="第4章 なぜ先端だけくるくる巻けるのか — 太さの4乗 · タコ数学研究室">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="タコ数学研究室 · creature_math_09_octopus">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch04.html"><link rel="alternate" hreflang="en" href="ch04.en.html"><link rel="alternate" hreflang="zh-CN" href="ch04.zh.html"><link rel="alternate" hreflang="ja" href="ch04.ja.html"><link rel="alternate" hreflang="uz" href="ch04.uz.html"><link rel="alternate" hreflang="ru" href="ch04.ru.html"><link rel="alternate" hreflang="vi" href="ch04.vi.html"><link rel="alternate" hreflang="x-default" href="ch04.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章のリスト"><a href="index.html">トップ</a><a href="ch01.html">1 節つなぎ</a><a href="ch02.html">2 曲率</a><a href="ch03.html">3 曲げの波</a><a href="ch04.html" class=on>4 太さの4乗</a><a href="ch05.html">5 比例制御</a><a href="ch06.html">6 分散制御</a><a href="ch07.html">7 拍子を遅らせる</a><a href="practice/">最終章 演習室</a><a href="playground.html">プレイグラウンド</a></nav>
+<div class="kicker">タコ数学研究室 · 第4章</div>
+<h1>なぜ先端だけくるくる巻けるのか — 太さの4乗</h1>
+<figure class="hero"><img src="img/scene_03_haru_curl.webp" alt="ハルがほおづえをついてしゃがみ込み、のぞき込む前でタコボットが八本の腕を床に広げている。太い付け根はまっすぐで、細くなった腕の先だけが小さく巻いている（巻き方は要求より弱めに出た）。" width="1200" height="675"><figcaption>ハルがほおづえをついてしゃがみ込み、のぞき込む前でタコボットが八本の腕を床に広げている。太い付け根はまっすぐで、細くなった腕の先だけが小さく巻いている（巻き方は要求より弱めに出た）。</figcaption></figure>
+
+<div class="three">
+  <h3>はじめての方へ — この章を3行で</h3>
+  <ol><li><b>何を:</b> 丸い棒が曲がりにくさは、太さ（半径）の4乗に比例します。だから先端に向かって細くなるタコの腕は、先端がずっとよく曲がります。</li><li><b>なぜ大事か:</b> 太さが半分なら、曲がりやすさは2倍ではなく16倍です。このルールを知ると、腕がどこで巻き、どこで踏ん張るかを先に予想できます。</li><li><b>現場では:</b> 釣り竿が先だけしなること、木が幹は耐えて枝先が揺れること、橋の柱や自転車のスポークの太さを決めることが、同じ計算を使っています。</li></ol>
+  <p class="note">コードや数式を知らなくても大丈夫です。Pythonコードは一番下の折りたたみにあります。</p>
+  <div class="map" aria-label="全体マップ"><span class="">1 節つなぎ</span><i>→</i><span class="">2 曲率</span><i>→</i><span class="">3 曲げの波</span><i>→</i><span class="on">4 太さの4乗</span><i>→</i><span class="">5 比例制御</span><i>→</i><span class="">6 分散制御</span><i>→</i><span class="">7 拍子を遅らせる</span></div>
+</div>
+<nav class="jump" aria-label="この章の中のショートカット"><a href="#situation">① 状況</a><a href="#why">② なぜ</a><a href="#diagram">③ 図</a><a href="#experiment">④ 実験</a><a href="#meaning">⑤ 意味</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ プロンプト</a><a href="#quiz">⑧ 確認</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 状況 — 今日の問い</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>ハルさん、釣り竿に魚がかかると、どこが一番曲がりますか？</div></div><div class="say "><img src="img/cast/haru.png" alt="ハル" width="52" height="52"><div class="b"><span class="who">ハル</span>先のほうです！持ち手の近くはほとんど曲がりません。先が細いからですよね？</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>そうです。でも「どれくらい」よく曲がるでしょうか？太さが半分なら2倍？今日はその答えが16倍だと見ていきます。</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② なぜこの方法を使うのか</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>なぜこの方法を使うのか</h3>
+      <p><b>問題の状況</b> — 休んでいるタコの腕は、付け根はまっすぐで先だけくるくる巻いています。筋肉が先端だけに力を入れているのでしょうか？</p>
+      <p><b>前の方法の限界</b> — 太さを考えず腕全体に同じ曲率を与えると、腕は一様な弧になり、先だけ巻く姿は出てきません。</p>
+      <p><b>解法</b> — 棒の曲がりにくさ（曲げ剛性）は断面がどれだけ広く広がっているかで決まり、丸い棒は半径の4乗に比例します。同じ力なら曲率 κ ∝ 1 ÷ r⁴。</p>
+      <div class="easy"><b>かんたんに言うと</b> 太い綱と細い糸を同じ力で曲げると、糸のほうがずっと簡単に巻けます。太さの差より、はるかに大きな差が出ます。</div>
+    </div>
+    <div class="box math">
+      <h3>数式が苦手な助手が代わりに質問します</h3>
+      <div class="qa"><img src="img/cast/haru.png" alt="ハル"><div><b>ハル</b> なぜ4乗なんですか？面積は2乗ですよね。</div></div>
+      <p class="school">学校の数学で見ると: 累乗、比例と反比例、円の面積 πr²</p>
+      <div class="formula">曲げ剛性 ∝ r⁴   （丸い棒: π r⁴ ÷ 4）<br>同じ力なら曲率 κ(s) = 付け根の曲率 × 1 ÷ r(s)⁴,   r(s) = 1 − 0.7 × s</div>
+      <table class="parts"><tr><th>部品</th><th>読み方と意味</th></tr><tr><td><b>r</b></td><td>その位置の腕の半径（付け根を1とする）。先端は0.3</td></tr><tr><td><b>r⁴</b></td><td>面積（r²）に「中心からどれだけ遠いか」（r²）がもう一度掛かる — 外側の層ほど曲がりを強く支える</td></tr><tr><td><b>1 ÷ r⁴</b></td><td>曲がりやすさ。太さが小さくなるほど非常に速く大きくなる</td></tr><tr><td><b>s</b></td><td>腕の上の位置。根元 0、先端 1</td></tr></table>
+      <h3 style="margin-top:12px">数字で一度やってみる</h3>
+      <ul class="calc"><li>真ん中（s = 0.5）: r = 0.65 → 1 ÷ 0.65⁴ = <b>5.6倍</b> よく曲がる</li><li>r = 0.5 → 1 ÷ 0.5⁴ = <b>16倍</b>（2乗で誤って計算すると4倍）</li><li>先端（s = 1）: r = 0.3 → 1 ÷ 0.3⁴ = <b>123.5倍</b>（2乗なら11.1倍）</li><li>付け根の曲率0.6で同じ力を与えると: 4乗 → 先端まで <b>595度</b>（約1.65回転）巻く、2乗 → 115度、太さ一定 → 34度</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="ハル"><div><b>ハル</b> 太さが先端で0.3倍にしか減らなくても、曲がりやすさは120倍以上なんですね。だから先端だけくるくる巻くんですね。</div></div>
+    </div>
+  </div>
+  <p class="relax">ここで一度止まっても大丈夫です。上の計算は、下の実験パネルとPythonコードで同じ値として再び出てきます。</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 図で見る</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="左は先に向かって細くなり先端が螺旋のように巻いた腕、右は位置ごとの曲がりやすさを示す棒 1、5.6、123.5">
+<rect width="860" height="300" fill="#fff"/>
+<path d="M40 240 C140 240 220 236 280 214 C330 196 352 160 340 128 C330 104 300 98 286 114 C274 128 282 148 298 148 C310 148 314 136 306 130" fill="none" stroke="#e2577f" stroke-width="2"/>
+<path d="M40 226 L40 254 C140 254 220 252 286 228 C340 208 366 166 352 124 L330 132 C340 160 322 186 276 202 C220 222 140 226 40 226 Z" fill="#f9d7cf" stroke="#e2577f" stroke-width="2"/>
+<text x="40" y="282" font-size="14" fill="#5b6878">付け根は太く真っすぐ、細い先端はくるくる</text>
+<g transform="translate(470,40)">
+<line x1="0" y1="200" x2="340" y2="200" stroke="#c9d3dd"/>
+<rect x="20" y="194" width="50" height="6" fill="#e0952f"/><text x="45" y="186" font-size="13" text-anchor="middle" fill="#1b2430">1</text><text x="45" y="220" font-size="12" text-anchor="middle" fill="#5b6878">付け根 r=1</text>
+<rect x="140" y="163" width="50" height="37" fill="#e0952f"/><text x="165" y="155" font-size="13" text-anchor="middle" fill="#1b2430">5.6</text><text x="165" y="220" font-size="12" text-anchor="middle" fill="#5b6878">中央 r=0.65</text>
+<rect x="260" y="20" width="50" height="180" fill="#e2577f"/><text x="285" y="12" font-size="13" text-anchor="middle" fill="#1b2430">123.5</text><text x="285" y="220" font-size="12" text-anchor="middle" fill="#5b6878">先端 r=0.3</text>
+<text x="0" y="250" font-size="14" fill="#5b6878">曲がりやすさ = 1 ÷ r⁴</text>
+</g>
+</svg><figcaption>同じ力を受けても、細い先端は付け根より120倍以上よく曲がります。だからタコの腕は先端だけ巻きます。</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 自分で動かしてみる</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>先が細くなる度合いを0から0.7まで上げてみてください。腕はどこで巻きますか？</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="アバボット" width="52" height="52"><div class="b"><span class="who">アバボット</span>太さの影響は面積なんだから、2乗で十分ですよ！</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="ショウジョウバエ" width="52" height="52"><div class="b"><span class="who">ショウジョウバエ</span>本当に？「2乗で」にして、先を見てみて。</div></div><div class="say "><img src="img/cast/haru.png" alt="ハル" width="52" height="52"><div class="b"><span class="who">ハル</span>先が115度しか巻かれていません。4乗なら595度、1回転半以上巻きます。本物のタコの腕は4乗のほうですね。</div></div></div>
+  <div id="anim" data-hint="오른쪽 막대는 자리마다 휘기 쉬운 정도입니다(로그 눈금). ▶를 누르면 근육 힘이 숨 쉬듯 바뀝니다." data-alt="왜 끝만 돌돌 말릴까 — 굵기의 네제곱 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?taper=0.75&curl=0.3">3Dプレイグラウンドでこの値を変えてみる →</a>
+  <details class="fold"><summary>15秒ショートで見直す <span class="sub">video/shorts/short_ch4.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch4.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="第4章 15秒ショート: 質問、実験画面、数字の字幕の3つ"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ この数字が意味すること</h2>
+  <div class="cols"><div><h3>日常でいえば</h3><p>釣り竿、むち、アシは、いずれも先が細いので先端だけが大きく曲がります。逆に建物の柱は少し太くするだけで曲がりにくくなるので、太さをわずかに増やすだけで丈夫になります。</p></div><div><h3>現場では</h3><p>建築や機械設計は、柱、軸、橋の梁の太さを「断面2次モーメント」（丸い棒は π r⁴ ÷ 4）で計算します。やわらかいロボットの腕は、あえて先を細くして物をつかめるようにしています。</p></div></div>
+  <div class="limit"><h3>この方法の限界 — ここでは単純化しました</h3><p>本物のタコの腕は骨のない筋肉の塊（筋静水圧器官）なので、同じ太さでも筋肉の力で硬くなったり柔らかくなったりします。ここでは硬さが太さだけで決まると単純化しました。また大きく曲がるほど、「少し曲がる時」に使うこの式は正確ではなくなります。</p><p class="kicker" style="margin:6px 0 0">筋静水圧器官: Kier, W. M. & Smith, K. K. (1985) Tongues, tentacles and trunks, Zoological Journal of the Linnean Society 83(4)</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Pythonで同じ値を確かめる</h2>
+  <p>下のコードは、この章の計算をそのまま写したものです。実際に実行した出力と図をあわせて載せています。</p>
+  <details class="fold"><summary>教材のPythonコードで見ると（分からなくても大丈夫です） <span class="sub">python/ch04_taper.py</span></summary><div class="in">
+    <table class="parts"><tr><th>コードの1行</th><th>意味</th></tr><tr><td><code>def radius(s, taper=0.7): return 1 - taper * s</code></td><td>付け根1から先端0.3へ一様に細くなる腕</td></tr><tr><td><code>1 / radius(s) ** 4</code></td><td>曲がりやすさ = 1 ÷ r⁴</td></tr><tr><td><code>np.cumsum(k_base * gain) * ds</code></td><td>位置ごとに異なる曲率を積み上げて腕の形をつくる</td></tr></table>
+    <pre class="code"><code># 第4章 細い先端ほどよく曲がる — 丸い棒の曲がりにくさ（曲げ剛性）は太さ（半径）の4乗に比例する。
+# 同じ力なら曲率 κ ∝ 1 / r⁴ → 先に向かって細くなるタコの腕は、先端が巻く。
+# 実行: python ch04_taper.py  →  ch04_taper.png
+import numpy as np
+import matplotlib.pyplot as plt
+
+def radius(s, taper=0.7): return 1 - taper * s          # 付け根 1 → 先端 0.3
+
+for r in (0.65, 0.5, 0.3):
+    print(f"半径 {r}（付け根の{r}倍）: 曲がりやすさ 1/r⁴ = {1/r**4:.1f}倍,  (誤り) 1/r² なら {1/r**2:.1f}倍")
+s = np.linspace(0, 1, 400); ds = s[1] - s[0]
+k_base = 0.6                                              # 付け根の曲率
+for name, gain in (("4乗", 1 / radius(s) ** 4), ("2乗（誤り）", 1 / radius(s) ** 2), ("太さ一定", np.ones_like(s))):
+    th = np.cumsum(k_base * gain) * ds
+    x, y = np.cumsum(np.cos(th)) * ds, np.cumsum(np.sin(th)) * ds
+    print(f"{name}: 先端までに曲がった角度 {np.degrees(th[-1]):.0f}度 ({th[-1]/(2*np.pi):.2f}回転)、先端位置 ({x[-1]:.3f}, {y[-1]:.3f})")
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4.2), dpi=110)
+for name, p, c in (("1/r^4 (real)", 4, "#e2577f"), ("1/r^2 (mistake)", 2, "#e0952f"), ("same thickness", 0, "#5b6878")):
+    gain = 1 / radius(s) ** p
+    a1.plot(s, k_base * gain, color=c, label=name)
+    th = np.cumsum(k_base * gain) * ds
+    a2.plot(np.cumsum(np.cos(th)) * ds, np.cumsum(np.sin(th)) * ds, color=c, lw=2.5, label=name)
+a1.set_yscale("log"); a1.set_xlabel("position along arm s (0 = base, 1 = tip)"); a1.set_ylabel("curvature (log)"); a1.legend(fontsize=8)
+a1.set_title("Thin tip bends 123x more")
+a2.set_aspect("equal"); a2.legend(fontsize=8); a2.set_title("Same push, tapered arm curls at the tip")
+plt.tight_layout(); plt.savefig("ch04_taper.png")
+</code></pre>
+    <h3>実行すると出る出力</h3>
+    <div class="out">半径 0.65（付け根の0.65倍）: 曲がりやすさ 1/r⁴ = 5.6倍,  (誤り) 1/r² なら 2.4倍
+半径 0.5（付け根の0.5倍）: 曲がりやすさ 1/r⁴ = 16.0倍,  (誤り) 1/r² なら 4.0倍
+半径 0.3（付け根の0.3倍）: 曲がりやすさ 1/r⁴ = 123.5倍,  (誤り) 1/r² なら 11.1倍
+4乗: 先端までに曲がった角度 595度 (1.65回転)、先端位置 (0.435, 0.329)
+2乗（誤り）: 先端までに曲がった角度 115度 (0.32回転)、先端位置 (0.720, 0.491)
+太さ一定: 先端までに曲がった角度 34度 (0.10回転)、先端位置 (0.943, 0.293)</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_09_octopus/blob/main/python/notebooks/ch04_taper.ipynb">Colabですぐ実行する（インストール不要） →</a></p>
+  <figure class="result"><img src="img/py/ch04_taper.webp" alt="なぜ先端だけくるくる巻けるのか — 太さの4乗 Python実行結果のグラフ" loading="lazy"><figcaption class="kicker">python/ch04_taper.py の実行結果</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ このコードをAIに作らせるには</h2>
+  <div class="prompt"><h3>コードを作るプロンプト</h3><button class="btn copy">プロンプトをコピー</button><pre>Python（numpy, matplotlib）で「先が細いタコの腕が先端だけ巻く様子」を描くコードを書いてください。
+- 腕の半径 r(s) = 1 − 0.7s（s = 0 付け根、1 先端）。同じ力なら曲率 κ(s) = 0.6 × 1 / r(s)⁴。
+- 半径 0.65, 0.5, 0.3 で 1/r⁴ と 1/r² を小数第1位まで出力する。
+- 腕を400区間に分けて曲率を積み上げ形をつくる。4乗、2乗（比較）、太さ一定（比較）の3通りについて、先端まで曲がった角度（度・回転）と先端位置を出力する。
+- 図: 左に位置ごとの曲率（対数目盛り）、右に3通りの腕の形。グラフの文字は英語で。</pre></div>
+  <div class="aicheck"><h3>AI判断コーナー — AIが出したコードでまずここを確認してください</h3><ol><li>4乗の代わりに2乗（r²）を使っていないか — 先端の曲がりやすさが123.5ではなく11.1、曲がった角度が595度ではなく115度なら、それは誤りです。</li><li>曲率をr⁴で割らずに掛けていないか — 先端がかえってまっすぐになるなら、逆に使われています。</li><li>r(s)が0にならないよう taper を1にして、先端で0による割り算が起きないか確認してください。</li></ol>
+  <p class="kicker" style="margin:8px 0 0">上のリストは、このようなコードを作るときによく起こる誤りの種類です。実際に確かめるには、AIが作ったコードを <code>ai.py</code> として保存し、<a href="python/check_ai.py">check_ai.py</a> で基準値と照合してください: <code>python check_ai.py ch04 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 確認クイズ</h2>
+  <div class="quiz" data-right="맞아요. 1 ÷ 0.5⁴ = 1 ÷ 0.0625 = 16배입니다." data-wrong="휘기 쉬움은 1 ÷ r⁴예요. 0.5를 네 번 곱해 보세요."><b>問1. 腕の太さが付け根の半分（0.5）の場所は、付け根より何倍よく曲がるでしょうか？</b><div class="opts"><button class="opt" data-ok="0">2倍</button><button class="opt" data-ok="0">4倍</button><button class="opt" data-ok="1">16倍</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 1 ÷ 0.3⁴ = 1 ÷ 0.0081 = 123.5배입니다." data-wrong="0.3을 네 번 곱한 수로 1을 나눠 보세요. 11.1은 제곱으로 계산한 값이에요."><b>問2. 腕の先端の太さが付け根の0.3倍のとき、先端は付け根より何倍よく曲がるでしょうか？</b><div class="opts"><button class="opt" data-ok="0">3.3倍</button><button class="opt" data-ok="0">11.1倍</button><button class="opt" data-ok="1">123.5倍</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 곡률이 어디서나 같으니 2장의 원호가 됩니다(34도)." data-wrong="굵기가 같으면 휘기 쉬움도 어디서나 같아요."><b>問3. 太さが一定の腕に同じ力を加えると、どんな形になるでしょうか？</b><div class="opts"><button class="opt" data-ok="0">先端だけ巻く</button><button class="opt" data-ok="1">一様な弧になる</button><button class="opt" data-ok="0">付け根だけ曲がる</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch04.html">印刷用ワークシート（問3つ・実験記録表・AI結果確認表・教師用解答） →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>腕の形をつくる4つのルールを集めました。次は腕が自分で餌の方を向くようにしなければなりません。次の章では「ずれた分だけ直す」という簡単なルールを見ます。</div></div></div>
+</section>
+
+<section class="step" id="more"><h2>さらに深く — 一緒に読むと良い研究室の解説</h2><ul><li><a href="https://adminmrobo.github.io/math_basic_for_ai_dictionary/01_math_basics.html">数理図鑑01章 数学の基礎 — 変数・式・関数</a> — 累乗（r⁴）がどれだけ速く大きくなるか</li><li><a href="https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/appendix_curvature_folds.html">構造からの描画ラボ 付録 · 平らな布と丸い体 — しわができる数学</a> — 薄いものはよく曲がり、厚いものは耐える</li><li><a href="https://adminmrobo.github.io/optimization_3d_map/1_math_map.html">座標軸の上の器 ① 数学編 — 傾き・曲がり・たわみで読む3D誤差マップ</a> — 曲がり（曲率）を数ひとつで読む</li></ul><p class="kicker">adminmrobo.github.io にある同じ研究室の他の解説です。</p></section>
+
+<div class="pager"><a href="ch03.html"><small>← 前の章</small>3章 曲げの波</a><a class="next" href="ch05.html"><small>次の章 →</small>5章 比例制御</a></div>
+
+<section id="kg" aria-label="知識索引">
+  <h3>知識索引</h3>
+  <dl><dt>曲げ剛性</dt><dd>棒が曲がるのを耐える度合い。丸い棒は半径の4乗に比例</dd><dt>断面2次モーメント</dt><dd>断面が中心からどれだけ遠くまで広がっているかを表す値。円は πr⁴/4</dd><dt>細くなる腕</dt><dd>先に向かって半径が小さくなる形。先端が大きく曲がる</dd></dl>
+  <p class="kicker">すべての章の概念と関係は<a href="index.html#export">トップページのパッケージ</a>から受け取れます。</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch04", "nodes": [{"id": "lab:concept/curvature", "type": "Concept", "label": {"ko": "곡률", "en": "Curvature", "ja": "曲率"}, "page": "ch04", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["geom", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다."}}, {"id": "lab:metric/r2", "type": "Metric", "label": {"ko": "R² (결정계수)", "en": "Coefficient of determination"}, "page": "ch04", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "설명된 변동의 비율."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch04", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch04", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch04", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/variance", "type": "Concept", "label": {"ko": "분산", "en": "variance"}, "page": "ch04", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats", "math", "econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다."}}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch04", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics"}, "page": "ch04", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch04", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch04", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch04", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion"}, "page": "ch04", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}], "edges": [{"s": "lab:concept/curvature", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#why", "confidence": "medium"}, {"s": "lab:metric/r2", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/variance", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#kg", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/04","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"4장 왜 끝만 돌돌 말릴까 — 굵기의 네제곱 · 문어 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"문어 수학 연구실 · creature_math_09_octopus","schema:about":[{"@id":"lab:concept/curvature"},{"@id":"lab:metric/r2"},{"@id":"lab:concept/prompt"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/token"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/curvature","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"곡률","@language":"ko"},{"@value":"Curvature","@language":"en"}],"skos:definition":[{"@value":"닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:metric/r2","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"R² (결정계수)","@language":"ko"},{"@value":"Coefficient of determination","@language":"en"}],"skos:definition":[{"@value":"설명된 변동의 비율.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/variance","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분산","@language":"ko"},{"@value":"variance","@language":"en"}],"skos:definition":[{"@value":"값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第4章 なぜ先端だけくるくる巻けるのか — 太さの4乗 · タコ数学研究室", "number": "04", "series": "タコ数学研究室 · creature_math_09_octopus", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/curvature", "lab:metric/r2", "lab:concept/prompt", "lab:term/judgment", "lab:concept/token"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch04.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 4장 왜 끝만 돌돌 말릴까 — 굵기의 네제곱 · 문어 수학 연구실. 문어 수학 연구실 · creature_math_09_octopus, v1.1.", "title_ko": "4장 왜 끝만 돌돌 말릴까 — 굵기의 네제곱 · 문어 수학 연구실", "series_ko": "문어 수학 연구실 · creature_math_09_octopus", "suggestedCitation_ko": "안상선 (2026). 4장 왜 끝만 돌돌 말릴까 — 굵기의 네제곱 · 문어 수학 연구실. 문어 수학 연구실 · creature_math_09_octopus, v1.1.", "language": ["ja"], "translationOf": "ch04.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">文 · アン・サンソン（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">紹介</a>） · 株式会社M-Robo 代表 · 絵: GPT image · エンジン <a href="js/octopus-core.js">octopus-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch04.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

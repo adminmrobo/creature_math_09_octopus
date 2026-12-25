@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch05.html", "en": "ch05.en.html", "zh": "ch05.zh.html", "ja": "ch05.ja.html", "uz": "ch05.uz.html", "ru": "ch05.ru.html", "vi": "ch05.vi.html"}, "cur": "zh", "auto": true, "key": "creature_math_09_octopus_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第5章 如何把触手转向食物——比例控制 · 章鱼数学实验室</title>
+<meta name="author" content="安尚善（M-Robo 公司 CEO）">
+<meta name="description" content="把触手转向目标方向时，每次按剩余误差的k倍修正。这样误差每次都会变成原来的(1 − k)倍。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="第5章 如何把腕转向食物？——比例控制">
+<meta property="og:description" content="把触手转向目标方向时，每次按剩余误差的k倍修正。这样误差每次都会变成原来的(1 − k)倍。">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_09_octopus/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "먹이 쪽으로 어떻게 돌릴까 — 비례 제어", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "문어 수학 연구실"}, "teaches": ["비례 제어", "오차", "등비수열"], "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch05.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="第5章 如何把触手转向食物——比例控制 · 章鱼数学实验室">
+<meta name="dc.title" content="第5章 如何把触手转向食物——比例控制 · 章鱼数学实验室">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="章鱼数学实验室 · creature_math_09_octopus">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch05.html"><link rel="alternate" hreflang="en" href="ch05.en.html"><link rel="alternate" hreflang="zh-CN" href="ch05.zh.html"><link rel="alternate" hreflang="ja" href="ch05.ja.html"><link rel="alternate" hreflang="uz" href="ch05.uz.html"><link rel="alternate" hreflang="ru" href="ch05.ru.html"><link rel="alternate" hreflang="vi" href="ch05.vi.html"><link rel="alternate" hreflang="x-default" href="ch05.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章节目录"><a href="index.html">首页</a><a href="ch01.html">1 连接短节</a><a href="ch02.html">2 曲率</a><a href="ch03.html">3 弯曲波</a><a href="ch04.html">4 粗细的四次方</a><a href="ch05.html" class=on>5 比例控制</a><a href="ch06.html">6 分散控制</a><a href="ch07.html">7 延迟节奏</a><a href="practice/">最后一章练习室</a><a href="playground.html">游乐场</a></nav>
+<div class="kicker">章鱼数学实验室 · 第5章</div>
+<h1>如何把触手转向食物——比例控制</h1>
+<figure class="hero"><img src="img/preview_reach.webp" alt="一只章鱼把一条触手笔直伸向食物（绿色颗粒）。" width="1200" height="675"><figcaption>一只章鱼把一条触手笔直伸向食物（绿色颗粒）。</figcaption></figure>
+
+<div class="three">
+  <h3>写给初次来访的你——本章三句话</h3>
+  <ol><li><b>是什么：</b>把触手转向目标方向时，每次按剩余误差（差距）的k倍修正。这样误差每次都会变成(1 − k)倍。</li><li><b>为什么重要：</b>如果想一步到位，肌肉承受不了；如果修正过猛，就会越过目标来回晃动。只用一个k就能决定速度与稳定性。</li><li><b>现场应用：</b>锅炉温度调节、汽车车道保持、无人机悬停、空调，以及机器人手臂的关节，全都从同一规则出发。</li></ol>
+  <p class="note">不需要懂代码和公式。Python 代码在最下面的折叠框里。</p>
+  <div class="map" aria-label="整体地图"><span class="">1 连接短节</span><i>→</i><span class="">2 曲率</span><i>→</i><span class="">3 弯曲波</span><i>→</i><span class="">4 粗细的四次方</span><i>→</i><span class="on">5 比例控制</span><i>→</i><span class="">6 分散控制</span><i>→</i><span class="">7 延迟节奏</span></div>
+</div>
+<nav class="jump" aria-label="本章快速导航"><a href="#situation">① 情境</a><a href="#why">② 为什么</a><a href="#diagram">③ 图示</a><a href="#experiment">④ 实验</a><a href="#meaning">⑤ 含义</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ 提示词</a><a href="#quiz">⑧ 提问</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 情境——今天的问题</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>小夏，要把水杯恰好倒到一半，你会怎么做？</div></div><div class="say "><img src="img/cast/sia.png" alt="西娅" width="52" height="52"><div class="b"><span class="who">小夏</span>一开始哗哗地倒，快到一半时就一点点地倒。</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>就是这样！剩下的多就多倒，剩下的少就少倒。今天我们就用这条规则，把章鱼触手转向食物。</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 为什么用这种方法</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>为什么用这种方法</h3>
+      <p><b>问题情境</b>——食物在移动，触手在水中被推着。如果按预先设定的角度转动，就会偏离。</p>
+      <p><b>前一方法的局限</b>——如果一次就转到目标角度（k = 1），速度快，但实际肌肉不可能瞬间移动那么多，而且对微小的晃动也会大幅摆动。</p>
+      <p><b>解法</b>——每次测量时，看“目标 − 当前”（误差），只修正它的k倍。新角度 = 角度 + k × 误差。误差越接近0，修正量也越小。</p>
+      <div class="easy"><b>简单说</b>就像倒水一样，“按剩下的量成比例”地调节。</div>
+    </div>
+    <div class="box math">
+      <h3>数学不太好的助手替你提问</h3>
+      <div class="qa"><img src="img/cast/sia.png" alt="西娅"><div><b>小夏</b>一直乘以(1 − k)是什么意思？为什么k不能超过2？</div></div>
+      <p class="school">用学校数学来看：等比数列、幂运算、对数</p>
+      <div class="formula">新角度 = 角度 + k × (目标 − 角度)<br>剩余误差每次变为(1 − k)倍：误差ₙ = 初始误差 × (1 − k)ⁿ</div>
+      <table class="parts"><tr><th>片段</th><th>读法与含义</th></tr><tr><td><b>k</b></td><td>修正的份额。0.2则每次修正误差的20%</td></tr><tr><td><b>1 − k</b></td><td>修正后剩下的份额。0.8则剩下80%</td></tr><tr><td><b>|1 − k| &lt; 1</b></td><td>剩下的份额要小于1，误差才会减小 → 0 &lt; k &lt; 2</td></tr><tr><td><b>1 &lt; k &lt; 2</b></td><td>1 − k为负数 → 越过目标又返回来，逐渐减小</td></tr></table>
+      <h3 style="margin-top:12px">用数字算一遍</h3>
+      <ul class="calc"><li>目标60度，k = 0.2：走1次后 0 + 0.2 × 60 = <b>12度</b>，10次后为53.56度</li><li>10次后剩余误差 = 60 × 0.8¹⁰ = 60 × <b>0.107</b> = 6.44度</li><li>把误差减到1%：n = log 0.01 ÷ log 0.8 = 20.6 → <b>21次</b></li><li>k = 1.8：走1次后108度（越过）……误差减到6.44度，  k = 2.1：10次后 <b>−95.62度</b>（越来越远）</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.png" alt="西娅"><div><b>小夏</b>同样的误差，根据k的不同，会变成逐渐靠近、越过再返回、或者越来越远。一个数字就决定了性格。</div></div>
+    </div>
+  </div>
+  <p class="relax">这里可以先停一下。上面的计算会在下面的实验面板和 Python 代码里得到完全一样的数值。</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 用图形来看</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="三张图：k=0.2时缓慢逼近目标60度；k=1.8时越过后再返回逼近；k=2.1时摆动越来越大而远离">
+<rect width="860" height="300" fill="#fff"/>
+<g font-size="13" fill="#5b6878">
+<g transform="translate(30,40)"><rect width="250" height="180" fill="#f6f8fb"/><line x1="0" y1="60" x2="250" y2="60" stroke="#1b2430" stroke-dasharray="3 4"/><polyline points="0,180 25,156 50,137 75,121 100,109 125,99 150,91 175,85 200,80 225,76 250,73" fill="none" stroke="#2f7fb8" stroke-width="3"/><text x="0" y="205">k = 0.2：逐渐靠近（×0.8）</text><text x="200" y="54">目标</text></g>
+<g transform="translate(305,40)"><rect width="250" height="180" fill="#f6f8fb"/><line x1="0" y1="60" x2="250" y2="60" stroke="#1b2430" stroke-dasharray="3 4"/><polyline points="0,180 25,-36 50,153 75,1 100,126 125,25 150,107 175,41 200,94 225,52 250,85" fill="none" stroke="#e0952f" stroke-width="3"/><text x="0" y="205">k = 1.8：越过后返回（×−0.8）</text></g>
+<g transform="translate(580,40)"><rect width="250" height="180" fill="#f6f8fb"/><line x1="0" y1="60" x2="250" y2="60" stroke="#1b2430" stroke-dasharray="3 4"/><polyline points="0,180 25,0 50,160 75,20 100,170 125,0 150,180" fill="none" stroke="#e2577f" stroke-width="3"/><text x="0" y="205">k = 2.1：摆动越来越大（×−1.1）</text></g>
+</g>
+<text x="30" y="285" font-size="14" fill="#1b2430">剩余误差 = 初始误差 × (1 − k)ⁿ——1 − k的绝对值小于1才会减小</text>
+</svg><figcaption>乘在误差上的数(1 − k)在−1与1之间就会减小，超出则会增大。</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 亲手动一动</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>拖动绿色食物看看。触手每0.35秒修正一次误差。</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="算盘宝" width="52" height="52"><div class="b"><span class="who">计算盘宝</span>想快点到达，把k调到最大就行了！</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="果蝇" width="52" height="52"><div class="b"><span class="who">果蝇研究员</span>是吗？那把k设为2.1试试。</div></div><div class="say "><img src="img/cast/sia.png" alt="西娅" width="52" height="52"><div class="b"><span class="who">小夏</span>触手越过食物再返回的幅度越来越大。因为误差每次都乘以−1.1，不是变小，而是越来越大。</div></div></div>
+  <div id="anim" data-hint="먹이를 끌어 옮기면 오차가 새로 생깁니다. 오른쪽 그래프가 남은 오차입니다." data-alt="먹이 쪽으로 어떻게 돌릴까 — 비례 제어 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?gain=0.05">在3D游乐场里改这个值看看 →</a>
+  <details class="fold"><summary>用15秒短视频再看一遍 <span class="sub">video/shorts/short_ch5.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch5.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="第5章15秒短视频：问题、实验画面、三个数字字幕"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 这些数字意味着什么</h2>
+  <div class="cols"><div><h3>用日常来比喻</h3><p>调节淋浴水温时，如果把水龙头拧得太大，就会忽冷忽热地反复。只有小心地拧，才能很快调好。这就是k过大和k合适的区别。</p></div><div><h3>在现场</h3><p>工厂机械、无人机、自动驾驶汽车的车道保持、锅炉，都使用PID控制——在“比例（P）”上再加上“累积误差（I）”和“误差变化速度（D）”。它的基础就是本章的比例控制。</p></div></div>
+  <div class="limit"><h3>这种方法的局限——这里我们简化了</h3><p>这里假设触手的角度会按指令直接改变。实际触手因为重量和水的阻力会滞后跟随，所以即使k小于2也可能产生颤动。另外，只靠比例控制，如果始终存在像水流那样的持续推力，误差最后会残留一点（所以要加上I）。真正的章鱼在精细抓取东西时，还会在触手上临时形成三个“关节”，像人的手臂一样使用。</p><p class="kicker" style="margin:6px 0 0">Sumbre, G. et al. (2005) Octopuses use a human-like strategy to control precise point-to-point arm movements, Nature 433 (Correction: Current Biology 2006)</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 用 Python 验证同样的数值</h2>
+  <p>下面的代码照搬了本章的计算。附上了实际运行的输出和图形。</p>
+  <details class="fold"><summary>用教案中的Python代码来看（不懂也没关系） <span class="sub">python/ch05_control.py</span></summary><div class="in">
+    <table class="parts"><tr><th>代码一行</th><th>含义</th></tr><tr><td><code>a = a + k * (target - a)</code></td><td>新角度 = 角度 + k × 误差</td></tr><tr><td><code>0.8**10</code></td><td>k = 0.2时，10次后剩余误差的比例</td></tr><tr><td><code>np.log(0.01) / np.log(0.8)</code></td><td>把误差减到1%所需次数的反推计算</td></tr></table>
+    <pre class="code"><code># 第5章 比例控制——每一步按目标与误差（目标−当前）的 k 倍修正。误差每步变为原来的 (1 − k) 倍。
+# 运行：python ch05_control.py  →  ch05_control.png
+import numpy as np
+import matplotlib.pyplot as plt
+
+target, start = 60.0, 0.0                       # 臂根角度：从0度到60度（食物方向）
+def run(k, n=30):
+    a, out = start, [start]
+    for _ in range(n):
+        a = a + k * (target - a)
+        out.append(a)
+    return np.array(out)
+
+for k in (0.2, 0.5, 1.0, 1.8, 2.1):
+    a = run(k)
+    print(f&quot;k = {k}: 1次后 {a[1]:.1f}度, 10次后 {a[10]:.2f}度, 剩余误差 {abs(target - a[10]):.2f}度 (乘数 1 − k = {1-k:+.1f})&quot;)
+print(f&quot;k = 0.2 时 10次后剩余误差比例 0.8¹⁰ = {0.8**10:.3f}&quot;)
+n = np.log(0.01) / np.log(0.8)
+print(f&quot;要把误差降到1%，n = log 0.01 ÷ log 0.8 = {n:.1f} → {int(np.ceil(n))}次&quot;)
+
+fig, ax = plt.subplots(figsize=(7, 4.2), dpi=110)
+for k, c in ((0.2, &quot;#2f7fb8&quot;), (0.5, &quot;#2e9d6a&quot;), (1.0, &quot;#5b6878&quot;), (1.8, &quot;#e0952f&quot;), (2.1, &quot;#e2577f&quot;)):
+    ax.plot(run(k, 20), &quot;-o&quot;, ms=3, color=c, label=f&quot;k = {k}&quot;)
+ax.axhline(target, color=&quot;k&quot;, ls=&quot;:&quot;, lw=1)
+ax.set_ylim(-60, 180); ax.set_xlabel(&quot;step&quot;); ax.set_ylabel(&quot;arm angle (deg)&quot;); ax.legend(fontsize=8)
+ax.set_title(&quot;Fix k x error each step: too small = slow, too big = shakes&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch05_control.png&quot;)
+</code></pre>
+    <h3>运行后输出的结果</h3>
+    <div class="out">k = 0.2: 1次后 12.0度, 10次后 53.56度, 剩余误差 6.44度 (乘数 1 − k = +0.8)
+k = 0.5: 1次后 30.0度, 10次后 59.94度, 剩余误差 0.06度 (乘数 1 − k = +0.5)
+k = 1.0: 1次后 60.0度, 10次后 60.00度, 剩余误差 0.00度 (乘数 1 − k = +0.0)
+k = 1.8: 1次后 108.0度, 10次后 53.56度, 剩余误差 6.44度 (乘数 1 − k = -0.8)
+k = 2.1: 1次后 126.0度, 10次后 -95.62度, 剩余误差 155.62度 (乘数 1 − k = -1.1)
+k = 0.2 时 10次后剩余误差比例 0.8¹⁰ = 0.107
+要把误差降到1%，n = log 0.01 ÷ log 0.8 = 20.6 → 21次</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_09_octopus/blob/main/python/notebooks/ch05_control.ipynb">在 Colab 中直接运行（无需安装） →</a></p>
+  <figure class="result"><img src="img/py/ch05_control.webp" alt="手臂该怎样转向食物——比例控制 Python 运行结果图" loading="lazy"><figcaption class="kicker">python/ch05_control.py 运行结果</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 如果想让 AI 写这段代码</h2>
+  <div class="prompt"><h3>生成代码的提示词</h3><button class="btn copy">复制提示词</button><pre>请用 Python（numpy、matplotlib）编写模拟章鱼手臂“比例控制”的代码。
+- 手臂角度从0度变到目标60度。每次新角度 = 角度 + k × (目标 − 角度)。
+- 对 k = 0.2、0.5、1.0、1.8、2.1，分别输出1次后的角度（保留一位小数）、10次后的角度与剩余误差（保留两位小数），以及 1 − k。
+- 当 k = 0.2 时，输出 0.8 的10次方（保留到小数点后第三位）。
+- 输出把误差降到1%所需次数 n = log 0.01 ÷ log 0.8（保留一位小数，并向上取整）。
+- 图：五个 k 的角度变化画在同一张图上，最多到20次，并画出目标线。图中文字用英文。</pre></div>
+  <div class="aicheck"><h3>AI 判断角——检查 AI 写的代码，先看这几处</h3><ol><li>计算误差时是否写成“角度 − 目标”而不是“目标 − 角度”，导致符号反了——1次后应为12度，若成了 −12度，手臂就会朝食物的反方向转。</li><li>是否直接把目标替换为 k 不乘（k = 1）——如果五个 k 的结果都相同，就应该怀疑。</li><li>是否把 k = 2.1 时数值变大当作“错误”而截掉——正确结果应该是 −95.62度。</li></ol>
+  <p class="kicker" style="margin:8px 0 0">以上列表是编写此类代码时常见的错误类型。要实际验证，可把 AI 生成的代码保存为 <code>ai.py</code>，再用 <a href="python/check_ai.py">check_ai.py</a> 与基准值比对：<code>python check_ai.py ch05 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 检验提问</h2>
+  <div class="quiz" data-right="맞아요. 오차의 20%를 고치니 80%(1 − 0.2 = 0.8)가 남습니다." data-wrong="고친 몫이 k라면 남는 몫은 1 − k예요."><b>问题1. 当 k = 0.2 时，每修正一次，剩余误差会变为原来的几倍？</b><div class="opts"><button class="opt" data-ok="0">0.2倍</button><button class="opt" data-ok="1">0.8倍</button><button class="opt" data-ok="0">1.2倍</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 1 − k = −0.8이라 오차의 부호가 번갈아 바뀌면서 크기는 줄어듭니다." data-wrong="1 − 1.8은 음수예요. 음수를 곱하면 부호가 바뀌어요."><b>问题2. 当 k = 1.8 时，手臂会怎样运动？</b><div class="opts"><button class="opt" data-ok="1">越过目标又折返，反复逼近</button><button class="opt" data-ok="0">从一侧慢慢靠近</button><button class="opt" data-ok="0">越来越远</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. |1 − k| &lt; 1 이면 줄어듭니다. 1 &lt; k &lt; 2는 넘었다 돌아오며 줄어들고, k &gt; 2면 커집니다." data-wrong="1 − k의 크기가 1보다 작아야 해요."><b>问题3. 要使误差逐渐减小，k 应在什么范围？</b><div class="opts"><button class="opt" data-ok="1">0 &lt; k &lt; 2</button><button class="opt" data-ok="0">0 &lt; k &lt; 1</button><button class="opt" data-ok="0">k &gt; 2</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch05.html">可打印活动单（3道问题 · 实验记录表 · AI 结果核对表 · 教师答案） →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>一只手臂自己找到了食物。可章鱼有八只手臂，而且它的神经细胞有三分之二不在大脑，而在手臂里。八只手臂之间是怎样互相协调的呢？我们下一章再看。</div></div></div>
+</section>
+
+<section class="step" id="more"><h2>深入阅读——推荐一起看的研究室解说</h2><ul><li><a href="https://adminmrobo.github.io/kalman_mpc_lab/">算盘宝的果蝇追踪大作战 ③ — 现在在哪里，下一步去哪里</a> — 看剩余偏差再修正的卡尔曼与模型预测控制</li><li><a href="https://adminmrobo.github.io/Reinforcement-Learning-lab_project_01/">抱歉没听清… 机器人的强化学习与贝叶斯推断</a> — 通过反馈学习的机器人</li></ul><p class="kicker">以上都是 adminmrobo.github.io 上同一研究室的其他解说。</p></section>
+
+<div class="pager"><a href="ch04.html"><small>← 上一章</small>第4章 粗细的四次方</a><a class="next" href="ch06.html"><small>下一章 →</small>第6章 分布式控制</a></div>
+
+<section id="kg" aria-label="知识索引">
+  <h3>知识索引</h3>
+  <dl><dt>比例控制</dt><dd>按照与目标的差距（误差）成比例修正的方法。新值 = 旧值 + k × 误差</dd><dt>误差</dt><dd>目标值 − 当前值</dd><dt>等比数列</dt><dd>每次乘以同一个数得到的数列。误差每次乘以 (1 − k)</dd></dl>
+  <p class="kicker">所有章节的概念与关系，都可以在<a href="index.html#export">首页的资料包</a>中获取。</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch05", "nodes": [{"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch05", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch05", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/variance", "type": "Concept", "label": {"ko": "분산", "en": "variance"}, "page": "ch05", "anchor": "#more", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "math", "econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch05", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/curvature", "type": "Concept", "label": {"ko": "곡률", "en": "Curvature", "zh": "曲率"}, "page": "ch05", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["geom", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다."}}, {"id": "lab:term/temperature", "type": "Term", "label": {"ko": "온도", "en": "Temperature"}, "page": "ch05", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "genai", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "점수를 나누어 고르기를 날카롭게 또는 고르게 하는 챗봇 설정값."}}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch05", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch05", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion"}, "page": "ch05", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch05", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch05", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/autoregressive-generation", "type": "Topic", "label": {"ko": "자기회귀 생성", "en": "Autoregressive generation", "zh": "自回归生成"}, "page": "ch05", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/variance", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#more", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/curvature", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:term/temperature", "p": "lab:broader", "o": "lab:topic/autoregressive-generation", "anchor": "#meaning", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/05","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"5장 먹이 쪽으로 어떻게 돌릴까 — 비례 제어 · 문어 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"문어 수학 연구실 · creature_math_09_octopus","schema:about":[{"@id":"lab:concept/prompt"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/variance"},{"@id":"lab:concept/token"},{"@id":"lab:concept/curvature"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/variance","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분산","@language":"ko"},{"@value":"variance","@language":"en"}],"skos:definition":[{"@value":"값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#more","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/curvature","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"곡률","@language":"ko"},{"@value":"Curvature","@language":"en"}],"skos:definition":[{"@value":"닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:term/temperature","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"온도","@language":"ko"},{"@value":"Temperature","@language":"en"}],"skos:definition":[{"@value":"점수를 나누어 고르기를 날카롭게 또는 고르게 하는 챗봇 설정값.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/autoregressive-generation"}],"skos:broader":[{"@id":"lab:topic/autoregressive-generation"}]},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/autoregressive-generation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"자기회귀 생성","@language":"ko"},{"@value":"Autoregressive generation","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第5章 如何把触手转向食物——比例控制 · 章鱼数学实验室", "number": "05", "series": "章鱼数学实验室 · creature_math_09_octopus", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/prompt", "lab:term/judgment", "lab:concept/variance", "lab:concept/token", "lab:concept/curvature"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch05.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 5장 먹이 쪽으로 어떻게 돌릴까 — 비례 제어 · 문어 수학 연구실. 문어 수학 연구실 · creature_math_09_octopus, v1.1.", "title_ko": "5장 먹이 쪽으로 어떻게 돌릴까 — 비례 제어 · 문어 수학 연구실", "series_ko": "문어 수학 연구실 · creature_math_09_octopus", "suggestedCitation_ko": "안상선 (2026). 5장 먹이 쪽으로 어떻게 돌릴까 — 비례 제어 · 문어 수학 연구실. 문어 수학 연구실 · creature_math_09_octopus, v1.1.", "language": ["zh"], "translationOf": "ch05.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">撰文 · 安尚善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">简介</a>） · M-Robo 公司 CEO · 插图：GPT 图像 · 引擎 <a href="js/octopus-core.js">octopus-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch05.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

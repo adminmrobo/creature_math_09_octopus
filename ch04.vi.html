@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch04.html", "en": "ch04.en.html", "zh": "ch04.zh.html", "ja": "ch04.ja.html", "uz": "ch04.uz.html", "ru": "ch04.ru.html", "vi": "ch04.vi.html"}, "cur": "vi", "auto": true, "key": "creature_math_09_octopus_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 4 Vì sao chỉ đầu tua cuốn lại — lũy thừa bốn của độ dày · Phòng thí nghiệm toán học bạch tuộc</title>
+<meta name="author" content="Ahn Sangsun (Giám đốc điều hành M-Robo)">
+<meta name="description" content="Độ khó uốn của thanh tròn tỉ lệ với lũy thừa bốn của bán kính (độ dày). Vì vậy tay bạch tuộc càng về đầu càng thon, đầu tay uốn cong mạnh hơn nhiều.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Chương 4 Vì sao chỉ có đầu mút cuộn lại? — Lũy thừa bốn của độ dày">
+<meta property="og:description" content="Độ khó uốn của thanh tròn tỉ lệ với lũy thừa bốn của bán kính (độ dày). Vì vậy tay bạch tuộc càng về đầu càng thon, đầu tay uốn cong mạnh hơn nhiều.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_09_octopus/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "왜 끝만 돌돌 말릴까 — 굵기의 네제곱", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "문어 수학 연구실"}, "teaches": ["굽힘 강성", "단면 2차 모멘트", "가늘어지는 팔"], "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch04.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Chương 4 Vì sao chỉ đầu tua cuốn lại — lũy thừa bốn của độ dày · Phòng thí nghiệm toán học bạch tuộc">
+<meta name="dc.title" content="Chương 4 Vì sao chỉ đầu tua cuốn lại — lũy thừa bốn của độ dày · Phòng thí nghiệm toán học bạch tuộc">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Phòng thí nghiệm Toán học bạch tuộc · creature_math_09_octopus">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch04.html"><link rel="alternate" hreflang="en" href="ch04.en.html"><link rel="alternate" hreflang="zh-CN" href="ch04.zh.html"><link rel="alternate" hreflang="ja" href="ch04.ja.html"><link rel="alternate" hreflang="uz" href="ch04.uz.html"><link rel="alternate" hreflang="ru" href="ch04.ru.html"><link rel="alternate" hreflang="vi" href="ch04.vi.html"><link rel="alternate" hreflang="x-default" href="ch04.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Danh mục chương"><a href="index.html">Trang đầu</a><a href="ch01.html">1 Nối đốt</a><a href="ch02.html">2 Độ cong</a><a href="ch03.html">3 Sóng uốn</a><a href="ch04.html" class=on>4 Lũy thừa bốn của độ dày</a><a href="ch05.html">5 Điều khiển tỉ lệ</a><a href="ch06.html">6 Điều khiển phân tán</a><a href="ch07.html">7 Làm chậm nhịp</a><a href="practice/">Bài tập chương cuối</a><a href="playground.html">Sân chơi</a></nav>
+<div class="kicker">Phòng thí nghiệm toán học bạch tuộc · Chương 4</div>
+<h1>Vì sao chỉ đầu tua cuốn lại — lũy thừa bốn của độ dày</h1>
+<figure class="hero"><img src="img/scene_03_haru_curl.webp" alt="Haru chống cằm ngồi xổm nhìn robot bạch tuộc trải tám tay trên sàn. Phần gốc to thì thẳng, chỉ phần đầu tay nhỏ dần cuốn lại (đường cuốn yếu hơn yêu cầu một chút)." width="1200" height="675"><figcaption>Haru chống cằm ngồi xổm nhìn robot bạch tuộc trải tám tay trên sàn. Phần gốc to thì thẳng, chỉ phần đầu tay nhỏ dần cuốn lại (đường cuốn yếu hơn yêu cầu một chút).</figcaption></figure>
+
+<div class="three">
+  <h3>Dành cho người mới — chương này trong 3 dòng</h3>
+  <ol><li><b>Nội dung:</b> Độ khó uốn của thanh tròn tỉ lệ với lũy thừa bốn của độ dày (bán kính). Vì vậy tay bạch tuộc càng về đầu càng thon, đầu tay uốn cong mạnh hơn nhiều.</li><li><b>Vì sao quan trọng:</b> Độ dày giảm còn một nửa thì độ dễ uốn tăng 16 lần, không phải 2 lần. Biết quy luật này, ta đoán trước tay sẽ cuốn ở đâu và giữ thẳng ở đâu.</li><li><b>Ngoài thực tế:</b> Cần câu chỉ cong ở đầu, cây cối thân vững mà ngọn đung đưa, và việc chọn độ dày cột cầu hay nan bánh xe đạp đều dùng cùng phép tính này.</li></ol>
+  <p class="note">Không cần biết công thức hay code. Mã Python nằm trong hộp gấp ở cuối trang.</p>
+  <div class="map" aria-label="Bản đồ toàn bộ"><span class="">1 Nối đốt</span><i>→</i><span class="">2 Độ cong</span><i>→</i><span class="">3 Sóng uốn</span><i>→</i><span class="on">4 Lũy thừa bốn của độ dày</span><i>→</i><span class="">5 Điều khiển tỉ lệ</span><i>→</i><span class="">6 Điều khiển phân tán</span><i>→</i><span class="">7 Làm chậm nhịp</span></div>
+</div>
+<nav class="jump" aria-label="Đi tắt trong chương này"><a href="#situation">① Tình huống</a><a href="#why">② Vì sao</a><a href="#diagram">③ Hình</a><a href="#experiment">④ Thí nghiệm</a><a href="#meaning">⑤ Ý nghĩa</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Prompt</a><a href="#quiz">⑧ Câu hỏi</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Tình huống — câu hỏi hôm nay</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Haru, khi cần câu móc được cá thì chỗ nào uốn nhiều nhất?</div></div><div class="say "><img src="img/cast/haru.png" alt="Haru" width="52" height="52"><div class="b"><span class="who">Haru</span>Phần đầu ạ! Gần cán hầu như không cong. Chắc vì đầu cần thon hơn?</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Đúng vậy. Nhưng cong &#x27;bao nhiêu lần&#x27; nhỉ? Độ dày còn một nửa thì gấp đôi à? Hôm nay ta sẽ thấy đáp án là 16 lần.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Vì sao dùng cách này</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Vì sao dùng cách này</h3>
+      <p><b>Tình huống</b> — Tay bạch tuộc lúc nghỉ thì gốc thẳng, chỉ đầu cuốn tròn. Có phải cơ chỉ dồn lực vào đầu không?</p>
+      <p><b>Giới hạn của cách cũ</b> — Nếu không tính độ dày mà cho cả tay cùng một độ cong, tay sẽ thành vòng cung đều, không có kiểu chỉ đầu cuốn lại.</p>
+      <p><b>Lời giải</b> — Độ khó uốn (độ cứng khi uốn) phụ thuộc vào mặt cắt rộng cỡ nào, và với thanh tròn nó tỉ lệ với lũy thừa bốn của bán kính. Cùng một lực thì độ cong κ ∝ 1 ÷ r⁴.</p>
+      <div class="easy"><b>Nói đơn giản:</b> Cùng một lực uốn, sợi chỉ mảnh dễ cuộn hơn sợi dây thừng to rất nhiều. Sự khác biệt lớn hơn nhiều so với chênh lệch về độ dày.</div>
+    </div>
+    <div class="box math">
+      <h3>Trợ lý không giỏi toán sẽ hỏi thay bạn</h3>
+      <div class="qa"><img src="img/cast/haru.png" alt="Haru"><div><b>Haru</b> Sao lại là lũy thừa bốn? Diện tích mà chẳng phải là bình phương?</div></div>
+      <p class="school">Theo toán học ở trường: lũy thừa, tỉ lệ thuận và nghịch, diện tích hình tròn πr²</p>
+      <div class="formula">Độ cứng khi uốn ∝ r⁴   (thanh tròn: π r⁴ ÷ 4)<br>Cùng một lực thì độ cong κ(s) = độ cong gốc × 1 ÷ r(s)⁴,   r(s) = 1 − 0.7 × s</div>
+      <table class="parts"><tr><th>Mảnh</th><th>Cách đọc và ý nghĩa</th></tr><tr><td><b>r</b></td><td>Bán kính tay tại vị trí đó (lấy gốc là 1). Đầu là 0.3</td></tr><tr><td><b>r⁴</b></td><td>Diện tích (r²) nhân thêm một lần nữa với &#x27;khoảng cách tới tâm&#x27; (r²): lớp ngoài càng xa tâm càng chống lại việc uốn mạnh</td></tr><tr><td><b>1 ÷ r⁴</b></td><td>Độ dễ uốn. Độ dày càng nhỏ thì tăng rất nhanh</td></tr><tr><td><b>s</b></td><td>Vị trí trên cánh tay. Gốc 0, đầu 1</td></tr></table>
+      <h3 style="margin-top:12px">Thử tính bằng số</h3>
+      <ul class="calc"><li>Giữa (s = 0.5): r = 0.65 → 1 ÷ 0.65⁴ = <b>5.6 lần</b> dễ uốn hơn</li><li>r = 0.5 → 1 ÷ 0.5⁴ = <b>16 lần</b> (nếu tính sai thành bình phương thì là 4 lần)</li><li>Đầu (s = 1): r = 0.3 → 1 ÷ 0.3⁴ = <b>123.5 lần</b> (nếu bình phương thì 11.1 lần)</li><li>Với cùng lực, độ cong gốc 0.6: lũy thừa bốn → cuộn đến đầu <b>595 độ</b> (1.65 vòng), bình phương → 115 độ, độ dày đều → 34 độ</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="Haru"><div><b>Haru</b> Độ dày ở đầu chỉ giảm còn 0.3 lần mà độ dễ uốn đã hơn 120 lần. Nên chỉ đầu mới cuộn tròn ạ.</div></div>
+    </div>
+  </div>
+  <p class="relax">Có thể dừng ở đây một lát. Kết quả trên sẽ xuất hiện đúng y như vậy trong bảng thí nghiệm và mã Python bên dưới.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Xem bằng hình</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="Bên trái: tay thon dần về đầu, đầu cuộn thành hình xoắn. Bên phải: thanh thể hiện độ dễ uốn theo vị trí 1, 5.6, 123.5">
+<rect width="860" height="300" fill="#fff"/>
+<path d="M40 240 C140 240 220 236 280 214 C330 196 352 160 340 128 C330 104 300 98 286 114 C274 128 282 148 298 148 C310 148 314 136 306 130" fill="none" stroke="#e2577f" stroke-width="2"/>
+<path d="M40 226 L40 254 C140 254 220 252 286 228 C340 208 366 166 352 124 L330 132 C340 160 322 186 276 202 C220 222 140 226 40 226 Z" fill="#f9d7cf" stroke="#e2577f" stroke-width="2"/>
+<text x="40" y="282" font-size="14" fill="#5b6878">Gốc to và thẳng, đầu mảnh cuộn tròn</text>
+<g transform="translate(470,40)">
+<line x1="0" y1="200" x2="340" y2="200" stroke="#c9d3dd"/>
+<rect x="20" y="194" width="50" height="6" fill="#e0952f"/><text x="45" y="186" font-size="13" text-anchor="middle" fill="#1b2430">1</text><text x="45" y="220" font-size="12" text-anchor="middle" fill="#5b6878">Gốc r=1</text>
+<rect x="140" y="163" width="50" height="37" fill="#e0952f"/><text x="165" y="155" font-size="13" text-anchor="middle" fill="#1b2430">5.6</text><text x="165" y="220" font-size="12" text-anchor="middle" fill="#5b6878">Giữa r=0.65</text>
+<rect x="260" y="20" width="50" height="180" fill="#e2577f"/><text x="285" y="12" font-size="13" text-anchor="middle" fill="#1b2430">123.5</text><text x="285" y="220" font-size="12" text-anchor="middle" fill="#5b6878">Đầu r=0.3</text>
+<text x="0" y="250" font-size="14" fill="#5b6878">Độ dễ uốn = 1 ÷ r⁴</text>
+</g>
+</svg><figcaption>Cùng một lực, đầu mảnh uốn dễ hơn gốc hơn 120 lần. Vì vậy tay bạch tuộc chỉ cuộn ở đầu.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Tự thử thay đổi</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Hãy tăng mức thon của đầu từ 0 đến 0.7. Tay sẽ cuộn ở đâu?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">AbaBot</span>Độ dày ảnh hưởng qua diện tích nên bình phương là đủ!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Ruồi giấm" width="52" height="52"><div class="b"><span class="who">Ruồi giấm</span>Thật không? Thử bật &#x27;bình phương&#x27; rồi xem đầu.</div></div><div class="say "><img src="img/cast/haru.png" alt="Haru" width="52" height="52"><div class="b"><span class="who">Haru</span>Đầu chỉ cuộn được 115 độ thôi. Lũy thừa bốn thì 595 độ, quấn hơn một vòng rưỡi. Tay bạch tuộc thật đúng là lũy thừa bốn.</div></div></div>
+  <div id="anim" data-hint="오른쪽 막대는 자리마다 휘기 쉬운 정도입니다(로그 눈금). ▶를 누르면 근육 힘이 숨 쉬듯 바뀝니다." data-alt="왜 끝만 돌돌 말릴까 — 굵기의 네제곱 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?taper=0.75&curl=0.3">Thử đổi các giá trị này trên sân chơi 3D →</a>
+  <details class="fold"><summary>Xem lại bằng video ngắn 15 giây <span class="sub">video/shorts/short_ch4.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch4.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="Video 15 giây chương 4: câu hỏi, màn hình thí nghiệm, ba phụ đề số"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ Những con số này có ý nghĩa gì</h2>
+  <div class="cols"><div><h3>Trong đời thường</h3><p>Cần câu, roi mây, cây lau đều thon ở đầu nên chỉ đầu uốn mạnh. Ngược lại cột nhà chỉ cần to thêm một chút là khó uốn hơn nhiều, nên tăng độ dày một chút là đã vững hơn.</p></div><div><h3>Ngoài hiện trường</h3><p>Kiến trúc và thiết kế máy tính độ dày cột, trục, dầm cầu bằng &#x27;mômen quán tính mặt cắt&#x27; (thanh tròn là π r⁴ ÷ 4). Cánh tay robot mềm được làm thon đầu có chủ ý để cuốn quanh vật.</p></div></div>
+  <div class="limit"><h3>Hạn chế của phương pháp này — ở đây chỉ xét đơn giản</h3><p>Tay bạch tuộc thật là khối cơ không xương (cơ quan thủy tĩnh cơ bắp), nên dù cùng độ dày, khi siết cơ nó có thể cứng hoặc mềm. Ở đây ta đơn giản hóa rằng độ cứng chỉ do độ dày quyết định. Ngoài ra khi uốn quá nhiều, công thức &#x27;uốn ít&#x27; này không còn chính xác.</p><p class="kicker" style="margin:6px 0 0">Cơ quan thủy tĩnh cơ bắp: Kier, W. M. & Smith, K. K. (1985) Tongues, tentacles and trunks, Zoological Journal of the Linnean Society 83(4)</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Kiểm tra cùng giá trị bằng Python</h2>
+  <p>Đoạn mã dưới đây chép nguyên phép tính của chương này. Kèm theo kết quả thực chạy và hình vẽ.</p>
+  <details class="fold"><summary>Xem qua mã Python trong bài (không cần hiểu) <span class="sub">python/ch04_taper.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Một dòng mã</th><th>Ý nghĩa</th></tr><tr><td><code>def radius(s, taper=0.7): return 1 - taper * s</code></td><td>Tay thon đều từ gốc 1 đến đầu 0.3</td></tr><tr><td><code>1 / radius(s) ** 4</code></td><td>Độ dễ uốn = 1 ÷ r⁴</td></tr><tr><td><code>np.cumsum(k_base * gain) * ds</code></td><td>Chồng các độ cong ở từng vị trí để tạo hình tay</td></tr></table>
+    <pre class="code"><code># Chương 4 Đầu thon uốn mạnh hơn — độ khó uốn của thanh tròn (độ cứng khi uốn) tỉ lệ với lũy thừa bốn của bán kính.
+# Với cùng lực, độ cong κ ∝ 1 / r⁴ → tay bạch tuộc càng về đầu càng thon thì đầu càng cuộn tròn.
+# Chạy: python ch04_taper.py  →  ch04_taper.png
+import numpy as np
+import matplotlib.pyplot as plt
+
+def radius(s, taper=0.7): return 1 - taper * s          # gốc 1 → đầu 0.3
+
+for r in (0.65, 0.5, 0.3):
+    print(f&quot;Bán kính {r} (bằng {r} lần gốc): dễ uốn 1/r⁴ = {1/r**4:.1f} lần,  (sai) 1/r² thì {1/r**2:.1f} lần&quot;)
+s = np.linspace(0, 1, 400); ds = s[1] - s[0]
+k_base = 0.6                                              # độ cong gốc
+for name, gain in ((&quot;lũy thừa bốn&quot;, 1 / radius(s) ** 4), (&quot;bình phương (sai)&quot;, 1 / radius(s) ** 2), (&quot;độ dày đều&quot;, np.ones_like(s))):
+    th = np.cumsum(k_base * gain) * ds
+    x, y = np.cumsum(np.cos(th)) * ds, np.cumsum(np.sin(th)) * ds
+    print(f&quot;{name}: góc uốn đến đầu {np.degrees(th[-1]):.0f} độ ({th[-1]/(2*np.pi):.2f} vòng), vị trí đầu ({x[-1]:.3f}, {y[-1]:.3f})&quot;)
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4.2), dpi=110)
+for name, p, c in ((&quot;1/r^4 (real)&quot;, 4, &quot;#e2577f&quot;), (&quot;1/r^2 (mistake)&quot;, 2, &quot;#e0952f&quot;), (&quot;same thickness&quot;, 0, &quot;#5b6878&quot;)):
+    gain = 1 / radius(s) ** p
+    a1.plot(s, k_base * gain, color=c, label=name)
+    th = np.cumsum(k_base * gain) * ds
+    a2.plot(np.cumsum(np.cos(th)) * ds, np.cumsum(np.sin(th)) * ds, color=c, lw=2.5, label=name)
+a1.set_yscale(&quot;log&quot;); a1.set_xlabel(&quot;position along arm s (0 = base, 1 = tip)&quot;); a1.set_ylabel(&quot;curvature (log)&quot;); a1.legend(fontsize=8)
+a1.set_title(&quot;Thin tip bends 123x more&quot;)
+a2.set_aspect(&quot;equal&quot;); a2.legend(fontsize=8); a2.set_title(&quot;Same push, tapered arm curls at the tip&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch04_taper.png&quot;)
+</code></pre>
+    <h3>Kết quả khi chạy</h3>
+    <div class="out">Bán kính 0.65 (bằng 0.65 lần gốc): dễ uốn 1/r⁴ = 5.6 lần,  (sai) 1/r² thì 2.4 lần
+Bán kính 0.5 (bằng 0.5 lần gốc): dễ uốn 1/r⁴ = 16.0 lần,  (sai) 1/r² thì 4.0 lần
+Bán kính 0.3 (bằng 0.3 lần gốc): dễ uốn 1/r⁴ = 123.5 lần,  (sai) 1/r² thì 11.1 lần
+Lũy thừa bốn: góc uốn đến đầu 595 độ (1.65 vòng), vị trí đầu (0.435, 0.329)
+Bình phương (sai): góc uốn đến đầu 115 độ (0.32 vòng), vị trí đầu (0.720, 0.491)
+Độ dày đều: góc uốn đến đầu 34 độ (0.10 vòng), vị trí đầu (0.943, 0.293)</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_09_octopus/blob/main/python/notebooks/ch04_taper.ipynb">Chạy ngay trên Colab (không cần cài đặt) →</a></p>
+  <figure class="result"><img src="img/py/ch04_taper.webp" alt="Vì sao chỉ đầu tua cuốn lại — đồ thị kết quả chạy Python lũy thừa bốn" loading="lazy"><figcaption class="kicker">Kết quả chạy python/ch04_taper.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ Nhờ AI viết đoạn mã này thì viết prompt thế nào</h2>
+  <div class="prompt"><h3>Prompt để AI tạo mã</h3><button class="btn copy">Sao chép prompt</button><pre>Hãy viết mã Python (numpy, matplotlib) vẽ &#x27;tay bạch tuộc thon về đầu chỉ cuộn ở đầu&#x27;.
+- Bán kính tay r(s) = 1 − 0.7s (s = 0 là gốc, 1 là đầu). Cùng lực thì độ cong κ(s) = 0.6 × 1 / r(s)⁴.
+- In 1/r⁴ và 1/r² với bán kính 0.65, 0.5, 0.3, làm tròn một chữ số thập phân.
+- Chia tay thành 400 đoạn và cộng dồn độ cong để tạo hình. Với ba trường hợp lũy thừa bốn, bình phương (so sánh), độ dày đều (so sánh), in góc uốn đến đầu (độ, vòng) và vị trí đầu.
+- Hình: bên trái độ cong theo vị trí (thang log), bên phải hình dạng ba tay. Chữ trên đồ thị dùng tiếng Anh.</pre></div>
+  <div class="aicheck"><h3>Góc đánh giá AI — kiểm tra điều này trước trong mã AI đưa ra</h3><ol><li>Nếu dùng bình phương (r²) thay cho lũy thừa bốn — độ dễ uốn đầu là 11.1 chứ không phải 123.5, góc uốn là 115 độ chứ không phải 595 độ, thì đó là kết quả sai.</li><li>Nếu nhân độ cong với r⁴ thay vì chia (không chia) — đầu sẽ thẳng hơn, tức là đã viết ngược.</li><li>Đặt taper = 1 làm r(s) bằng 0 ở đầu, để kiểm tra không xảy ra phép chia cho 0 ở đầu.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">Danh sách trên là các lỗi thường gặp khi viết loại mã này. Để kiểm tra thực tế, hãy lưu mã do AI viết thành <code>ai.py</code> rồi đối chiếu với giá trị chuẩn bằng <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch04 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Câu hỏi kiểm tra</h2>
+  <div class="quiz" data-right="맞아요. 1 ÷ 0.5⁴ = 1 ÷ 0.0625 = 16배입니다." data-wrong="휘기 쉬움은 1 ÷ r⁴예요. 0.5를 네 번 곱해 보세요."><b>Câu 1. Ở chỗ bán kính tay bằng một nửa gốc (0.5), nó dễ uốn hơn gốc bao nhiêu lần?</b><div class="opts"><button class="opt" data-ok="0">2 lần</button><button class="opt" data-ok="0">4 lần</button><button class="opt" data-ok="1">16 lần</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 1 ÷ 0.3⁴ = 1 ÷ 0.0081 = 123.5배입니다." data-wrong="0.3을 네 번 곱한 수로 1을 나눠 보세요. 11.1은 제곱으로 계산한 값이에요."><b>Câu 2. Khi bán kính đầu tay là 0.3 lần gốc, đầu dễ uốn hơn gốc bao nhiêu lần?</b><div class="opts"><button class="opt" data-ok="0">3.3 lần</button><button class="opt" data-ok="0">11.1 lần</button><button class="opt" data-ok="1">123.5 lần</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 곡률이 어디서나 같으니 2장의 원호가 됩니다(34도)." data-wrong="굵기가 같으면 휘기 쉬움도 어디서나 같아요."><b>Câu 3. Nếu tác dụng cùng một lực lên tay có độ dày đều, hình dạng sẽ thế nào?</b><div class="opts"><button class="opt" data-ok="0">Chỉ đầu cuốn lại</button><button class="opt" data-ok="1">Thành vòng cung đều</button><button class="opt" data-ok="0">Chỉ gốc uốn cong</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch04.html">Phiếu hoạt động in được (3 câu hỏi · bảng ghi thí nghiệm · bảng kiểm tra kết quả AI · đáp án cho giáo viên) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Chúng ta đã có bốn quy tắc tạo hình tay. Giờ tay phải tự hướng về mồi. Chương sau ta xem quy tắc đơn giản &#x27;sửa phần còn sai&#x27;.</div></div></div>
+</section>
+
+<section class="step" id="more"><h2>Đọc thêm — bài giải thích của phòng thí nghiệm nên đọc cùng</h2><ul><li><a href="https://adminmrobo.github.io/math_basic_for_ai_dictionary/01_math_basics.html">Sổ tay toán cơ bản 01 Toán nền tảng — biến, biểu thức, hàm số</a> — lũy thừa (r⁴) tăng nhanh đến mức nào</li><li><a href="https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/appendix_curvature_folds.html">Phụ lục vẽ cấu trúc trước · Vải phẳng và thân tròn — toán học của nếp gấp</a> — vật mỏng dễ uốn, vật dày chống lại</li><li><a href="https://adminmrobo.github.io/optimization_3d_map/1_math_map.html">Bát trên trục tọa độ ① phần toán — bản đồ sai số 3D đọc qua độ nghiêng, độ cong và độ uốn</a> — đọc độ cong bằng một con số</li></ul><p class="kicker">Các bài giải thích khác của cùng phòng thí nghiệm trên adminmrobo.github.io.</p></section>
+
+<div class="pager"><a href="ch03.html"><small>← Chương trước</small>Chương 3 Sóng uốn</a><a class="next" href="ch05.html"><small>Chương sau →</small>Chương 5 Điều khiển tỉ lệ</a></div>
+
+<section id="kg" aria-label="Chỉ mục tri thức">
+  <h3>Chỉ mục tri thức</h3>
+  <dl><dt>Độ cứng khi uốn</dt><dd>Mức chống lại việc thanh bị uốn. Thanh tròn tỉ lệ với lũy thừa bốn của bán kính</dd><dt>Mômen quán tính mặt cắt</dt><dd>Giá trị cho biết mặt cắt trải rộng cỡ nào so với tâm. Hình tròn là πr⁴/4</dd><dt>Tay thon dần</dt><dd>Hình dạng bán kính giảm dần về đầu. Đầu uốn mạnh</dd></dl>
+  <p class="kicker">Các khái niệm và quan hệ của mọi chương có trong <a href="index.html#export">gói xuất ở trang đầu</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch04", "nodes": [{"id": "lab:concept/curvature", "type": "Concept", "label": {"ko": "곡률", "en": "Curvature", "vi": "Độ cong"}, "page": "ch04", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["geom", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다."}}, {"id": "lab:metric/r2", "type": "Metric", "label": {"ko": "R² (결정계수)", "en": "Coefficient of determination"}, "page": "ch04", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "설명된 변동의 비율."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch04", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch04", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch04", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/variance", "type": "Concept", "label": {"ko": "분산", "en": "variance"}, "page": "ch04", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats", "math", "econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다."}}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch04", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics"}, "page": "ch04", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch04", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch04", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch04", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion"}, "page": "ch04", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}], "edges": [{"s": "lab:concept/curvature", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#why", "confidence": "medium"}, {"s": "lab:metric/r2", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/variance", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#kg", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/04","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"4장 왜 끝만 돌돌 말릴까 — 굵기의 네제곱 · 문어 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"문어 수학 연구실 · creature_math_09_octopus","schema:about":[{"@id":"lab:concept/curvature"},{"@id":"lab:metric/r2"},{"@id":"lab:concept/prompt"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/token"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/curvature","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"곡률","@language":"ko"},{"@value":"Curvature","@language":"en"}],"skos:definition":[{"@value":"닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:metric/r2","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"R² (결정계수)","@language":"ko"},{"@value":"Coefficient of determination","@language":"en"}],"skos:definition":[{"@value":"설명된 변동의 비율.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/variance","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분산","@language":"ko"},{"@value":"variance","@language":"en"}],"skos:definition":[{"@value":"값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Chương 4 Vì sao chỉ đầu tua cuốn lại — lũy thừa bốn của độ dày · Phòng thí nghiệm toán học bạch tuộc", "number": "04", "series": "Phòng thí nghiệm Toán học bạch tuộc · creature_math_09_octopus", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/curvature", "lab:metric/r2", "lab:concept/prompt", "lab:term/judgment", "lab:concept/token"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch04.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 4장 왜 끝만 돌돌 말릴까 — 굵기의 네제곱 · 문어 수학 연구실. 문어 수학 연구실 · creature_math_09_octopus, v1.1.", "title_ko": "4장 왜 끝만 돌돌 말릴까 — 굵기의 네제곱 · 문어 수학 연구실", "series_ko": "문어 수학 연구실 · creature_math_09_octopus", "suggestedCitation_ko": "안상선 (2026). 4장 왜 끝만 돌돌 말릴까 — 굵기의 네제곱 · 문어 수학 연구실. 문어 수학 연구실 · creature_math_09_octopus, v1.1.", "language": ["vi"], "translationOf": "ch04.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Bài viết · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">giới thiệu</a>) · Giám đốc M-Robo · Hình: GPT image · Engine <a href="js/octopus-core.js">octopus-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch04.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch01.html", "en": "ch01.en.html", "zh": "ch01.zh.html", "ja": "ch01.ja.html", "uz": "ch01.uz.html", "ru": "ch01.ru.html", "vi": "ch01.vi.html"}, "cur": "en", "auto": true, "key": "creature_math_09_octopus_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1: Where Is the Arm Tip? — Chaining Segments · Octopus Math Lab</title>
+<meta name="author" content="Ahn Sangsun (CEO, M-Robo Inc.)">
+<meta name="description" content="We split a boneless octopus arm into several short segments, add up the bend angles one by one, and compute where the arm tip ends up.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Ch. 1 Where is the arm tip? — Segment chaining">
+<meta property="og:description" content="We split a boneless octopus arm into several short segments, add up the bend angles one by one, and compute where the arm tip ends up.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_09_octopus/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "팔 끝은 어디에 있을까 — 마디 잇기", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "문어 수학 연구실"}, "teaches": ["정기구학", "누적 각도", "삼각비"], "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch01.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Chapter 1: Where Is the Arm Tip? — Chaining Segments · Octopus Math Lab">
+<meta name="dc.title" content="Chapter 1: Where Is the Arm Tip? — Chaining Segments · Octopus Math Lab">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Octopus Math Lab · creature_math_09_octopus">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch01.html"><link rel="alternate" hreflang="en" href="ch01.en.html"><link rel="alternate" hreflang="zh-CN" href="ch01.zh.html"><link rel="alternate" hreflang="ja" href="ch01.ja.html"><link rel="alternate" hreflang="uz" href="ch01.uz.html"><link rel="alternate" hreflang="ru" href="ch01.ru.html"><link rel="alternate" hreflang="vi" href="ch01.vi.html"><link rel="alternate" hreflang="x-default" href="ch01.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Chapter list"><a href="index.html">Home</a><a href="ch01.html" class=on>1 Chaining Segments</a><a href="ch02.html">2 Curvature</a><a href="ch03.html">3 Bending Waves</a><a href="ch04.html">4 Fourth Power of Thickness</a><a href="ch05.html">5 Proportional Control</a><a href="ch06.html">6 Distributed Control</a><a href="ch07.html">7 Slowing the Beat</a><a href="practice/">Final chapter: practice room</a><a href="playground.html">Playground</a></nav>
+<div class="kicker">Octopus Math Lab · Chapter 1</div>
+<h1>Where Is the Arm Tip? — Chaining Segments</h1>
+<figure class="hero"><img src="img/scene_01_sia_segments.webp" alt="Sia kneels and measures one arm of the octopus robot with a tape measure, and small round gauges sit along the arm at each segment. From base to tip the arm bends a little more each time, forming a round arc that rises upward." width="1200" height="675"><figcaption>Sia kneels and measures one arm of the octopus robot with a tape measure, and small round gauges sit along the arm at each segment. From base to tip the arm bends a little more each time, forming a round arc that rises upward.</figcaption></figure>
+
+<div class="three">
+  <h3>For first-time readers — this chapter in three lines</h3>
+  <ol><li><b>What:</b> We split a boneless octopus arm into several short segments, add up the bend angles one by one, and compute where the arm tip ends up.</li><li><b>Why it matters:</b> To catch prey, you need to know where the arm tip is. If you remember just "the previous segment's direction + my bend," even a winding arm can be computed.</li><li><b>On the shop floor:</b> Robot arms, the tails and hair of animated characters, excavator arms, and turtle graphics all use the same calculation.</li></ol>
+  <p class="note">You don't need to know code or equations. The Python code is in the collapsible box at the bottom.</p>
+  <div class="map" aria-label="Overall map"><span class="on">1 Chaining Segments</span><i>→</i><span class="">2 Curvature</span><i>→</i><span class="">3 Bending Waves</span><i>→</i><span class="">4 Fourth Power of Thickness</span><i>→</i><span class="">5 Proportional Control</span><i>→</i><span class="">6 Distributed Control</span><i>→</i><span class="">7 Slowing the Beat</span></div>
+</div>
+<nav class="jump" aria-label="Shortcuts within this chapter"><a href="#situation">① Situation</a><a href="#why">② Why</a><a href="#diagram">③ Diagram</a><a href="#experiment">④ Experiment</a><a href="#meaning">⑤ Meaning</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Prompt</a><a href="#quiz">⑧ Quiz</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Situation — today's question</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Sia, an octopus arm has no bones and no joints. So how can we tell where the arm tip is?</div></div><div class="say "><img src="img/cast/sia.png" alt="Sia" width="52" height="52"><div class="b"><span class="who">Sia</span>The arm is curved, so we can't measure it with a ruler in one go. Could we measure it piece by piece?</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Good. Today we treat the arm as ten short sticks and bend each one a little, chaining them together.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Why this method</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Why this method</h3>
+      <p><b>The problem</b> — an octopus arm bends everywhere. There is no single formula for the tip position.</p>
+      <p><b>Limits of the earlier approach</b> — if you set each segment's tilt from the floor separately, changing one segment throws off all the rest, because each segment's tilt depends on the one before it.</p>
+      <p><b>The fix</b> — choose for each segment only how far it bends from the previous one, then add the angles up from the base. Going one segment length in that direction gives the next joint.</p>
+      <div class="easy"><b>Put simply</b> — if you walk 10 steps forward and turn 9 degrees right, ten times over, where do you end up? The turning angles keep piling up.</div>
+    </div>
+    <div class="box math">
+      <h3>Sia, who finds equations hard, asks for you</h3>
+      <div class="qa"><img src="img/cast/sia.png" alt="Sia"><div><b>Sia</b> There are cos and sin here. Why add the angles, and why use cos and sin?</div></div>
+      <p class="school">In school-math terms: trigonometric ratios (cos, sin), coordinates, adding many terms (Σ)</p>
+      <div class="formula">Direction of segment k  θₖ = θₖ₋₁ + bend at this segment<br>Next joint = current joint + segment length × (cos θₖ, sin θₖ)</div>
+      <table class="parts"><tr><th>Piece</th><th>How to read it and what it means</th></tr><tr><td><b>θₖ (theta k)</b></td><td>The direction segment k points. The previous segment's direction plus this segment's bend</td></tr><tr><td><b>cos θ, sin θ</b></td><td>The horizontal and vertical shares when a unit-length stick points in direction θ</td></tr><tr><td><b>Segment length</b></td><td>Arm length ÷ number of segments. Here 1 ÷ 10 = 0.1</td></tr></table>
+      <h3 style="margin-top:12px">Try it once with numbers</h3>
+      <ul class="calc"><li>First segment: direction 9° → 0.1 × (cos 9°, sin 9°) = <b>(0.0988, 0.0156)</b></li><li>Second segment: direction 9 + 9 = 18° → joint <b>(0.1939, 0.0465)</b></li><li>Tenth segment: direction 9 × 10 = 90° → arm tip <b>(0.585, 0.685)</b>, the tip points upward</li><li>(Aside) If we don't add the angles and keep 9° for every segment, the tip is (0.988, 0.156) → a tilted stick, not bent</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.png" alt="Sia"><div><b>Sia</b> When the angles pile up, each segment bends only a little, yet the whole arm bends 90 degrees.</div></div>
+    </div>
+  </div>
+  <p class="relax">It's fine to pause here. The numbers above come out the same in the experiment panel and the Python code below.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Seeing it in a diagram</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="Left: ten segments each bent 9° and chained, bending upward. Right: without adding the angles, a stiff stick tilted 9°">
+<rect width="860" height="300" fill="#fff"/>
+<line x1="60" y1="260" x2="360" y2="260" stroke="#c9d3dd" stroke-dasharray="4 5"/>
+<polyline points="60,260 89.6,255.3 118.2,246.1 145.0,232.4 169.0,214.8 190.0,193.8 207.6,169.8 221.2,143.0 230.4,114.5 235.1,84.8 235.1,54.8" fill="none" stroke="#e2577f" stroke-width="7" stroke-linecap="round"/>
+<g fill="#1b2430"><circle cx="60" cy="260" r="4"/><circle cx="89.6" cy="255.3" r="4"/><circle cx="118.2" cy="246.1" r="4"/><circle cx="145" cy="232.4" r="4"/><circle cx="169" cy="214.8" r="4"/><circle cx="190" cy="193.8" r="4"/><circle cx="207.6" cy="169.8" r="4"/><circle cx="221.2" cy="143" r="4"/><circle cx="230.4" cy="114.5" r="4"/><circle cx="235.1" cy="84.8" r="4"/><circle cx="235.1" cy="54.8" r="6" fill="#e0952f"/></g>
+<text x="96" y="276" font-size="13" fill="#5b6878">9°</text><text x="150" y="252" font-size="13" fill="#5b6878">9+9+9 = 27°</text>
+<text x="246" y="58" font-size="14" fill="#e0952f">tip (0.585, 0.685), 90°</text>
+<text x="40" y="294" font-size="14" fill="#5b6878">Add the angles: a little at each segment, the whole arm curves round</text>
+<line x1="520" y1="260" x2="820" y2="260" stroke="#c9d3dd" stroke-dasharray="4 5"/>
+<line x1="520" y1="260" x2="816.4" y2="213.2" stroke="#5b6878" stroke-width="7" stroke-linecap="round"/>
+<circle cx="816.4" cy="213.2" r="6" fill="#e0952f"/><text x="700" y="200" font-size="14" fill="#5b6878">tip (0.988, 0.156)</text>
+<text x="500" y="294" font-size="14" fill="#5b6878">Same 9° each segment: a tilted stick, not bent</text>
+</svg><figcaption>The direction is a "running total": you must add the bend angles from the base up, segment by segment, for the arm to curl.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Try it yourself</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Change the bend per segment. At 9°, the arm tip points upward.</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">AbaBot</span>Just tilt each segment 9°, right? Done!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Fruit Fly" width="52" height="52"><div class="b"><span class="who">Fruit Fly Researcher</span>Really? Turn on "don't add the angles" and look.</div></div><div class="say "><img src="img/cast/sia.png" alt="Sia" width="52" height="52"><div class="b"><span class="who">Sia</span>The arm doesn't bend at all; it becomes a tilted stick. The 9° was the bend from the previous segment, not from the floor.</div></div></div>
+  <div id="anim" data-hint="흰 점이 마디 이음매입니다. ▶를 누르면 마디가 하나씩 붙습니다." data-alt="팔 끝은 어디에 있을까 — 마디 잇기 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?segs=6">Change these values in the 3D playground →</a>
+  <details class="fold"><summary>Watch again in the 15-second Short <span class="sub">video/shorts/short_ch1.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch1.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="Chapter 1 15-second Short: a question, the experiment screen, three numeric captions"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ What these numbers mean</h2>
+  <div class="cols"><div><h3>In everyday terms</h3><p>Close your eyes and repeat "walk ten steps, turn slightly right" — you trace a big circle, because the turning angle piles up each time.</p></div><div><h3>On the shop floor</h3><p>Industrial robot arms add the joint angles from the base in order to compute the hand position (forward kinematics). Game characters' tails, ropes, and hair also move this way, chaining short segments.</p></div></div>
+  <div class="limit"><h3>Limits of this method — we kept it simple here</h3><p>A real octopus arm has no fixed segments; it stretches, shrinks, and twists everywhere. Here we assumed equal-length segments bending in a single plane. With few segments the result differs from the real curve (with 10 segments the tip is off by 0.07). In Chapter 2 we look at curvature, which removes this difference.</p><p class="kicker" style="margin:6px 0 0">On boneless arm motion: Yekutieli, Y. et al. (2005) Dynamic model of the octopus arm I, Journal of Neurophysiology 94(2)</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Checking the same values in Python</h2>
+  <p>The code below copies this chapter's calculation as is. The output and the figure it actually produced are included.</p>
+  <details class="fold"><summary>Looking at it as the Python code from the lesson (you don't need to know it) <span class="sub">python/ch01_segments.py</span></summary><div class="in">
+    <table class="parts"><tr><th>One line of code</th><th>Meaning</th></tr><tr><td><code>th += np.radians(bend_deg)</code></td><td>Add this segment's bend to the previous segment's direction (converted to radians)</td></tr><tr><td><code>x.append(x[-1] + ds * np.cos(th))</code></td><td>Go the segment length from the current joint in direction θ (horizontal)</td></tr><tr><td><code>accumulate=False</code></td><td>Mock the mistake: keep the same direction for every segment without accumulating</td></tr></table>
+    <pre class="code"><code># Chapter 1 chaining segments — split the arm into short segments and find the tip by &quot;adding&quot; the angles one by one as you chain them.
+# Run: python ch01_segments.py  →  ch01_segments.png
+import numpy as np
+import matplotlib.pyplot as plt
+
+def arm(n=10, L=1.0, bend_deg=9.0, accumulate=True):
+    ds = L / n
+    x, y, th = [0.0], [0.0], 0.0
+    for k in range(n):
+        if accumulate:
+            th += np.radians(bend_deg)          # previous segment's direction + this segment's bend
+        else:
+            th = np.radians(bend_deg)           # (mistake) same direction each segment
+        x.append(x[-1] + ds * np.cos(th)); y.append(y[-1] + ds * np.sin(th))
+    return np.array(x), np.array(y), np.degrees(th)
+
+for b in (0, 9):
+    x, y, th = arm(bend_deg=b)
+    print(f&quot;10 segments, {b} deg each: end direction {th:.0f} deg, tip ({x[-1]:.3f}, {y[-1]:.3f})&quot;)
+x, y, _ = arm(bend_deg=9)
+print(f&quot;first segment end ({x[1]:.4f}, {y[1]:.4f}), second segment end ({x[2]:.4f}, {y[2]:.4f})&quot;)
+xw, yw, thw = arm(bend_deg=9, accumulate=False)
+print(f&quot;(mistake) without adding angles: tip ({xw[-1]:.3f}, {yw[-1]:.3f}) — a tilted stick, not bent&quot;)
+x20, y20, _ = arm(n=20, bend_deg=4.5)
+print(f&quot;20 segments, 4.5 deg each: tip ({x20[-1]:.3f}, {y20[-1]:.3f})&quot;)
+
+fig, ax = plt.subplots(figsize=(6, 5), dpi=110)
+for (xx, yy), c, lab in (((x, y), &quot;#e2577f&quot;, &quot;add angles (correct)&quot;), ((xw, yw), &quot;#5b6878&quot;, &quot;same angle each (mistake)&quot;), ((x20, y20), &quot;#2f7fb8&quot;, &quot;20 segments x 4.5 deg&quot;)):
+    ax.plot(xx, yy, &quot;-o&quot;, color=c, ms=3, label=lab)
+ax.set_aspect(&quot;equal&quot;); ax.grid(alpha=.3); ax.legend(fontsize=8)
+ax.set_title(&quot;Octopus arm as chained segments (10 x 9 deg = 90 deg)&quot;)
+ax.set_xlabel(&quot;x&quot;); ax.set_ylabel(&quot;y&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch01_segments.png&quot;)
+</code></pre>
+    <h3>Output when you run it</h3>
+    <div class="out">10 segments, 0 deg each: end direction 0 deg, tip (1.000, 0.000)
+10 segments, 9 deg each: end direction 90 deg, tip (0.585, 0.685)
+first segment end (0.0988, 0.0156), second segment end (0.1939, 0.0465)
+(mistake) without adding angles: tip (0.988, 0.156) — a tilted stick, not bent
+20 segments, 4.5 deg each: tip (0.611, 0.661)</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_09_octopus/blob/main/python/notebooks/ch01_segments.ipynb">Run it right away in Colab (no installation) →</a></p>
+  <figure class="result"><img src="img/py/ch01_segments.webp" alt="Where is the arm tip — chaining segments: graph from running the Python code" loading="lazy"><figcaption class="kicker">Result of running python/ch01_segments.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ Having AI write this code</h2>
+  <div class="prompt"><h3>Prompt for generating the code</h3><button class="btn copy">Copy prompt</button><pre>Write code in Python (numpy, matplotlib) that draws an octopus arm as chained segments.
+- Split arm length 1 into n segments. At each segment, bend a further bend_deg degrees from the previous one (accumulate the angle).
+- Next joint = current joint + segment length × (cos θ, sin θ). Convert angles to radians for use.
+- With 10 segments, print the end direction (degrees) and end position to three decimal places for 0 and 9 degrees per segment.
+- For 9 degrees, print the first and second segment ends to four decimal places.
+- Compare: print the end position when the angle is not accumulated and every segment is 9 degrees.
+- Print the end position for 20 segments at 4.5 degrees each.
+- Figure: draw the three cases in one figure as points and lines. Labels in English.</pre></div>
+  <div class="aicheck"><h3>AI judgment corner — check these first in AI-written code</h3><ol><li>Does it avoid accumulating the angle? At 9° if the tip is (0.988, 0.156) rather than (0.585, 0.685), it used the same direction every segment.</li><li>Does it pass the angle to np.cos as-is, like np.cos(9), without converting to radians? If the tip comes out oddly negative, be suspicious.</li><li>Check that the segment length is 1 ÷ n and not 1, so the arm didn't become n times longer.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">The list above shows the kinds of mistakes that often appear in code like this. To actually check, save the AI's code as <code>ai.py</code> and compare it against the reference values with <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch01 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Check questions</h2>
+  <div class="quiz" data-right="맞아요. 각도는 쌓이므로 9 × 10 = 90도, 팔 끝이 위를 봅니다." data-wrong="각 마디는 앞 마디에서 9도 &#x27;더&#x27; 꺾어요. 열 번 쌓으면 몇 도일까요?"><b>Question 1. If ten segments each bend 9°, how far around has the arm tip turned compared with the start?</b><div class="opts"><button class="opt" data-ok="0">9°</button><button class="opt" data-ok="1">90°</button><button class="opt" data-ok="0">10°</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 모든 마디가 같은 방향이라 휘지 않습니다. 끝은 (0.988, 0.156)이에요." data-wrong="마디가 모두 같은 방향을 가리키면 곧은 선이 돼요."><b>Question 2. What shape does an arm take if every segment is the same 9° (angles not added)?</b><div class="opts"><button class="opt" data-ok="0">Bent into a curve</button><button class="opt" data-ok="1">A stiff stick tilted 9°</button><button class="opt" data-ok="0">Wrapped around one full turn</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 둘 다 90도 돌지만 끝은 (0.611, 0.661)과 (0.585, 0.685)로 조금 다릅니다. 2장에서 이 차이를 봅니다." data-wrong="4.5 × 20과 9 × 10을 비교해 보세요. 위치는 마디 수에 따라 조금 달라요."><b>Question 3. A 20-segment arm with each joint bent 4.5° versus a 10-segment arm bent 9° each: how do they compare?</b><div class="opts"><button class="opt" data-ok="1">Same end direction, slightly different position</button><button class="opt" data-ok="0">Exactly the same</button><button class="opt" data-ok="0">Half the end direction</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch01.html">Printable worksheet (3 questions · experiment record sheet · AI result check sheet · teacher's answers) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Chain the segments and you can find the arm tip. But the answer shifted slightly depending on how many segments you used. In the next chapter we look at curvature — a measure of how much the arm bends that doesn't depend on the segment count.</div></div></div>
+</section>
+
+<section class="step" id="more"><h2>Go deeper — related lab commentaries worth reading together</h2><ul><li><a href="https://adminmrobo.github.io/nabla_field_lab/">The same ∇, different sites — where a robot arm can reach</a> — how changing segment angles moves the arm tip</li><li><a href="https://adminmrobo.github.io/hello_space_lab/">Where am I? — mapping seen through coordinate systems</a> — why each segment carries its own coordinates</li><li><a href="https://adminmrobo.github.io/math_basic_for_ai_dictionary/03_vector_ops.html">Math Dictionary Ch. 3, vector operations — addition, dot product, length, angle</a> — how to add short arrows end to end</li></ul><p class="kicker">Other commentaries from the same lab, on adminmrobo.github.io.</p></section>
+
+<div class="pager"><a href="index.html"><small>← Home</small>Octopus Math Lab</a><a class="next" href="ch02.html"><small>Next chapter →</small>Chapter 2: Curvature</a></div>
+
+<section id="kg" aria-label="Knowledge index">
+  <h3>Knowledge index</h3>
+  <dl><dt>Forward kinematics</dt><dd>The calculation that finds the end position by adding joint angles from the base in order</dd><dt>Accumulated angle</dt><dd>The direction obtained by adding this segment's bend to the previous segment's direction</dd><dt>Trigonometric ratios</dt><dd>Moving unit length in direction θ: horizontal share cos θ, vertical share sin θ</dd></dl>
+  <p class="kicker">Every chapter's concepts and relationships can be downloaded from the <a href="index.html#export">bundle on the home page</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch01", "nodes": [{"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "ch01", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch01", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/curvature", "type": "Concept", "label": {"ko": "곡률", "en": "Curvature"}, "page": "ch01", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["geom", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch01", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch01", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/radian", "type": "Concept", "label": {"ko": "라디안", "en": "Radian"}, "page": "ch01", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "호의 길이로 잰 각도."}}, {"id": "lab:concept/multi-head", "type": "Concept", "label": {"ko": "머리 (멀티헤드)", "en": "Multi-head attention"}, "page": "ch01", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다."}}, {"id": "lab:concept/variance", "type": "Concept", "label": {"ko": "분산", "en": "variance"}, "page": "ch01", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats", "math", "econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다."}}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "ch01", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch01", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/distance-angle", "type": "Topic", "label": {"ko": "거리와 각", "en": "Distance and angle"}, "page": "ch01", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/multi-head-attention", "type": "Topic", "label": {"ko": "멀티헤드 어텐션", "en": "Multi-head attention"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion"}, "page": "ch01", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}], "edges": [{"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/curvature", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#meaning", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/radian", "p": "lab:broader", "o": "lab:topic/distance-angle", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/multi-head", "p": "lab:broader", "o": "lab:topic/multi-head-attention", "anchor": "#meaning", "confidence": "medium"}, {"s": "lab:concept/variance", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#kg", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"1장 팔 끝은 어디에 있을까 — 마디 잇기 · 문어 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"문어 수학 연구실 · creature_math_09_octopus","schema:about":[{"@id":"lab:concept/norm"},{"@id":"lab:concept/prompt"},{"@id":"lab:concept/curvature"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/token"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/curvature","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"곡률","@language":"ko"},{"@value":"Curvature","@language":"en"}],"skos:definition":[{"@value":"닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/radian","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"라디안","@language":"ko"},{"@value":"Radian","@language":"en"}],"skos:definition":[{"@value":"호의 길이로 잰 각도.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/distance-angle"}],"skos:broader":[{"@id":"lab:topic/distance-angle"}]},{"@id":"lab:concept/multi-head","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"머리 (멀티헤드)","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"skos:definition":[{"@value":"셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/multi-head-attention"}],"skos:broader":[{"@id":"lab:topic/multi-head-attention"}]},{"@id":"lab:concept/variance","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분산","@language":"ko"},{"@value":"variance","@language":"en"}],"skos:definition":[{"@value":"값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/distance-angle","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"거리와 각","@language":"ko"},{"@value":"Distance and angle","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/multi-head-attention","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"멀티헤드 어텐션","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Chapter 1: Where Is the Arm Tip? — Chaining Segments · Octopus Math Lab", "number": "01", "series": "Octopus Math Lab · creature_math_09_octopus", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/norm", "lab:concept/prompt", "lab:concept/curvature", "lab:term/judgment", "lab:concept/token"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch01.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 1장 팔 끝은 어디에 있을까 — 마디 잇기 · 문어 수학 연구실. 문어 수학 연구실 · creature_math_09_octopus, v1.1.", "title_ko": "1장 팔 끝은 어디에 있을까 — 마디 잇기 · 문어 수학 연구실", "series_ko": "문어 수학 연구실 · creature_math_09_octopus", "suggestedCitation_ko": "안상선 (2026). 1장 팔 끝은 어디에 있을까 — 마디 잇기 · 문어 수학 연구실. 문어 수학 연구실 · creature_math_09_octopus, v1.1.", "language": ["en"], "translationOf": "ch01.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Text · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">About</a>) · CEO, M-Robo Inc. · Illustrations: GPT Image · Engine <a href="js/octopus-core.js">octopus-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch01.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

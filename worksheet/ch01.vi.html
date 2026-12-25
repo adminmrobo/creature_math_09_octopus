@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch01.html", "en": "ch01.en.html", "zh": "ch01.zh.html", "ja": "ch01.ja.html", "uz": "ch01.uz.html", "ru": "ch01.ru.html", "vi": "ch01.vi.html"}, "cur": "vi", "auto": true, "key": "creature_math_09_octopus_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phiếu hoạt động chương 1 · Phòng nghiên cứu toán bạch tuộc</title><link rel="icon" href="../img/favicon.svg">
+<style>
+ body { font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif; color:#1b2430; max-width:760px; margin:24px auto; padding:0 18px; line-height:1.7; }
+ h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:22px 0 8px; border-bottom:1px solid #d7dee6; padding-bottom:4px; }
+ .meta { color:#5b6878; font-size:13px; } .name { display:flex; gap:24px; margin:12px 0; font-size:14px; } .name span { flex:1; border-bottom:1px solid #9aa8b6; }
+ table { width:100%; border-collapse:collapse; font-size:14px; } td, th { border:1px solid #c9d3dd; padding:8px; vertical-align:top; height:34px; } th { background:#f3f6f9; text-align:left; }
+ .blank { border-bottom:1px dashed #9aa8b6; min-height:44px; color:#5b6878; font-size:13px; } .formula { font-family:ui-monospace,monospace; background:#fffaf2; border:1px dashed #e7cfa6; padding:8px 10px; border-radius:6px; }
+ .no-print { margin:10px 0; } .teacher { break-before:page; page-break-before:always; }
+ @media print { .no-print { display:none; } body { margin:0 auto; } }
+</style><link rel="alternate" hreflang="ko" href="ch01.html"><link rel="alternate" hreflang="en" href="ch01.en.html"><link rel="alternate" hreflang="zh-CN" href="ch01.zh.html"><link rel="alternate" hreflang="ja" href="ch01.ja.html"><link rel="alternate" hreflang="uz" href="ch01.uz.html"><link rel="alternate" hreflang="ru" href="ch01.ru.html"><link rel="alternate" hreflang="vi" href="ch01.vi.html"><link rel="alternate" hreflang="x-default" href="ch01.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+<div class="no-print"><button onclick="print()">In</button> · <a href="../ch01.html">Đến giải thích chương 1</a></div>
+<div class="meta">Phòng nghiên cứu toán bạch tuộc · Phiếu hoạt động</div>
+<h1>Chương 1 Đầu tay bạch tuộc nằm ở đâu? — Nối đốt</h1>
+<div class="name"><span>Họ tên: </span><span>Ngày: </span></div>
+<p><b>Mục tiêu hôm nay</b> — Chia tay bạch tuộc không xương thành nhiều đốt ngắn, rồi cộng dồn các góc gập từng đốt để tìm vị trí đầu tay.</p>
+<h2>1. Diễn đạt công thức bằng lời</h2>
+<div class="formula">Hướng đoạn thứ k  θₖ = θₖ₋₁ + góc gập ở đoạn này<br>Khớp tiếp theo = khớp hiện tại + chiều dài đoạn × (cos θₖ, sin θₖ)</div>
+<p class="blank">Công thức này làm gì, nói trong một câu: </p>
+<h2>2. Ghi kết quả thí nghiệm (trang giải thích ④ hoặc trên sân chơi)</h2>
+<table><tr><th style="width:34%">Thứ đã đổi</th><th>Điều thấy được</th><th style="width:30%">Vì sao vậy?</th></tr><tr><td>Góc từng đốt là 0, 9, 18 độ</td><td></td><td></td></tr><tr><td>Bật &#x27;không cộng dồn góc&#x27;</td><td></td><td></td></tr><tr><td>Số đốt là 3 và 30</td><td></td><td></td></tr></table>
+<h2>3. Câu hỏi kiểm tra</h2><ol><li><p>Nếu 10 đốt mỗi đốt gập 9 độ, đầu tay đã quay bao nhiêu độ so với ban đầu?</p><ol type="a"><li>9°</li><li>90°</li><li>10°</li></ol><p class="blank">Đáp án và lý do của bạn: </p></li><li><p>Nếu mỗi đốt đều giữ cùng 9 độ (không cộng dồn) thì tay sẽ có hình dạng thế nào?</p><ol type="a"><li>Uốn cong tròn</li><li>Thành thanh thẳng nghiêng 9°</li><li>Cuộn một vòng</li></ol><p class="blank">Đáp án và lý do của bạn: </p></li><li><p>So với tay 10 đốt gập 9 độ mỗi đốt, tay 20 đốt gập 4.5 độ mỗi đốt thì sao?</p><ol type="a"><li>Hướng đầu giống nhau nhưng vị trí hơi khác</li><li>Hoàn toàn giống nhau</li><li>Hướng đầu bằng một nửa</li></ol><p class="blank">Đáp án và lý do của bạn: </p></li></ol>
+<h2>4. Kiểm tra kết quả AI (công thức ở trang giải thích ⑦)</h2>
+<table><tr><th style="width:30%">AI đã dùng và ngày</th><th>Khớp giá trị chuẩn (check_ai.py)</th><th>Điều bị bỏ sót·sai</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>
+<div class="teacher"><h2>Đáp án cho giáo viên</h2><ol><li>90 độ — Đúng rồi. Góc cộng dồn nên 9 × 10 = 90 độ, đầu tay hướng lên trên.</li><li>Trở thành que thẳng nghiêng 9 độ — Đúng rồi. Mọi đốt cùng hướng nên không cong. Đầu mút là (0.988, 0.156).</li><li>Hướng đầu mút giống nhau nhưng vị trí hơi khác — Đúng rồi. Cả hai đều quay 90 độ nhưng đầu mút là (0.611, 0.661) và (0.585, 0.685), hơi khác nhau. Chương 2 sẽ xem sự khác biệt này.</li></ol><p class="meta">Số liệu khớp với kết quả chạy python/ch01_segments.py trong kho mã. Viết bởi Ahn Sangsun (Giám đốc điều hành M-Robo)</p></div>
+</body></html>

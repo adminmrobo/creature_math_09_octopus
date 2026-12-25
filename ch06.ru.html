@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch06.html", "en": "ch06.en.html", "zh": "ch06.zh.html", "ja": "ch06.ja.html", "uz": "ch06.uz.html", "ru": "ch06.ru.html", "vi": "ch06.vi.html"}, "cur": "ru", "auto": true, "key": "creature_math_09_octopus_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Глава 6. Как восемь рук договариваются — распределённое управление · Лаборатория математики осьминога</title>
+<meta name="author" content="Ан Сансон (генеральный директор M-Robo)">
+<meta name="description" content="Восемь рук не ждут приказа мозга, а договариваются о направлении только с соседними руками. Новое значение = моё значение + ε × (сумма разниц с соседями).">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Глава 6. Как восемь щупалец договариваются? — Распределённое управление">
+<meta property="og:description" content="Восемь рук не ждут приказа мозга, а договариваются о направлении только с соседними руками. Новое значение = моё значение + ε × (сумма разниц с соседями).">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_09_octopus/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "여덟 팔은 어떻게 의논할까 — 분산 제어", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "문어 수학 연구실"}, "teaches": ["분산 제어", "합의 알고리즘", "말초 신경계"], "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch06.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Глава 6. Как восемь рук договариваются — распределённое управление · Лаборатория математики осьминога">
+<meta name="dc.title" content="Глава 6. Как восемь рук договариваются — распределённое управление · Лаборатория математики осьминога">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Лаборатория математики осьминога · creature_math_09_octopus">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch06.html"><link rel="alternate" hreflang="en" href="ch06.en.html"><link rel="alternate" hreflang="zh-CN" href="ch06.zh.html"><link rel="alternate" hreflang="ja" href="ch06.ja.html"><link rel="alternate" hreflang="uz" href="ch06.uz.html"><link rel="alternate" hreflang="ru" href="ch06.ru.html"><link rel="alternate" hreflang="vi" href="ch06.vi.html"><link rel="alternate" hreflang="x-default" href="ch06.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Список глав"><a href="index.html">Начало</a><a href="ch01.html">1 Соединение звеньев</a><a href="ch02.html">2 Кривизна</a><a href="ch03.html">3 Волна изгиба</a><a href="ch04.html">4 Четвёртая степень толщины</a><a href="ch05.html">5 Пропорциональное управление</a><a href="ch06.html" class=on>6 Распределённое управление</a><a href="ch07.html">7 Замедление ритма</a><a href="practice/">Последняя глава — тренажёр</a><a href="playground.html">Площадка</a></nav>
+<div class="kicker">Лаборатория математики осьминога · Глава 6</div>
+<h1>Как восемь рук договариваются — распределённое управление</h1>
+<figure class="hero"><img src="img/scene_04_eight_arms_march.webp" alt="На белом полу лаборатории робот-осьминог шагает, поочерёдно ставя восемь рук. Основания рук соединены светящейся цепочкой в кольцо, АбаБот идёт следом с табличкой, где кружки закрашены по очереди, дрозофила висит на конце поднятой руки, а Моа указывает на корм на полу." width="1200" height="675"><figcaption>На белом полу лаборатории робот-осьминог шагает, поочерёдно ставя восемь рук. Основания рук соединены светящейся цепочкой в кольцо, АбаБот идёт следом с табличкой, где кружки закрашены по очереди, дрозофила висит на конце поднятой руки, а Моа указывает на корм на полу.</figcaption></figure>
+
+<div class="three">
+  <h3>Для тех, кто здесь впервые — эта глава в трёх строках</h3>
+  <ol><li><b>Что:</b> восемь рук не ждут приказа мозга, а договариваются о направлении только с соседними руками. Новое значение = моё значение + ε × (сумма разниц с соседями).</li><li><b>Зачем это нужно:</b> если мозг задаёт все 192 угла (8 рук × 24 звена), он очень загружен. Если соседи договариваются между собой, каждой руке нужно видеть только двух соседей, а среднее сохраняется.</li><li><b>Где применяется:</b> полёт роя дронов, выравнивание частоты в электросети, сенсорные сети, блокчейн — везде, где «мнения собираются без главного».</li></ol>
+  <p class="note">Знать код и формулы не обязательно. Код Python — в сворачиваемом блоке внизу.</p>
+  <div class="map" aria-label="Общая карта"><span class="">1 Соединение звеньев</span><i>→</i><span class="">2 Кривизна</span><i>→</i><span class="">3 Волна изгиба</span><i>→</i><span class="">4 Четвёртая степень толщины</span><i>→</i><span class="">5 Пропорциональное управление</span><i>→</i><span class="on">6 Распределённое управление</span><i>→</i><span class="">7 Замедление ритма</span></div>
+</div>
+<nav class="jump" aria-label="Быстрые переходы внутри главы"><a href="#situation">① Ситуация</a><a href="#why">② Почему</a><a href="#diagram">③ Схема</a><a href="#experiment">④ Эксперимент</a><a href="#meaning">⑤ Смысл</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Промпт</a><a href="#quiz">⑧ Вопросы</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Ситуация — вопрос дня</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Доктор" width="52" height="52"><div class="b"><span class="who">Доктор</span>Моа, восемь друзей сидят в кругу и выбирают место для пикника. Учителя нет, но каждый может говорить только с соседом. Что получится?</div></div><div class="say "><img src="img/cast/moa.png" alt="Моа" width="52" height="52"><div class="b"><span class="who">Моа</span>Если понемногу подстраиваться под мнение соседа… то в конце концов все согласятся?</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="Доктор" width="52" height="52"><div class="b"><span class="who">Доктор</span>Верно. Так же делают и руки осьминога: нервы соседних рук соединены кольцом.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Почему выбран этот способ</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Почему выбран этот способ</h3>
+      <p><b>Проблема</b> — восемь рук по-разному чувствуют корм или натыкаются на препятствие. А весь осьминог должен двигаться в одном направлении.</p>
+      <p><b>Ограничение прежнего метода</b> — если мозг задаёт каждое звено каждой руки, нужно сразу считать 192 угла, а сигналы идут от руки к мозгу и обратно — это медленно. Если мозг выйдет из строя, всё остановится.</p>
+      <p><b>Решение</b> — у каждой руки есть своё «куда хочу идти», и она понемногу уменьшает разницу с соседними руками. Рука, которая сама почувствовала корм, держится за своё значение, остальные подтягиваются к соседям.</p>
+      <div class="easy"><b>Проще говоря:</b> если сидеть в кругу и шёпотом понемногу сближать мнение с соседом, то даже без вожака все мнения сойдутся в одной точке.</div>
+    </div>
+    <div class="box math">
+      <h3>Помощник, который не любит формулы, спрашивает за вас</h3>
+      <div class="qa"><img src="img/cast/moa.png" alt="Моа"><div><b>Моа</b> Но если каждый только подстраивается под соседей, почему среднее не меняется?</div></div>
+      <p class="school">Как это выглядит по школьной математике: среднее, сумма, многократно умножаемая доля</p>
+      <div class="formula">новое значениеᵢ = значениеᵢ + ε × [(значениеᵢ₋₁ − значениеᵢ) + (значениеᵢ₊₁ − значениеᵢ)]<br>Отдают и получают одинаковые величины, поэтому сумма (среднее) остаётся прежней, а разница с каждым шагом уменьшается</div>
+      <table class="parts"><tr><th>Фрагмент</th><th>Как читать и что значит</th></tr><tr><td><b>i − 1, i + 1</b></td><td>Соседи справа и слева. У 8-й руки сосед справа — 1-я (кольцо)</td></tr><tr><td><b>ε (эпсилон)</b></td><td>Насколько сильно подходить к соседу. 0 — не разговаривать</td></tr><tr><td><b>Среднее не меняется</b></td><td>Насколько я приблизился к соседу, настолько он приблизился ко мне → при сложении получается 0</td></tr><tr><td><b>ε ≤ 0.5</b></td><td>Слишком большое ε — перескочишь соседа и отлетишь назад</td></tr></table>
+      <h3 style="margin-top:12px">Посчитаем по числам</h3>
+      <ul class="calc"><li>Сначала: только 1-я рука почувствовала корм, 80°, остальные 0° → среднее <b>10°</b>, разница 80°</li><li>ε = 0.25, первый разговор: 1-я рука 80 + 0.25 × (0 − 80 + 0 − 80) = <b>40°</b>, соседние руки 0 + 0.25 × 80 = 20°</li><li>Через 10 разговоров среднее <b>10.0°</b> (не меняется), разница 8.21° → через 24 разговора разница меньше 1°</li><li>(Ошибка) ε = 0.6: после 1 разговора 1-я рука <b>−16°</b> — перескочила соседа и отлетела назад</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.png" alt="Моа"><div><b>Моа</b> Все понемногу отдают и получают, поэтому общая сумма не меняется, и в итоге все сходятся к одним 10°.</div></div>
+    </div>
+  </div>
+  <p class="relax">Можно здесь и остановиться. Эти расчёты повторяются с теми же значениями на панели эксперимента ниже и в коде Python.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Смотрим на схеме</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="Слева — центральное управление: мозг соединён линиями со всеми восемью руками. Справа — распределённое: каждая рука связана кольцом только с соседними">
+<rect width="860" height="300" fill="#fff"/>
+<g transform="translate(200,140)">
+<g stroke="#c9d3dd" stroke-width="2"><line x1="0" y1="0" x2="0" y2="-100"/><line x1="0" y1="0" x2="71" y2="-71"/><line x1="0" y1="0" x2="100" y2="0"/><line x1="0" y1="0" x2="71" y2="71"/><line x1="0" y1="0" x2="0" y2="100"/><line x1="0" y1="0" x2="-71" y2="71"/><line x1="0" y1="0" x2="-100" y2="0"/><line x1="0" y1="0" x2="-71" y2="-71"/></g>
+<circle r="30" fill="#e2577f"/><text y="5" font-size="14" fill="#fff" text-anchor="middle">Мозг</text>
+<g fill="#f9d7cf" stroke="#e2577f"><circle cx="0" cy="-100" r="14"/><circle cx="71" cy="-71" r="14"/><circle cx="100" cy="0" r="14"/><circle cx="71" cy="71" r="14"/><circle cx="0" cy="100" r="14"/><circle cx="-71" cy="71" r="14"/><circle cx="-100" cy="0" r="14"/><circle cx="-71" cy="-71" r="14"/></g>
+<text x="-140" y="150" font-size="14" fill="#5b6878">Центральное: мозг задаёт все 192 угла</text>
+</g>
+<g transform="translate(620,140)">
+<polygon points="0,-100 71,-71 100,0 71,71 0,100 -71,71 -100,0 -71,-71" fill="none" stroke="#2e9d6a" stroke-width="3"/>
+<circle r="30" fill="#f6f8fb" stroke="#c9d3dd"/><text y="5" font-size="13" fill="#5b6878" text-anchor="middle">только направление</text>
+<g fill="#f9d7cf" stroke="#e2577f"><circle cx="0" cy="-100" r="14" fill="#cfeedd" stroke="#2e9d6a"/><circle cx="71" cy="-71" r="14"/><circle cx="100" cy="0" r="14"/><circle cx="71" cy="71" r="14"/><circle cx="0" cy="100" r="14"/><circle cx="-71" cy="71" r="14"/><circle cx="-100" cy="0" r="14"/><circle cx="-71" cy="-71" r="14"/></g>
+<text x="18" y="-108" font-size="12" fill="#2e9d6a">чувствует корм 80°</text>
+<text x="-140" y="150" font-size="14" fill="#5b6878">Распределённое: каждая рука — только с двумя соседями</text>
+</g>
+</svg><figcaption>При распределённом управлении каждая рука говорит только с соседними. Среднее всё равно сохраняется, и мнения сходятся в одной точке.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Попробуйте сами</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Доктор" width="52" height="52"><div class="b"><span class="who">Доктор</span>Нажмите ▶: каждые 0.4 секунды руки по разу договариваются с соседями. Как меняются полоски?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="АбаБот" width="52" height="52"><div class="b"><span class="who">АбаБот</span>Чтобы быстрее сойтись, поставлю ε = 0.6, и всё!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Дрозофила" width="52" height="52"><div class="b"><span class="who">Дрозофила</span>Попробуй. Посмотри на полоску 1-й руки.</div></div><div class="say "><img src="img/cast/moa.png" alt="Моа" width="52" height="52"><div class="b"><span class="who">Моа</span>1-я рука резко перескочила с 80° на −16°. Она слишком сильно пошла к соседу и проскочила. Надо поднять только до 0.5.</div></div></div>
+  <div id="anim" data-hint="&#x27;1번 팔이 먹이를 계속 느낌&#x27;을 켜면 모든 팔이 80도로 모입니다. 붙드는 팔 하나가 무리를 이끕니다." data-alt="여덟 팔은 어떻게 의논할까 — 분산 제어 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?talk=0.05">Поменять это значение на 3D-площадке →</a>
+  <details class="fold"><summary>Посмотреть ещё раз в шортсе на 15 секунд <span class="sub">video/shorts/short_ch6.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch6.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="Шорт 6 главы на 15 секунд: вопрос, экран опыта, три числовых субтитра"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ Что означают эти числа</h2>
+  <div class="cols"><div><h3>В быту</h3><p>Зрители в зале хлопают без дирижёра и, слушая соседей, незаметно попадают в ритм. Стаи птиц и косяки рыб тоже выбирают направление, глядя только на несколько соседей.</p></div><div><h3>Где применяется</h3><p>В рое дронов, который держит строй, в выравнивании частоты электростанций в сети и в вычислении средней температуры сенсорами применяют «алгоритмы согласования (консенсуса)». Главного нет, поэтому если один узел выходит из строя, остальные продолжают работать.</p></div></div>
+  <div class="limit"><h3>Ограничение этого метода — здесь мы упростили</h3><p>У настоящего осьминога примерно две трети из 500 миллионов нервных клеток находятся в руках, а нервы соседних рук соединены кольцевым нервом у основания. Однако нет доказательств, что руки договариваются именно по этой формуле. Здесь показан самый простой принцип: даже если говорить только с соседями, можно прийти к общему решению. Кроме того, углы возвращаются к 0 после 360°, поэтому в программе разницу переводят в диапазон −180…180°.</p><p class="kicker" style="margin:6px 0 0">Hochner, B. (2012) An embodied view of octopus neurobiology, Current Biology 22(20) · Olfati-Saber, R. et al. (2007) Consensus and cooperation in networked multi-agent systems, Proceedings of the IEEE 95(1)</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Проверим те же значения в Python</h2>
+  <p>Код ниже повторяет расчёты этой главы. Вместе с ним приведены результаты реального запуска и рисунок.</p>
+  <details class="fold"><summary>Если посмотреть на Python-код из пособия (знать его не обязательно) <span class="sub">python/ch06_consensus.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Строка кода</th><th>Что значит</th></tr><tr><td><code>np.roll(h, 1) - h + np.roll(h, -1) - h</code></td><td>разница с левым соседом + разница с правым соседом (кольцо)</td></tr><tr><td><code>h + e * (...)</code></td><td>Сдвиг к соседям на ε-ю долю от этой суммы</td></tr><tr><td><code>np.ptp(x)</code></td><td>Наибольшее значение − наименьшее значение (разница мнений)</td></tr></table>
+    <pre class="code"><code># Глава 6. Распределённое управление — восемь рук договариваются о направлении, разговаривая только с соседями. Новое значение = моё значение + ε × (сумма разниц с соседями).
+# Сумма (среднее) остаётся прежней, меняется только разница.
+# Запуск: python ch06_consensus.py  →  ch06_consensus.png
+import numpy as np
+import matplotlib.pyplot as plt
+
+h0 = np.array([80, 0, 0, 0, 0, 0, 0, 0], float)  # только 1-я рука почувствовала корм (80°), остальные 0°
+eps = 0.25
+def step(h, e=eps):
+    return h + e * (np.roll(h, 1) - h + np.roll(h, -1) - h)   # соседи слева и справа (по кругу)
+
+h, hist = h0.copy(), [h0.copy()]
+for _ in range(40):
+    h = step(h); hist.append(h.copy())
+hist = np.array(hist)
+print(f&quot;Сначала среднее {h0.mean():.1f}°, сначала разница (макс − мин) {np.ptp(h0):.0f}°&quot;)
+print(&quot;После 1 разговора:&quot;, &quot; &quot;.join(f&quot;{x:.0f}&quot; for x in hist[1]))
+print(f&quot;После 10 разговоров среднее {hist[10].mean():.1f}°, разница {np.ptp(hist[10]):.2f}°&quot;)
+n1 = next(i for i, x in enumerate(hist) if np.ptp(x) &lt; 1)
+print(f&quot;Разница становится меньше 1°: через {n1} разговоров&quot;)
+lam = 1 - 2 * eps * (1 - np.cos(2 * np.pi / 8))
+print(f&quot;Самый медленный множитель убывания: 1 − 2ε(1 − cos 45°) = {lam:.4f}&quot;)
+hb = step(h0, 0.6)
+print(f&quot;(Ошибка) при ε = 0.6 после 1 разговора 1-я рука {hb[0]:.0f}° → отлетела назад, сосед {hb[1]:.0f}°&quot;)
+print(f&quot;Если мозг задаёт все звенья, нужно сразу 8 × 24 = {8*24} углов, если руки говорят между собой — по 2 на каждую руку&quot;)
+
+fig, ax = plt.subplots(figsize=(7, 4.2), dpi=110)
+cols = plt.cm.viridis(np.linspace(0, 1, 8))
+for i in range(8): ax.plot(hist[:, i], color=cols[i], label=f&quot;arm {i+1}&quot;)
+ax.axhline(h0.mean(), color=&quot;k&quot;, ls=&quot;:&quot;, lw=1, label=&quot;average 10&quot;)
+ax.set_xlabel(&quot;round&quot;); ax.set_ylabel(&quot;heading (deg)&quot;); ax.legend(fontsize=7, ncol=3)
+ax.set_title(&quot;Each arm talks only to its two neighbours&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch06_consensus.png&quot;)
+</code></pre>
+    <h3>Вывод, который получается при запуске</h3>
+    <div class="out">Сначала среднее 10.0°, сначала разница (макс − мин) 80°
+После 1 разговора: 40 20 0 0 0 0 0 20
+После 10 разговоров среднее 10.0°, разница 8.21°
+Разница становится меньше 1°: через 24 разговора
+Самый медленный множитель убывания: 1 − 2ε(1 − cos 45°) = 0.8536
+(Ошибка) при ε = 0.6 после 1 разговора 1-я рука -16° → отлетела назад, сосед 48°
+Если мозг задаёт все звенья, нужно сразу 8 × 24 = 192 углов, если руки говорят между собой — по 2 на каждую руку</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_09_octopus/blob/main/python/notebooks/ch06_consensus.ipynb">Запустить сразу в Colab (без установки) →</a></p>
+  <figure class="result"><img src="img/py/ch06_consensus.webp" alt="Как восемь рук договариваются — распределённое управление: результат Python-графика" loading="lazy"><figcaption class="kicker">Результат запуска python/ch06_consensus.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ Как попросить ИИ написать этот код</h2>
+  <div class="prompt"><h3>Промпт для создания кода</h3><button class="btn copy">Скопировать промпт</button><pre>Напиши код на Python (numpy, matplotlib), имитирующий «распределённое управление (согласование с соседями)» восьми рук осьминога.
+- Восемь рук соединены в кольцо (соседи 1-й — 8-я и 2-я). Начальные значения: 1-я 80°, остальные 0°.
+- За один разговор новое значениеᵢ = значениеᵢ + ε × ((левый − значениеᵢ) + (правый − значениеᵢ)), ε = 0.25. Все руки меняются одновременно.
+- Вывод: начальное среднее и разница (макс − мин), значения всех восьми после 1 разговора (целые), среднее и разница после 10 разговоров (две цифры), число разговоров до разницы меньше 1°.
+- Выведи 1 − 2ε(1 − cos 45°) с четырьмя знаками после запятой.
+- Сравнение: после 1 разговора при ε = 0.6 выведи значения 1-й и 2-й руки.
+- График: изменение значений восьми рук за 40 разговоров и линия среднего. Подписи на графике — по-английски.</pre></div>
+  <div class="aicheck"><h3>Угол судьи ИИ — сначала проверьте это в коде, который выдал ИИ</h3><ol><li>Не меняешь ли значения рук по одной по порядку (новое значение сразу идёт в расчёт соседей)? Тогда среднее уйдёт от 10. Менять надо всех одновременно.</li><li>Не сделали ли вы цепочку с концами (1-я и 8-я — края), а не кольцо? Если после 1 разговора 8-я рука даёт 0 вместо 20, это и есть ошибка.</li><li>Проверь, не прошёл ли код без предупреждения при ε больше 0.5, и не улетает ли 1-я рука в −16° при ε = 0.6.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">Список выше — типичные ошибки при написании такого кода. Чтобы проверить на деле, сохрани код ИИ как <code>ai.py</code> и сверь с эталонными значениями через <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch06 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Контрольные вопросы</h2>
+  <div class="quiz" data-right="맞아요. 주고받는 양이 같아 합 80이 그대로이니 평균 80 ÷ 8 = 10도로 모입니다." data-wrong="합은 변하지 않아요. 80을 팔 여덟 개에 고르게 나눠 보세요."><b>Вопрос 1. Если 1-я рука держит 80°, а остальные семь — 0°, и соседи долго договариваются, к какому значению все придут?</b><div class="opts"><button class="opt" data-ok="0">80°</button><button class="opt" data-ok="0">40°</button><button class="opt" data-ok="1">10°</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 80 + 0.25 × (0 − 80 + 0 − 80) = 80 − 40 = 40도입니다." data-wrong="양옆 차이는 각각 −80이에요. 합에 0.25를 곱해 80에 더해 보세요."><b>Вопрос 2. При ε = 0.25 после одного разговора каким станет новое значение 1-й руки, которая была 80°?</b><div class="opts"><button class="opt" data-ok="0">60°</button><button class="opt" data-ok="1">40°</button><button class="opt" data-ok="0">20°</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 붙드는 팔이 있으면 평균이 아니라 그 팔의 값으로 모입니다. 한 팔이 무리를 이끕니다." data-wrong="실험에서 &#x27;1번 팔이 먹이를 계속 느낌&#x27;을 켜 보세요."><b>Вопрос 3. Если одна рука продолжает чувствовать корм и держится за 80°, что делают остальные?</b><div class="opts"><button class="opt" data-ok="1">Все подтягиваются к 80°</button><button class="opt" data-ok="0">Сходятся к 10°</button><button class="opt" data-ok="0">Остаются на месте, 0°</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch06.html">Распечатываемое задание (3 вопроса · таблица опытов · проверка результатов ИИ · ответы учителя) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Доктор" width="52" height="52"><div class="b"><span class="who">Доктор</span>Восемь рук договорились, в каком направлении идти. Теперь пора по-настоящему шагать. Что будет, если все восемь рук толкнут одновременно? Ритм — в последней главе.</div></div></div>
+</section>
+
+<section class="step" id="more"><h2>Подробнее — полезные разборы из нашей лаборатории</h2><ul><li><a href="https://adminmrobo.github.io/graph_theory_lab/01_graph_fundamentals.html">Лаборатория теории графов 01. Основы графов — записываем связи точками и линиями</a> — посмотрите на кольцо из восьми рук как на точки и линии</li><li><a href="https://adminmrobo.github.io/graph_theory_lab/09_spectral_graph_theory.html">Лаборатория теории графов 09. Спектральная теория графов</a> — числа графа, определяющие, насколько быстро происходит согласование</li><li><a href="https://adminmrobo.github.io/blockchain_finance_ch03/3-01_pow-vs-pos.html">Блокчейн, глава 3. Доказательство работы и доказательство доли</a> — другой способ, которым все соглашаются на одном реестре без главного</li></ul><p class="kicker">Другие разборы той же лаборатории на adminmrobo.github.io.</p></section>
+
+<div class="pager"><a href="ch05.html"><small>← Предыдущая глава</small>Глава 5. Пропорциональное управление</a><a class="next" href="ch07.html"><small>Следующая глава →</small>Глава 7. Замедление ритма</a></div>
+
+<section id="kg" aria-label="Указатель знаний">
+  <h3>Указатель знаний</h3>
+  <dl><dt>Распределённое управление</dt><dd>Способ, при котором части без центрального руководителя обмениваются информацией с соседями и вместе принимают решение</dd><dt>Алгоритм согласования</dt><dd>Повторяющийся расчёт, при котором разницы с соседями понемногу уменьшаются и значения собираются к среднему</dd><dt>Периферическая нервная система</dt><dd>Нервы вне мозга. У осьминога около двух третей нервных клеток находятся в руках</dd></dl>
+  <p class="kicker">Понятия и связи всех глав можно получить в <a href="index.html#export">архиве на главной странице</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch06", "nodes": [{"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean"}, "page": "ch06", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "art", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/variance", "type": "Concept", "label": {"ko": "분산", "en": "variance"}, "page": "ch06", "anchor": "#diagram", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "math", "econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch06", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch06", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/graph-theory", "type": "Concept", "label": {"ko": "그래프 이론", "en": "Graph theory"}, "page": "ch06", "anchor": "#more", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch06", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/curvature", "type": "Concept", "label": {"ko": "곡률", "en": "Curvature", "ru": "Кривизна"}, "page": "ch06", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["geom", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다."}}, {"id": "lab:concept/model-as-engine", "type": "Concept", "label": {"ko": "엔진 (모델)", "en": "Model as engine"}, "page": "ch06", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종."}}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "ch06", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion"}, "page": "ch06", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/graph-theory", "type": "Topic", "label": {"ko": "그래프 이론", "en": "Graph theory"}, "page": "ch06", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch06", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "ch06", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/variance", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#diagram", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/graph-theory", "p": "lab:broader", "o": "lab:topic/graph-theory", "anchor": "#more", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/curvature", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/model-as-engine", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#meaning", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/06","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"6장 여덟 팔은 어떻게 의논할까 — 분산 제어 · 문어 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"문어 수학 연구실 · creature_math_09_octopus","schema:about":[{"@id":"lab:concept/mean"},{"@id":"lab:concept/variance"},{"@id":"lab:concept/prompt"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/graph-theory"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/variance","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분산","@language":"ko"},{"@value":"variance","@language":"en"}],"skos:definition":[{"@value":"값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#diagram","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/graph-theory","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"그래프 이론","@language":"ko"},{"@value":"Graph theory","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#more","lab:broader":[{"@id":"lab:topic/graph-theory"}],"skos:broader":[{"@id":"lab:topic/graph-theory"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/curvature","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"곡률","@language":"ko"},{"@value":"Curvature","@language":"en"}],"skos:definition":[{"@value":"닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/model-as-engine","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"엔진 (모델)","@language":"ko"},{"@value":"Model as engine","@language":"en"}],"skos:definition":[{"@value":"판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/graph-theory","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"그래프 이론","@language":"ko"},{"@value":"Graph theory","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Глава 6. Как восемь рук договариваются — распределённое управление · Лаборатория математики осьминога", "number": "06", "series": "Лаборатория математики осьминога · creature_math_09_octopus", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mean", "lab:concept/variance", "lab:concept/prompt", "lab:term/judgment", "lab:concept/graph-theory"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch06.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 6장 여덟 팔은 어떻게 의논할까 — 분산 제어 · 문어 수학 연구실. 문어 수학 연구실 · creature_math_09_octopus, v1.1.", "title_ko": "6장 여덟 팔은 어떻게 의논할까 — 분산 제어 · 문어 수학 연구실", "series_ko": "문어 수학 연구실 · creature_math_09_octopus", "suggestedCitation_ko": "안상선 (2026). 6장 여덟 팔은 어떻게 의논할까 — 분산 제어 · 문어 수학 연구실. 문어 수학 연구실 · creature_math_09_octopus, v1.1.", "language": ["ru"], "translationOf": "ch06.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Текст · Ан Сансон (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">о себе</a>) · генеральный директор M-Robo · иллюстрации: GPT Image · движок <a href="js/octopus-core.js">octopus-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch06.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

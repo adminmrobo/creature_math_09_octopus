@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ja", "auto": true, "key": "creature_math_09_octopus_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>最終章 · 実戦演習場 · タコ数学研究室</title>
+<meta name="author" content="アン・サンソン（株式会社M-Robo 代表）">
+<meta name="description" content="ロボット腕工房、水族館の管理室、探査ロボット基地 — タコ数学を仮想の事業所で実際に運営してみる演習場">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="実戦演習場 · タコ数学研究室">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_09_octopus/img/og_cover.jpg">
+<link rel="icon" href="../img/favicon.svg">
+<link rel="stylesheet" href="../css/lab.css">
+<style>
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0 6px; }
+  .tabs a { text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:7px 14px; color:var(--ink); font-size:14px; }
+  .tabs a.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .sit { border:1px solid var(--line); background:var(--soft); border-radius:14px; padding:16px 18px; margin:16px 0; }
+  .sit h2 { margin:0 0 6px; font-size:19px; }
+  .ctlgrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
+  @media (max-width:760px){ .ctlgrid { grid-template-columns:1fr; } }
+  .ctlbox { border-radius:14px; padding:14px 16px; min-width:0; }
+  .ctlbox.env { background:#eef8f2; border:1px solid #cfe9da; }
+  .ctlbox.dec { background:#eef5fb; border:1px solid #d5e5f3; }
+  .ctlbox h3 { font-size:14px; margin:0 0 4px; }
+  .ctlbox label { display:flex; justify-content:space-between; font-size:13.5px; margin-top:8px; }
+  .ctlbox label .v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .ctlbox.env label .v { color:var(--ok); }
+  .ctlbox input[type=range] { width:100%; }
+  .ctlbox.env input { accent-color:var(--ok); } .ctlbox.dec input { accent-color:var(--accent); }
+  .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:14px 0; }
+  @media (max-width:760px){ .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .card { border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0; }
+  .card small { display:block; color:var(--sub); font-size:12px; line-height:1.4; }
+  .card b { font-size:20px; font-family:ui-monospace,monospace; }
+  .card.good { border-color:#bfe3cf; background:#f2faf5; } .card.good b { color:var(--ok); }
+  .card.bad { border-color:#f3d6de; background:#fdf6f8; } .card.bad b { color:#c2416b; }
+  .graphs { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:760px){ .graphs { grid-template-columns:1fr; } }
+  .graphs figure { margin:0; border:1px solid var(--line); border-radius:12px; padding:10px; min-width:0; }
+  .graphs svg { width:100%; height:auto; display:block; }
+  .graphs figcaption { font-size:12.5px; color:var(--sub); margin-top:4px; }
+  .missions { list-style:none; padding:0; margin:10px 0; }
+  .missions li { border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; display:flex; gap:10px; align-items:flex-start; }
+  .missions li .st { flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:13px; border:2px solid var(--line); color:var(--sub); }
+  .missions li.pass { border-color:#bfe3cf; background:#f2faf5; }
+  .missions li.pass .st { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .missions li small { display:block; color:var(--sub); font-size:12.5px; }
+  .back { font-size:14px; }
+  .wrapup { border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-top:56px; }
+</style>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章のリスト">
+  <a href="../index.html">ホーム</a><a href="../ch01.html">1 節をつなぐ</a><a href="../ch02.html">2 曲率</a><a href="../ch03.html">3 曲がりの波</a><a href="../ch04.html">4 太さの四乗</a><a href="../ch05.html">5 比例制御</a><a href="../ch06.html">6 分散制御</a><a href="../ch07.html">7 拍子を遅らせる</a><a class="on" href="./">最終章 演習場</a><a href="../playground.html">遊び場</a>
+</nav>
+<div class="kicker">タコ数学研究室 · 最終章</div>
+<h1>実戦演習場 — タコ数学で事業所を運営してみる</h1>
+<p class="lead">学んだ計算を、仮想の事業所三か所で実際に使ってみます。緑の箱は変えられない<b>環境の条件</b>、青の箱は自分で決める<b>判断</b>です。ミッションは自分で値を動かした後にだけ判定します。</p>
+
+<div class="tabs" role="tablist">
+  <a href="#grip" data-tab="grip">① ロボット腕工房</a>
+  <a href="#tank" data-tab="tank">② 水族館の管理室</a>
+  <a href="#rover" data-tab="rover">③ 探査ロボット基地</a>
+</div>
+
+<div id="scene"></div>
+
+<div class="wrapup">
+  <h2>三つの場面が共に問うこと</h2>
+  <p>三か所とも「良さそうな方向に最後まで押すと、別の方でトラブルが起きる」ことを確かめました。工房では先端を細くするとよく巻きつくものの、先端が折れる限界を超え、水族館では強く直すほど速くなるけれど、ある時点で腕がぶるぶる震え、探査ロボットでは隣と強く合わせすぎるとかえって意見が逆転し、拍子を揃えすぎるとガタガタ滑りました。環境が変わっても結論が保たれるか確かめる習慣は、AIが出した数字を判断するときにもそのまま使えます。</p>
+  <p class="relax">この演習場の数字は教育用の例です。実際のロボット設計、水族館の運営、探査機材の判断に対する勧告ではありません。モデルは各章で述べたとおり単純化してあります（太さの四乗だけで決めた曲がりやすさ、命令どおりに真っすぐ動く腕、輪でつながれた隣との合意、正弦波状の押す力）。</p>
+</div>
+
+<footer class="foot">文 · Ahn Sangsun（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">紹介</a>）· 株式会社M-Robo 代表 · 記録はこのタブにだけ残り、保存はされません。</footer>
+</main>
+
+<script type="module">
+const CAST = { doctor: ['博士', '../img/cast/doctor.png', 'doctor'], bot: ['アバボット', '../img/cast/jupanbot.png', 'bot'], fly: ['ショウジョウバエ', '../img/cast/fruitfly.png', 'fly'],
+  haru: ['ハル', '../img/cast/haru.png', ''], sia: ['シア', '../img/cast/sia.png', ''], moa: ['モア', '../img/cast/moa.png', ''] };
+const f = (x, d = 2) => (Math.abs(x) < 1e-9 ? 0 : x).toFixed(d);
+const big = x => x >= 1e6 ? (x / 1e6).toFixed(2) + '百万' : Math.round(x).toLocaleString();
+
+// ── 작은 SVG 선 그래프 ───────────────────────────────────
+function chart({ w = 420, h = 240, xs, series, xmin, xmax, ymin, ymax, marks = [], vlines = [], bands = [], xlabel = '', ylabel = '', zero = false }) {
+  const L = 44, R = 12, T = 14, B = 34, X = x => L + (x - xmin) / (xmax - xmin) * (w - L - R), Y = y => T + (1 - (y - ymin) / (ymax - ymin)) * (h - T - B);
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${ylabel} グラフ"><rect width="${w}" height="${h}" fill="#fff"/>`;
+  for (const b of bands) s += `<rect x="${X(b[0])}" y="${T}" width="${Math.max(0, X(b[1]) - X(b[0]))}" height="${h - T - B}" fill="${b[2] || '#2e9d6a'}" opacity=".12"/>`;
+  s += `<line x1="${L}" y1="${h - B}" x2="${w - R}" y2="${h - B}" stroke="#c9d3dd"/><line x1="${L}" y1="${T}" x2="${L}" y2="${h - B}" stroke="#c9d3dd"/>`;
+  if (zero && ymin < 0 && ymax > 0) s += `<line x1="${L}" y1="${Y(0)}" x2="${w - R}" y2="${Y(0)}" stroke="#9bb7cc" stroke-dasharray="4 4"/>`;
+  for (const v of vlines) s += `<line x1="${X(v.x)}" y1="${T}" x2="${X(v.x)}" y2="${h - B}" stroke="${v.c}" stroke-dasharray="5 4"/><text x="${X(v.x) + 4}" y="${T + 12}" font-size="11" fill="${v.c}">${v.t}</text>`;
+  for (const sr of series) s += `<polyline fill="none" stroke="${sr.c}" stroke-width="2.2" points="${xs.map((x, i) => `${X(x).toFixed(1)},${Y(Math.max(ymin, Math.min(ymax, sr.y[i]))).toFixed(1)}`).join(' ')}"/>`;
+  for (const m of marks) s += `<circle cx="${X(m.x)}" cy="${Y(Math.max(ymin, Math.min(ymax, m.y)))}" r="${m.r || 6}" fill="${m.c}" stroke="#fff" stroke-width="2"/>${m.t ? `<text x="${X(m.x) > w - 90 ? X(m.x) - 8 : X(m.x) + 8}" y="${Y(Math.max(ymin, Math.min(ymax, m.y))) - 8}" font-size="11.5" fill="${m.c}" text-anchor="${X(m.x) > w - 90 ? 'end' : 'start'}">${m.t}</text>` : ''}`;
+  s += `<text x="${w - R}" y="${h - 8}" font-size="11.5" fill="#5b6878" text-anchor="end">${xlabel}</text><text x="${L}" y="${T - 2}" font-size="11.5" fill="#5b6878">${ylabel}</text>`;
+  s += `<text x="${L - 6}" y="${Y(ymax) + 10}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymax, 2)}</text><text x="${L - 6}" y="${Y(ymin)}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymin, 2)}</text>`;
+  s += `<text x="${L}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3">${f(xmin, 2)}</text><text x="${w - R}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(xmax, 2)}</text>`;
+  return s + '</svg>';
+}
+
+// ── 장면 ① 로봇 팔 공방 (4장·2장·1장) ──────────────────────
+const WRAP = 150, BASEMAX = 1.5;
+function gripCalc(v) {
+  const n = 600, L = v.L, ds = L / n, kap = [];
+  for (let i = 0; i < n; i++) { const s = (i + 0.5) * ds; kap.push(v.k0 / Math.pow(1 - v.tp * s / L, 4)); }
+  let wrap = 0; kap.forEach((k, i) => { if ((i + 0.5) * ds >= 0.6 * L) wrap += k * ds; });
+  const base = v.k0 / Math.pow(1 - v.tp * 0.2, 4), kmax = Math.max(...kap), klim = 3 / v.rho;
+  return { kap, wrap: wrap * 180 / Math.PI, base, kmax, klim, ok: wrap * 180 / Math.PI >= WRAP && base <= BASEMAX && kmax <= klim };
+}
+const GRIP = {
+  id: 'grip', title: '① ロボット腕工房', learn: [['../ch04.html', '4章 太さの四乗'], ['../ch02.html', '2章 曲率'], ['../ch01.html', '1章 節をつなぐ']],
+  situation: `物流会社が、タコに似た柔らかいロボット腕で丸い瓶を巻いて持ち上げようとしています。腕はまっすぐ近づいてから（根元20%の位置の曲率 ${BASEMAX} 以下）、先端40%で瓶を ${WRAP}度以上巻く必要があります。ところが先端が瓶よりずっと小さく丸まると（曲率が3 ÷ 瓶の半径を超えると）素材が折れて裂けます。先端の細さと根元の曲がり（空気圧）を決めてください。`,
+  env: [{ k: 'rho', label: '瓶の半径', min: 0.1, max: 0.4, step: 0.005, v: 0.25, d: 3 },
+        { k: 'L', label: '腕の長さ', min: 1.0, max: 1.6, step: 0.05, v: 1.2, d: 2 }],
+  dec: [{ k: 'tp', label: '先端の細さ（先端の太さ = 1 − この値）', min: 0, max: 0.8, step: 0.01, v: 0.2, d: 2 },
+        { k: 'k0', label: '根元の曲がり（空気圧）', min: 0.05, max: 1.5, step: 0.01, v: 0.4, d: 2 }],
+  compute(v) {
+    const r = gripCalc(v), n = r.kap.length;
+    // 구조 그림: 팔 모양 (곡률을 쌓아서)
+    const W = 420, H = 240, S = 120 / v.L * 1.2, x0 = 40, y0 = 180;
+    let th = 0, x = x0, y = y0, path = `M${x0} ${y0}`;
+    const ds = v.L / n;
+    for (let i = 0; i < n; i++) { th += r.kap[i] * ds; x += ds * Math.cos(th) * S; y -= ds * Math.sin(th) * S; if (i % 4 === 0) path += ` L${x.toFixed(1)} ${y.toFixed(1)}`; }
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="ロボット腕の形"><rect width="${W}" height="${H}" fill="#fff"/>`;
+    svg += `<circle cx="${(x0 + 0.62 * v.L * S).toFixed(1)}" cy="${(y0 - v.rho * S).toFixed(1)}" r="${(v.rho * S).toFixed(1)}" fill="#eef5fb" stroke="#2f7fb8" stroke-dasharray="4 3"/>`;
+    svg += `<path d="${path}" fill="none" stroke="#e2577f" stroke-width="5" stroke-linecap="round"/><text x="250" y="30" font-size="12" fill="#2f7fb8">青い点線 = 瓶（半径 ${f(v.rho, 3)}）</text><text x="250" y="50" font-size="12" fill="#e2577f">赤 = 腕</text></svg>`;
+    const xs = [], ys = [], lim = []; for (let i = 0; i < n; i += 10) { xs.push((i + 0.5) / n); ys.push(Math.log10(r.kap[i])); lim.push(Math.log10(r.klim)); }
+    return {
+      res: r,
+      cards: [
+        { l: `先端40%で巻く角度（${WRAP}度以上）`, v: f(r.wrap, 0) + '度', good: r.wrap >= WRAP },
+        { l: `根元20%の曲率（${BASEMAX} 以下）`, v: f(r.base, 2), good: r.base <= BASEMAX },
+        { l: `最大の曲率（限界 ${f(r.klim, 1)}）`, v: f(r.kmax, 1), good: r.kmax <= r.klim },
+        { l: '先端は根元より何倍よく曲がるか（1 ÷ r⁴）', v: f(1 / Math.pow(1 - v.tp, 4), 1) + '倍', good: r.ok },
+      ],
+      g1: svg, g1c: '構造：曲率を積み重ねて作った腕の形（1・2章）。先端が細いほど、先端だけが丸まります（4章）。',
+      g2: chart({ xs, series: [{ c: '#e0952f', y: ys }, { c: '#e2577f', y: lim }], xmin: 0, xmax: 1, ymin: -1.5, ymax: 2, bands: [[0.6, 1, '#2e9d6a']], vlines: [{ x: 0.2, c: '#2f7fb8', t: '根元20%' }],
+        xlabel: '腕の上の位置（0 根元 → 1 先端）', ylabel: 'log₁₀ 曲率 · ピンク = 裂ける限界' }),
+      g2c: `成果：位置ごとの曲率（オレンジ）。緑の区間（先端40%）の曲率を全部足した値が巻く角度です。曲率 = ${f(v.k0, 2)} ÷ (1 − ${f(v.tp, 2)} × 位置)⁴。`,
+      talk: [
+        ['doctor', r.ok ? `根元はまっすぐ（${f(r.base, 2)}）、先端で ${f(r.wrap, 0)}度巻き、最大の曲率 ${f(r.kmax, 1)}度も限界内です。` : r.kmax > r.klim ? `先端の曲率 ${f(r.kmax, 1)} が限界 ${f(r.klim, 1)} を超えて、素材が折れています。先端の太さが少し減るだけで四乗で大きくなることを覚えてください。` : r.base > BASEMAX ? `根元が ${f(r.base, 2)} に曲がり、瓶まで届きません。圧力を下げ、先端を細くしてみてください。` : `巻く角度が ${f(r.wrap, 0)}度しかなく、瓶がすり抜けます。先端側だけをもっと曲げるには何を変えますか？`],
+        ['haru', `報告します。先端の太さ ${f(1 - v.tp, 2)} だと、先端は根元より 1 ÷ ${f(1 - v.tp, 2)}⁴ = ${f(1 / Math.pow(1 - v.tp, 4), 1)}倍よく曲がります。`],
+        ['fly', r.ok ? 'よく巻けてる。でも圧力を1.5倍にすれば、もっとしっかり掴めるんじゃない？やってみて。' : '圧力を最大まで上げれば、よく巻くじゃん。1.5でやってみて。'],
+        ['bot', r.kmax > r.klim ? 'たくさん巻くほど良いです！裂けるかどうかは運です！' : '先端を0.8まで細くすれば、完璧に巻けます！'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'まっすぐ近づいて、しっかり巻く', s: `巻く角度 ${WRAP}度以上、根元の曲率 ${BASEMAX} 以下、最大の曲率が限界以下`, check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v, kmax: r.kmax }; return r.ok; } },
+    { t: '罠の観察：圧力を上げると、先端が先に裂ける', s: '合わせた後、先端の細さはそのままで圧力だけを1.5倍以上にし、最大の曲率が限界を超えることを確かめる',
+      check: (v, r, st) => !!st.m1 && v.tp === st.m1.tp && v.rho === st.m1.rho && v.L === st.m1.L && v.k0 >= 1.5 * st.m1.k0 - 1e-9 && r.kmax > r.klim },
+    { t: '条件が変わっても：別の瓶でもう一度', s: '瓶の半径を最初に合わせたときの0.6倍以下（または1.4倍以上）に変え、もう一度三つの条件を守る（腕の長さも変えてよい）',
+      check: (v, r, st) => !!st.m1 && (v.rho <= 0.6 * st.m1.rho + 1e-9 || v.rho >= 1.4 * st.m1.rho - 1e-9) && r.ok },
+  ],
+};
+
+// ── 장면 ② 수족관 관리실 (5장·3장) ────────────────────────
+const ERRMAX = 2, OVERMAX = 15, TARGET_DEG = 60, STEP_T = 0.1;
+function tankCalc(v) {
+  let a = 0, hist = [0], peak = 0, settle = -1;
+  for (let n = 1; n <= 200; n++) {
+    a = a + v.k * (TARGET_DEG - a) - v.d;                       // 물살이 매번 d도씩 밀어냄
+    if (!isFinite(a) || Math.abs(a) > 1e6) { a = Math.sign(a || 1) * 1e6; }
+    hist.push(a); peak = Math.max(peak, a);
+  }
+  const ss = -v.d / v.k, final = TARGET_DEG + ss;               // 버티는 자리: 오차 = d ÷ k
+  const stable = Math.abs(1 - v.k) < 1;
+  for (let n = 0; n < hist.length; n++) { if (hist.slice(n).every(x => Math.abs(x - final) <= 0.05 * TARGET_DEG)) { settle = n; break; } }
+  const over = stable ? Math.max(0, (peak - final) / TARGET_DEG * 100) : Infinity;
+  const reach = v.L / v.v, total = (settle < 0 ? Infinity : settle * STEP_T) + reach;
+  return { hist, ss: Math.abs(ss), over, settle, stable, reach, total, final,
+    ok: stable && Math.abs(ss) <= ERRMAX && over <= OVERMAX && total <= v.win && v.v <= 1.2 };
+}
+const TANK = {
+  id: 'tank', title: '② 水族館の管理室', learn: [['../ch05.html', '5章 比例制御'], ['../ch03.html', '3章 曲がりの波']],
+  situation: `水族館がタコの腕のような餌ロボットを導入しました。0.1秒ごとに腕の向きを直しながら（比例制御）餌の穴（${TARGET_DEG}度）を狙い、狙い終わったら曲がりの波で腕を伸ばします。水流が0.1秒ごとに腕を少しずつ押し流します。残りの誤差は ${ERRMAX}度以下、行き過ぎは ${OVERMAX}%以下、狙い＋伸ばしは魚が待つ時間内に終えなければなりません。曲がりの波が1秒に腕の長さの1.2倍より速いと水が跳ねて魚が驚きます。`,
+  env: [{ k: 'd', label: '水流が0.1秒ごとに押す角度（度）', min: 0, max: 4, step: 0.05, v: 1.5, d: 2 },
+        { k: 'win', label: '魚が待つ時間（秒）', min: 2, max: 6, step: 0.1, v: 3.5, d: 1 }],
+  dec: [{ k: 'k', label: '直す量 k', min: 0.05, max: 2.3, step: 0.01, v: 0.2, d: 2 },
+        { k: 'v', label: '曲がりの波の速さ（1秒に腕の長さの何倍）', min: 0.2, max: 2, step: 0.05, v: 0.5, d: 2 }],
+  compute(v) {
+    v.L = 1;
+    const r = tankCalc(v);
+    const xs = r.hist.slice(0, 41).map((_, i) => i * STEP_T);
+    const ks = [], es = []; for (let k = 0.05; k <= 2.3; k += 0.05) { ks.push(k); es.push(Math.min(20, v.d / k)); }
+    return {
+      res: r,
+      cards: [
+        { l: `残りの誤差 = 水流 ÷ k（${ERRMAX}度以下）`, v: r.stable ? f(r.ss, 2) + '度' : 'ぶるぶる', good: r.stable && r.ss <= ERRMAX },
+        { l: `行き過ぎ（${OVERMAX}%以下）`, v: r.stable ? f(r.over, 0) + '%' : '∞', good: r.over <= OVERMAX },
+        { l: `狙い＋伸ばし（${f(v.win, 1)}秒以下）`, v: isFinite(r.total) ? f(r.total, 1) + '蝿' : '終わらない', good: r.total <= v.win },
+        { l: '曲がりの波の速さ（1.2以下）', v: f(v.v, 2), good: v.v <= 1.2 },
+      ],
+      g1: chart({ xs, series: [{ c: '#2f7fb8', y: r.hist.slice(0, 41) }, { c: '#2e9d6a', y: xs.map(() => TARGET_DEG) }], xmin: 0, xmax: 4, ymin: -20, ymax: 120, zero: true,
+        vlines: r.settle >= 0 && r.settle <= 40 ? [{ x: r.settle * STEP_T, c: '#e0952f', t: '狙い終わり' }] : [], xlabel: '時間（秒）', ylabel: '腕の向き（度） · 緑 = 餌の穴' }),
+      g1c: `構造：0.1秒ごとに新しい角度 = 角度 + k × (目標 − 角度) − 水流。誤差は (1 − k) = ${f(1 - v.k, 2)}倍ずつ掛かっていきます。`,
+      g2: chart({ xs: ks, series: [{ c: '#e0952f', y: es }], xmin: 0.05, xmax: 2.3, ymin: 0, ymax: 20, bands: [[1, 2, '#e2577f'], [2, 2.3, '#c2416b']],
+        marks: [{ x: v.k, y: Math.min(20, v.d / v.k), c: '#e2577f', t: '自分の選択' }], xlabel: '直す量 k', ylabel: '残りの誤差（度） · ピンク区間 = 行き過ぎ、濃いピンク = ぶるぶる' }),
+      g2c: `成果：水流が常に押すと、誤差は最後まで ${f(v.d, 2)} ÷ k 残ります。k を上げると減りますが、1を超えると行き過ぎ、2を超えるとぶるぶる震えます。`,
+      talk: [
+        ['doctor', r.ok ? `誤差 ${f(r.ss, 2)}度、行き過ぎ ${f(r.over, 0)}%、${f(r.total, 1)}秒で餌を与えました。` : !r.stable ? `k = ${f(v.k, 2)} だと 1 − k = ${f(1 - v.k, 2)}、大きさが1を超えて腕がどんどん大きく振れます。` : r.ss > ERRMAX ? `水流のせいで ${f(r.ss, 2)}度が残ります。残りの誤差 = 水流 ÷ k です。` : r.over > OVERMAX ? `餌の穴を ${f(r.over, 0)}% 行き過ぎてから戻ります。k が1を超えていないか見てください。` : v.v > 1.2 ? '曲がりの波が速すぎて、水が跳ねています。' : `${f(r.total, 1)}秒かかり、魚が待ちくたびれて去ってしまいます。伸ばす時間 = 1 ÷ 速さです。`],
+        ['sia', `報告します。狙い ${r.settle >= 0 ? f(r.settle * STEP_T, 1) + '초' : '끝나지 않음'} ＋ 伸ばし 1 ÷ ${f(v.v, 2)} = ${f(r.reach, 2)}秒です。`],
+        ['fly', r.ok ? '水流が2倍になったら？それでも大丈夫かな？水流を上げてみて。' : 'k を最大まで上げれば誤差は0になるはず。2.3でやってみて。'],
+        ['bot', !r.stable ? 'ぶるぶるは情熱の印です！もっと強く直しましょう！' : '曲がりの波を2に上げれば一瞬です！'],
+      ],
+    };
+  },
+  missions: [
+    { t: '水流に負けず、間に合わせて餌を与える', s: `誤差 ${ERRMAX}度以下、行き過ぎ ${OVERMAX}%以下、時間内、曲がりの波 1.2以下`, check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: '罠の観察：強く直しすぎると行き過ぎる', s: '合わせた後、k だけを1.2以上に上げ、行き過ぎが15%を超えることを確かめる',
+      check: (v, r, st) => !!st.m1 && v.d === st.m1.d && v.k >= 1.2 && r.over > OVERMAX },
+    { t: '条件が変わっても：水流が強まった日', s: '水流を最初に合わせたときの1.5倍以上（0だったなら1度以上）に変え、もう一度四つの条件を守る',
+      check: (v, r, st) => !!st.m1 && v.d >= Math.max(1, 1.5 * st.m1.d) - 1e-9 && r.ok },
+  ],
+};
+
+// ── 장면 ③ 탐사 로봇 기지 (7장·6장) ────────────────────────
+const RIPMAX = 15, MINLEG = 3, ROUNDMAX = 40;
+function roverCalc(v) {
+  const N = v.N | 0, lag = v.lag * Math.PI / 180;
+  let mn = 1e9, mx = -1e9, sum = 0, cmin = 99;
+  const M = 720;
+  for (let j = 0; j < M; j++) {
+    const t = (j + 0.5) / M; let p = 0, c = 0;
+    for (let i = 0; i < N; i++) { const fz = Math.sin(2 * Math.PI * t - i * lag); if (fz > 1e-9) { p += fz; c++; } }
+    mn = Math.min(mn, p); mx = Math.max(mx, p); sum += p; cmin = Math.min(cmin, c);
+  }
+  const mean = sum / M, ripple = (mx - mn) / mean * 100;
+  // 합의: 1번 다리만 80, 나머지 0에서 차이가 1 아래로 내려가는 횟수
+  let h = Array(N).fill(0); h[0] = 80; let rounds = -1;
+  for (let r = 0; r <= 300; r++) {
+    const sp = Math.max(...h) - Math.min(...h);
+    if (!isFinite(sp) || sp > 1e6) break;
+    if (sp < 1) { rounds = r; break; }
+    h = h.map((x, i) => x + v.eps * (h[(i + N - 1) % N] - x + h[(i + 1) % N] - x));
+  }
+  return { ripple, mn, mx, mean, cmin, rounds, ok: ripple <= RIPMAX && cmin >= MINLEG && rounds >= 0 && rounds <= ROUNDMAX && v.eps <= 0.5 };
+}
+const ROVER = {
+  id: 'rover', title: '③ 探査ロボット基地', learn: [['../ch07.html', '7章 拍子を遅らせる'], ['../ch06.html', '6章 分散制御']],
+  situation: `海底探査基地が、タコの脚ロボットを岩場の海底に降ろします。脚たちは中央コンピュータなしに、左右の脚とだけ信号を交わして進む向きを揃え（${ROUNDMAX}回以内に差を1度以下に）、拍子を遅らせて順番に押します。押す力が揺れる幅は平均の ${RIPMAX}%以下、常に ${MINLEG}本以上の脚が海底を押してはじめて滑りません。`,
+  env: [{ k: 'N', label: '脚の数', min: 4, max: 12, step: 1, v: 8, d: 0 },
+        { k: 'noise', label: '海底の粗さ（表示用、計算には使わない）', min: 0, max: 1, step: 0.1, v: 0.3, d: 1 }],
+  dec: [{ k: 'lag', label: '脚ごとの拍子の遅れ（度）', min: 0, max: 120, step: 1, v: 20, d: 0 },
+        { k: 'eps', label: '隣と合わせる度合い ε', min: 0, max: 0.7, step: 0.01, v: 0.1, d: 2 }],
+  compute(v) {
+    const r = roverCalc(v), N = v.N | 0;
+    const ts = [], ps = []; for (let j = 0; j <= 120; j++) { const t = j / 60; let p = 0; for (let i = 0; i < N; i++) p += Math.max(0, Math.sin(2 * Math.PI * t - i * v.lag * Math.PI / 180)); ts.push(t); ps.push(p); }
+    const ls = [], rs = []; for (let lag = 0; lag <= 120; lag += 2) { ls.push(lag); rs.push(Math.min(300, roverCalc({ ...v, lag }).ripple)); }
+    return {
+      res: r,
+      cards: [
+        { l: `押す力の揺れ（${RIPMAX}%以下）`, v: f(Math.min(r.ripple, 999), 0) + '%', good: r.ripple <= RIPMAX },
+        { l: `常に押す脚（${MINLEG}本以上）`, v: r.cmin + '本', good: r.cmin >= MINLEG },
+        { l: `向きを揃える回数（${ROUNDMAX}回以下）`, v: r.rounds >= 0 ? r.rounds + '回' : '揃わない', good: r.rounds >= 0 && r.rounds <= ROUNDMAX },
+        { l: 'ε（0.5以下でないと振動する）', v: f(v.eps, 2), good: v.eps <= 0.5 },
+      ],
+      g1: chart({ xs: ts, series: [{ c: '#e2577f', y: ps }], xmin: 0, xmax: 2, ymin: 0, ymax: Math.max(4, N), xlabel: '時間（拍）', ylabel: '押す力の合計' }),
+      g1c: `成果：二拍の間に押す力の合計。360 ÷ ${N} = ${f(360 / N, 1)}度ずつ遅らせると、ほぼ平らになります。`,
+      g2: chart({ xs: ls, series: [{ c: '#e0952f', y: rs }], xmin: 0, xmax: 120, ymin: 0, ymax: 120, bands: [[0, 120, '#fff']], vlines: [{ x: 360 / N, c: '#2e9d6a', t: '360 ÷ 脚の数' }],
+        marks: [{ x: v.lag, y: Math.min(120, r.ripple), c: '#e2577f', t: '自分の選択' }], xlabel: '拍子の遅れ（度）', ylabel: '揺れ（%、120で切り詰め）' }),
+      g2c: `成果：遅れによる揺れ。脚 ${N}本が一周を均等に分けるとき最も小さくなります。`,
+      talk: [
+        ['doctor', r.ok ? `揺れ ${f(r.ripple, 0)}%、常に ${r.cmin}本が押し、${r.rounds}回で向きが揃いました。` : r.ripple > RIPMAX ? `押す力が ${f(r.mn, 2)} から ${f(r.mx, 2)} まで揺れています。一周の360度を脚 ${N}本で分けると、何度ずつでしょう？` : r.cmin < MINLEG ? `ある瞬間は ${r.cmin}本しか押さず、滑っています。` : v.eps > 0.5 ? `ε が0.5を超えると隣を行き過ぎて、意見が逆転します。` : `向きを揃えるのに ${r.rounds >= 0 ? r.rounds + '번' : '너무 오래'} かかっています。隣とさらに強く合わせてみてください。`],
+        ['moa', `報告します。遅れ ${v.lag}度、脚 ${N}本 → 押す力 ${f(r.mn, 2)} ～ ${f(r.mx, 2)}、平均 ${f(r.mean, 2)}です。`],
+        ['fly', r.ok ? '脚が一本壊れて減ったら？脚の数を変えてみて。' : '全員で押せば一番強いはず。遅れを0にしてみて。'],
+        ['bot', v.eps > 0.5 ? '揃えるのは強く速くするほど良いです！0.7でいきましょう！' : '中央コンピュータ一台に全部任せれば、すっきりします！'],
+      ],
+    };
+  },
+  missions: [
+    { t: '親玉なしで、均等に歩く', s: `揺れ ${RIPMAX}%以下、常に ${MINLEG}本以上、${ROUNDMAX}回以内に向きを揃える、ε 0.5以下`, check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: '誤りの観察：隣と強くそろえすぎると', s: 'そろえた後にεだけを0.55以上に上げ、向きが反転して揃わなくなる（またはεの条件が崩れる）ことを見る',
+      check: (v, r, st) => !!st.m1 && v.N === st.m1.N && v.eps >= 0.55 },
+    { t: '条件が変わっても：脚の数が変わったロボット', s: '脚の数を最初に揃えたときと違う数（2本以上の差）に変えて、もう一度4つの条件を守る',
+      check: (v, r, st) => !!st.m1 && Math.abs(v.N - st.m1.N) >= 2 && r.ok },
+  ],
+};
+
+// ── 공통 틀 ─────────────────────────────────────────────
+const SCENES = { grip: GRIP, tank: TANK, rover: ROVER };
+const MEM = {};                                    // 탭마다 값·미션 기록 (이 탭에만)
+const root = document.getElementById('scene');
+function render(id) {
+  const S = SCENES[id] || GRIP;
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === S.id));
+  const M = MEM[S.id] ||= { vals: Object.fromEntries([...S.env, ...S.dec].map(s => [s.k, s.v])), touched: false, pass: S.missions.map(() => false), st: {} };
+  const slider = (s, cls) => `<label for="${S.id}-${s.k}">${s.label}<span class="v" id="${S.id}-${s.k}-v"></span></label><input id="${S.id}-${s.k}" data-k="${s.k}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${M.vals[s.k]}">`;
+  root.innerHTML = `
+  <div class="sit"><h2>${S.title}</h2><p style="margin:0">${S.situation}</p></div>
+  <div class="ctlgrid"><div class="ctlbox env"><h3>環境条件（緑）</h3>${S.env.map(s => slider(s)).join('')}</div><div class="ctlbox dec"><h3>自分の決定（青）</h3>${S.dec.map(s => slider(s)).join('')}</div></div>
+  <div class="cards" id="cards"></div>
+  <div class="graphs"><figure><div id="g1"></div><figcaption id="g1c"></figcaption></figure><figure><div id="g2"></div><figcaption id="g2c"></figcaption></figure></div>
+  <div class="talk" id="talk"></div>
+  <h2 style="margin-top:28px">ミッション</h2><ul class="missions" id="ms"></ul>
+  <p class="back">学んだ場所をもう一度見る: ${S.learn.map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</p>`;
+  const all = [...S.env, ...S.dec];
+  let pending = false;
+  const update = () => {
+    for (const s of all) document.getElementById(`${S.id}-${s.k}-v`).textContent = (+M.vals[s.k]).toFixed(s.d ?? 2);
+    const out = S.compute(M.vals);
+    document.getElementById('cards').innerHTML = out.cards.map(c => `<div class="card ${c.good ? 'good' : 'bad'}"><small>${c.l}</small><b>${c.v}</b></div>`).join('');
+    document.getElementById('g1').innerHTML = out.g1; document.getElementById('g1c').textContent = out.g1c;
+    document.getElementById('g2').innerHTML = out.g2; document.getElementById('g2c').textContent = out.g2c;
+    document.getElementById('talk').innerHTML = out.talk.map(([k, t]) => `<div class="say ${CAST[k][2]}"><img src="${CAST[k][1]}" alt="${CAST[k][0]}" width="52" height="52"><div class="b"><span class="who">${CAST[k][0]}</span>${t}</div></div>`).join('');
+    S.missions.forEach((m, i) => { if (M.touched && !M.pass[i] && m.check(M.vals, out.res, M.st)) M.pass[i] = true; });
+    document.getElementById('ms').innerHTML = S.missions.map((m, i) => `<li class="${M.pass[i] ? 'pass' : ''}" data-i="${i}"><span class="st">${M.pass[i] ? '✓' : i + 1}</span><div><b>${m.t}</b><small>${m.s}</small></div></li>`).join('')
+      + (M.touched ? '' : '<li><span class="st">!</span><div><small>値を直接動かすと判定が始まります。</small></div></li>');
+    window.__practice = { id: S.id, vals: M.vals, res: out.res, pass: M.pass.slice() };
+  };
+  root.querySelectorAll('input[type=range]').forEach(inp => inp.addEventListener('input', () => {
+    M.vals[inp.dataset.k] = +inp.value; M.touched = true;
+    if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; update(); }); }
+  }));
+  update();
+}
+const fromHash = () => render(location.hash.slice(1));
+addEventListener('hashchange', fromHash); fromHash();
+// 검사용: 값을 넣고 즉시 다시 계산
+window.__setPractice = (vals) => { const id = (location.hash.slice(1) || 'grip'); const S = SCENES[id] || GRIP, M = MEM[S.id]; Object.assign(M.vals, vals); M.touched = true;
+  for (const [k, v] of Object.entries(vals)) { const el = document.getElementById(`${S.id}-${k}`); if (el) el.value = v; } el_dispatch(S); };
+function el_dispatch(S) { const el = root.querySelector('input[type=range]'); el.dispatchEvent(new Event('input')); }
+</script>
+</body>
+</html>

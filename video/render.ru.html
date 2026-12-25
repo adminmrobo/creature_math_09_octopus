@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "render.html", "en": "render.en.html", "zh": "render.zh.html", "ja": "render.ja.html", "uz": "render.uz.html", "ru": "render.ru.html", "vi": "render.vi.html"}, "cur": "ru", "auto": true, "key": "creature_math_09_octopus_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<title>Видеорендер · creature_math_09_octopus</title>
+<!-- 이 페이지는 영상(octopus_build.mp4)을 한 장면씩 그리기 위한 것입니다. 브라우저에서 열면 그대로 재생됩니다. -->
+<style>
+  html, body { margin:0; background:#030a14; }
+  #frame { position:relative; width:720px; height:1280px; overflow:hidden; background:#030a14; font-family:'Noto Sans KR','Noto Sans CJK KR',sans-serif; }
+  #stage { position:absolute; left:0; top:0; width:720px; height:820px; }
+  #title { position:absolute; left:0; right:0; top:34px; text-align:center; color:#e8f4ff; transition:none; }
+  #title h1 { margin:0; font-size:40px; font-weight:700; letter-spacing:-0.5px; text-shadow:0 2px 18px rgba(0,0,0,.6); }
+  #title p { margin:6px 0 0; font-size:20px; color:#9fc3dc; }
+  #hud { position:absolute; left:24px; top:770px; font:15px 'DejaVu Sans Mono',monospace; color:#7fa7c2; }
+  #code { position:absolute; left:0; top:820px; width:720px; height:460px; background:#0b1219; border-top:1px solid #1d2b38; }
+  #bar { height:40px; display:flex; align-items:center; gap:8px; padding:0 18px; border-bottom:1px solid #1a2631; color:#6f8799; font:14px 'DejaVu Sans Mono',monospace; }
+  #bar i { width:11px; height:11px; border-radius:50%; display:inline-block; }
+  #lines { padding:14px 0 0; font:19px/1.75 'DejaVu Sans Mono',monospace; color:#d7e3ee; }
+  .ln { display:flex; white-space:pre; }
+  .ln .no { width:46px; text-align:right; padding-right:16px; color:#3d5163; }
+  .ln.active { background:rgba(127,211,255,.07); }
+  .kw { color:#ff9ac1; } .fn { color:#7fd3ff; } .num { color:#f2b155; } .cm { color:#5f7f62; } .arg { color:#c7a6ff; }
+  .cur { display:inline-block; width:10px; height:22px; background:#7fd3ff; vertical-align:-4px; }
+  #status { position:absolute; left:18px; bottom:14px; font:14px 'DejaVu Sans Mono',monospace; color:#6f8799; }
+  #end { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#fff; background:rgba(3,10,16,.0); opacity:0; }
+  #end h2 { font-size:44px; margin:0 0 10px; text-shadow:0 2px 20px rgba(0,0,0,.7); }
+</style>
+<script type="importmap">{ "imports": { "three": "../js/vendor/three/build/three.module.js", "three/addons/": "../js/vendor/three/addons/" } }</script>
+<link rel="alternate" hreflang="ko" href="render.html"><link rel="alternate" hreflang="en" href="render.en.html"><link rel="alternate" hreflang="zh-CN" href="render.zh.html"><link rel="alternate" hreflang="ja" href="render.ja.html"><link rel="alternate" hreflang="uz" href="render.uz.html"><link rel="alternate" hreflang="ru" href="render.ru.html"><link rel="alternate" hreflang="vi" href="render.vi.html"><link rel="alternate" hreflang="x-default" href="render.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div id="frame">
+  <div id="stage"></div>
+  <div id="title"><h1>Один осьминог, несколько строк кода</h1><p>creature_math_09 · Лаборатория математики осьминогов</p></div>
+  <div id="hud"></div>
+  <div id="code"><div id="bar"><i style="background:#ff6b6b"></i><i style="background:#ffd166"></i><i style="background:#06d6a0"></i>&nbsp; octopus_summary.py — код краткого изложения глав</div><div id="lines"></div><div id="status"></div></div>
+  <div id="end"><h2>Несколько строк кода = семь математических идей</h2><p>Соединение сегментов · кривизна · волна изгиба · степень толщины</p><p>Пропорциональное управление · распределённое управление · замедление такта</p><small>Настоящий код и разбор: adminmrobo.github.io/creature_math_09_octopus</small></div>
+</div>
+<script type="module">
+import { Tank } from '../js/octopus-core.js';
+import { createView } from '../js/octopus-render.js';
+
+const FPS = 30, TOTAL = 40 * FPS;
+const CODE = [
+  { t: [['kw', 'import'], ['', ' octopus'], ['cm', '                  # код краткого изложения']], at: 2.4 },
+  { t: [['', 'arm = octopus.'], ['fn', 'arm'], ['', '('], ['arg', 'segs'], ['', '='], ['num', '24'], ['', ')'], ['cm', '        # Глава 1']], at: 3.4 },
+  { t: [['', 'arm.'], ['fn', 'curl'], ['', '('], ['arg', 'kappa'], ['', '='], ['num', '.16'], ['', ')'], ['cm', '             # Глава 2']], at: 7.6 },
+  { t: [['', 'arm.'], ['fn', 'reach'], ['', '('], ['arg', 'speed'], ['', '='], ['num', '.6'], ['', ')'], ['cm', '             # Глава 3']], at: 11.5 },
+  { t: [['', 'arm.'], ['fn', 'taper'], ['', '('], ['num', '.65'], ['', ', '], ['arg', 'power'], ['', '='], ['num', '4'], ['', ')'], ['cm', '       # Глава 4']], at: 15.5 },
+  { t: [['', 'arm.'], ['fn', 'aim'], ['', '('], ['arg', 'k'], ['', '='], ['num', '.12'], ['', ')'], ['cm', '                 # Глава 5']], at: 19.5 },
+  { t: [['', 'arms.'], ['fn', 'talk'], ['', '('], ['arg', 'eps'], ['', '='], ['num', '.25'], ['', ')'], ['cm', '              # Глава 6']], at: 23.5 },
+  { t: [['', 'arms.'], ['fn', 'walk'], ['', '('], ['arg', 'lag'], ['', '='], ['num', '45'], ['', ')'], ['cm', '               # Глава 7']], at: 27.5 },
+];
+const TYPE = 1.0;
+const ramp = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+const ease = x => x * x * (3 - 2 * x);
+
+const tank = new Tank({ segs: 3, curl: 0, taper: 0, speed: 0, talk: 0, detail: 0.05, glow: 0, film: 0 }, { count: 1, food: 0, seed: 7 });
+tank.foodCount = 0; tank.foods = []; tank.show.floor = 0;
+const view = createView(document.getElementById('stage'), tank, { capture: true, pixelRatio: 1 });
+view.setFollow(false);
+const O = tank.main;
+
+const lines = document.getElementById('lines');
+function drawCode(t) {
+  let html = '', active = -1;
+  CODE.forEach((L, n) => {
+    if (t < L.at) return;
+    const full = L.t.map(x => x[1]).join(''), shown = Math.floor(full.length * Math.min(1, (t - L.at) / TYPE));
+    let left = shown, h = '';
+    for (const [cls, s] of L.t) { if (left <= 0) break; const part = s.slice(0, left); left -= part.length; h += cls ? `<span class="${cls}">${part.replace(/</g, '&lt;')}</span>` : part.replace(/</g, '&lt;'); }
+    const typing = shown < full.length; if (typing || n === CODE.length - 1 || t < (CODE[n + 1]?.at ?? 1e9)) active = n;
+    const cursor = (n === active && Math.floor(t * 2) % 2 === 0) ? '<span class="cur"></span>' : '';
+    html += `<div class="ln${n === active ? ' active' : ''}"><span class="no">${n + 1}</span>${h}${cursor}</div>`;
+  });
+  lines.innerHTML = html;
+}
+const hud = document.getElementById('hud'), status = document.getElementById('status'), title = document.getElementById('title'), end = document.getElementById('end');
+const near = (ang, d) => ({ x: O.pos[0] + Math.cos(O.heading + ang) * d, z: O.pos[2] + Math.sin(O.heading + ang) * d, id: tank.nextId++ });
+let frameNo = -1, f1 = false, f2 = false, f3 = false, f4 = false, cam = { x: 0, z: 0 };
+function frame(n, draw = true) {
+  if (n !== frameNo + 1) throw new Error('frames must be sequential');
+  frameNo = n;
+  const t = n / FPS, P = tank.p;
+  const appear = ease(ramp(t, 4.4, 7.0)), curl = ease(ramp(t, 8.6, 10.6)), taper = ease(ramp(t, 16.5, 18.5)), look = ease(ramp(t, 23.5, 24.5)), walk = ease(ramp(t, 28.5, 29.5));
+  P.detail = 0.05 + 0.95 * appear; P.segs = Math.round(3 + 21 * appear);
+  P.curl = 0.16 * curl + 0.12 * taper * 0; P.taper = 0.65 * taper;
+  view.uniforms.uShade.value = 0.3 + 0.7 * curl; P.film = 0.25 * curl; P.glow = 0.55 * curl;
+  tank.show.floor = look > 0.05 ? 1 : 0;
+  if (t >= 12.0 && !f1) { f1 = true; tank.foods.push(near(0.9, 2.3)); }
+  if (t >= 20.0 && !f2) { f2 = true; tank.foods.push(near(-1.9, 2.2)); }
+  if (t >= 24.0 && !f3) { f3 = true; P.talk = 0.25; tank.foods.push(near(2.6, 4.3)); }
+  if (t >= 28.5 && !f4) { f4 = true; tank.foodCount = 3; }
+  P.speed = 0.5 * walk;
+  tank.step(1 / FPS);
+  if (!draw) return;
+  cam.x += (O.pos[0] - cam.x) * 0.05; cam.z += (O.pos[2] - cam.z) * 0.05;
+  const tg = view.controls.target; tg.set(cam.x, 0.6, cam.z);
+  const dist = 6.2 + 1.5 * curl + 2.2 * look, az = 0.35 + 0.02 * t, el = 0.62 + 0.15 * look;
+  view.camera.position.set(tg.x + dist * Math.sin(az) * Math.cos(el), tg.y + dist * Math.sin(el), tg.z + dist * Math.cos(az) * Math.cos(el));
+  view.camera.lookAt(tg);
+  view.render(1 / FPS);
+  title.style.opacity = String(1 - ramp(t, 2.0, 3.2));
+  end.style.opacity = String(ease(ramp(t, 36.0, 37.2)));
+  end.style.background = `rgba(3,10,20,${0.55 * ease(ramp(t, 36.0, 37.2))})`;
+  hud.textContent = t < 4 ? '' : `Символов ${tank.count.toLocaleString()} · сегментов ${P.segs} · толкающих щупалец ${O.count} · съеденной добычи ${tank.eaten}`;
+  drawCode(t);
+  status.textContent = `● ${t.toFixed(1)}s  ·  ${Math.min(CODE.length, CODE.filter(L => t >= L.at).length)}/${CODE.length} строк`;
+}
+window.VID = { frame, TOTAL, FPS, tank, view };
+if (!new URLSearchParams(location.search).has('capture')) {
+  let n = 0; const tick = () => { if (n < TOTAL) { frame(n++); setTimeout(tick, 1000 / FPS); } }; tick();
+}
+</script>
+</body>
+</html>

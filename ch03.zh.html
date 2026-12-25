@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch03.html", "en": "ch03.en.html", "zh": "ch03.zh.html", "ja": "ch03.ja.html", "uz": "ch03.uz.html", "ru": "ch03.ru.html", "vi": "ch03.vi.html"}, "cur": "zh", "auto": true, "key": "creature_math_09_octopus_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第3章 腕是如何伸展的——弯曲波 · 章鱼数学实验室</title>
+<meta name="author" content="安尚善（M-Robo 公司 CEO）">
+<meta name="description" content="章鱼伸展卷曲的腕时，会把一个弯曲处从根部推向末端。弯曲处的位置 = 速度 × 时间。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="第3章 腕如何伸展？——弯曲波">
+<meta property="og:description" content="章鱼伸展卷曲的腕时，会把一个弯曲处从根部推向末端。弯曲处的位置 = 速度 × 时间。">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_09_octopus/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "팔은 어떻게 펴질까 — 굽힘 파도", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "문어 수학 연구실"}, "teaches": ["굽힘 파도", "진행파", "자유도 줄이기"], "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch03.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="第3章 腕是如何伸展的——弯曲波 · 章鱼数学实验室">
+<meta name="dc.title" content="第3章 腕是如何伸展的——弯曲波 · 章鱼数学实验室">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="章鱼数学实验室 · creature_math_09_octopus">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch03.html"><link rel="alternate" hreflang="en" href="ch03.en.html"><link rel="alternate" hreflang="zh-CN" href="ch03.zh.html"><link rel="alternate" hreflang="ja" href="ch03.ja.html"><link rel="alternate" hreflang="uz" href="ch03.uz.html"><link rel="alternate" hreflang="ru" href="ch03.ru.html"><link rel="alternate" hreflang="vi" href="ch03.vi.html"><link rel="alternate" hreflang="x-default" href="ch03.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章节目录"><a href="index.html">首页</a><a href="ch01.html">1 节段连接</a><a href="ch02.html">2 曲率</a><a href="ch03.html" class=on>3 弯曲波</a><a href="ch04.html">4 粗细的四次方</a><a href="ch05.html">5 比例控制</a><a href="ch06.html">6 分布式控制</a><a href="ch07.html">7 放慢节拍</a><a href="practice/">最后一章 练习场</a><a href="playground.html">游乐场</a></nav>
+<div class="kicker">章鱼数学实验室 · 第3章</div>
+<h1>腕是如何伸展的——弯曲波</h1>
+<figure class="hero"><img src="img/scene_02_moa_reach.webp" alt="茉雅蹲下，把闪亮的虾饵递过去，章鱼机器人伸出一条腕。腕的根部已经伸直，中间有一条发光带标示弯曲处，尚未展开的末端在饵前卷着。" width="1200" height="675"><figcaption>茉雅蹲下，把闪亮的虾饵递过去，章鱼机器人伸出一条腕。腕的根部已经伸直，中间有一条发光带标示弯曲处，尚未展开的末端在饵前卷着。</figcaption></figure>
+
+<div class="three">
+  <h3>写给初次来访的你——本章三句话</h3>
+  <ol><li><b>做什么：</b>章鱼伸展卷起的腕时，会把一个弯曲处从根部推向末端。弯曲处的位置 = 速度 × 时间。</li><li><b>为什么重要：</b>如果要逐段决定角度，就要同时处理几百个数值。只推送一个弯曲处，需要决定的数值就减少为“速度”一个。</li><li><b>在现场：</b>展开地毯时推动卷起的一端使其滚开、消防水管展开、连续体机器人手臂的伸展动作，都用到了同样的思路。</li></ol>
+  <p class="note">不需要懂代码和公式。Python 代码在最下面的折叠框里。</p>
+  <div class="map" aria-label="整体地图"><span class="">1 节段连接</span><i>→</i><span class="">2 曲率</span><i>→</i><span class="on">3 弯曲波</span><i>→</i><span class="">4 粗细的四次方</span><i>→</i><span class="">5 比例控制</span><i>→</i><span class="">6 分布式控制</span><i>→</i><span class="">7 放慢节拍</span></div>
+</div>
+<nav class="jump" aria-label="本章快速导航"><a href="#situation">① 情境</a><a href="#why">② 为什么</a><a href="#diagram">③ 图示</a><a href="#experiment">④ 实验</a><a href="#meaning">⑤ 含义</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ 提示词</a><a href="#quiz">⑧ 提问</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 情境——今天的问题</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>茉雅，要把卷起的地毯铺在地上，您是怎么做的？</div></div><div class="say "><img src="img/cast/moa.png" alt="茉雅" width="52" height="52"><div class="b"><span class="who">茉雅</span>推着卷起的一端，它就会滚动着展开，滚过的地方就贴在地上了。</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>章鱼伸腕也是这样。1996年，学者们拍下了章鱼伸腕的过程，发现一个弯曲处正从根部跑向末端。</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 为什么用这种方法</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>为什么用这种方法</h3>
+      <p><b>问题情境</b> — 把一条腕分成 200 段来看，伸展期间每秒都要决定 200 个曲率，非常繁琐。</p>
+      <p><b>前一方法的局限</b> — 如果所有段同时稍微伸直，腕的末端会画出大圆挥来挥去，可能打到猎物或周围物体。</p>
+      <p><b>解决办法</b> — 只制造一个弯曲处，从根部推向末端。弯曲处经过之后变直，尚未到达的前方保持卷曲。弯曲处的位置 s = v × t。</p>
+      <div class="easy"><b>简单来说</b>就像铺地毯：只要知道“滚到哪里了”，整条地毯的形状就确定了。</div>
+    </div>
+    <div class="box math">
+      <h3>数学不太好的助手替你提问</h3>
+      <div class="qa"><img src="img/cast/moa.png" alt="茉雅"><div><b>茉雅</b> s = v × t 看起来像速度公式，它怎么变成腕的形状了呢？</div></div>
+      <p class="school">从学校数学来看：距离 = 速度 × 时间，以及“根据条件取值不同的函数”</p>
+      <div class="formula">弯曲处的位置 s* = v × t<br>曲率 κ(s, t) = { s &lt; s* 时为 0（已展开），s &gt; s* 时为卷曲的曲率 }  + 弯曲处的峰值</div>
+      <table class="parts"><tr><th>片段</th><th>读法与含义</th></tr><tr><td><b>s</b></td><td>腕上的位置。根部为 0，末端为 1</td></tr><tr><td><b>v</b></td><td>弯曲处推进的速度，每秒为腕长的多少倍</td></tr><tr><td><b>s*</b></td><td>当前弯曲处所在的位置</td></tr><tr><td><b>峰值</b></td><td>用钟形曲率 6 × e^(−((s − s*) ÷ 0.12)²) 表示一个弯曲处</td></tr></table>
+      <h3 style="margin-top:12px">用数字算一遍</h3>
+      <ul class="calc"><li>v = 0.5，t = 0.6 秒 → 弯曲处 s* = 0.5 × 0.6 = <b>0.30</b></li><li>此时 s = 0.1 的曲率为 0.37（几乎已展开），s = 0.3 为 <b>6.00</b>（弯曲处），s = 0.8 为 6.28（仍卷曲）</li><li>到达末端所需时间 = 长度 ÷ 速度 = 1 ÷ 0.5 = <b>2.0 秒</b></li><li>完全展开后末端位置 (1.005, 0.002) ≈ 伸直的腕 (1, 0)：正好到达饵的位置</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.png" alt="茉雅"><div><b>茉雅</b> 不用逐段决定 200 段，只决定“速度 0.5”一个值，整条腕就自己展开了呢。</div></div>
+    </div>
+  </div>
+  <p class="relax">这里可以先停一下。上面的计算会在下面的实验面板和 Python 代码里得到完全一样的数值。</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 用图形来看</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="弯曲处随时间从根部向末端移动，经过的部分依次展开的四个场景">
+<rect width="860" height="300" fill="#fff"/>
+<g font-size="13" fill="#5b6878">
+<g transform="translate(30,200)"><path d="M0 0 c20 0 40 -10 50 -30 c10 -22 -4 -44 -24 -40 c-18 4 -18 26 -4 30" fill="none" stroke="#c7a6ff" stroke-width="7" stroke-linecap="round"/><text x="-4" y="40">t = 0（卷曲）</text></g>
+<g transform="translate(230,200)"><path d="M0 0 h45 c18 0 26 -14 30 -30 c6 -24 -10 -40 -26 -34 c-14 6 -12 24 0 26" fill="none" stroke="#8a6fd1" stroke-width="7" stroke-linecap="round"/><circle cx="58" cy="-10" r="12" fill="none" stroke="#e0952f" stroke-width="3"/><text x="0" y="40">t = 0.6 秒，s* = 0.30</text></g>
+<g transform="translate(450,200)"><path d="M0 0 h100 c16 0 22 -12 24 -26 c2 -18 -12 -26 -22 -18" fill="none" stroke="#2f7fb8" stroke-width="7" stroke-linecap="round"/><circle cx="112" cy="-8" r="12" fill="none" stroke="#e0952f" stroke-width="3"/><text x="0" y="40">t = 1.4 秒，s* = 0.70</text></g>
+<g transform="translate(660,200)"><path d="M0 0 h165" fill="none" stroke="#e2577f" stroke-width="7" stroke-linecap="round"/><circle cx="168" cy="0" r="8" fill="#2e9d6a"/><text x="0" y="40">t = 2.0 秒，到达末端（饵）</text></g>
+</g>
+<text x="30" y="60" font-size="15" fill="#1b2430">橙色圆环 = 弯曲处。经过的部分变直，前方仍卷曲</text>
+<text x="30" y="86" font-size="14" fill="#e0952f">弯曲处的位置 s* = v × t  (v = 0.5)</text>
+</svg><figcaption>需要决定的只有“速度”一个值。随着弯曲处经过，腕从根部开始依次展开。</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 亲手动一动</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>按下 ▶ 后，弯曲处会从根部向末端跑去。橙色线是腕末端经过的路径。</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="算盘宝" width="52" height="52"><div class="b"><span class="who">算盘宝</span>不需要什么弯曲处。把所有段同时伸直岂不是更快！</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="果蝇" width="52" height="52"><div class="b"><span class="who">果蝇研究员</span>是吗？打开“同时伸直”，再看看橙色路径。</div></div><div class="say "><img src="img/cast/moa.png" alt="茉雅" width="52" height="52"><div class="b"><span class="who">茉雅</span>腕的末端大幅甩来甩去，去抓饵的时候会把它打飞。弯曲波的方式，末端会直接朝饵推过去。</div></div></div>
+  <div id="anim" data-hint="빠르기 v를 바꿔 보세요. 끝까지 걸리는 시간은 1 ÷ v초입니다." data-alt="팔은 어떻게 펴질까 — 굽힘 파도 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?bendSpeed=0.3">在 3D 游乐场中改变这个数值 →</a>
+  <details class="fold"><summary>15 秒短视频回看 <span class="sub">video/shorts/short_ch3.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch3.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="第3章 15 秒短视频：问题、实验画面、数字字幕三个画面"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 这些数字意味着什么</h2>
+  <div class="cols"><div><h3>用日常来比喻</h3><p>展开卷起的瑜伽垫或地毯时，只推动卷起的一端，已展开的部分会依次贴合地面。若想一次全部展开，垫子就会猛地弹起。</p></div><div><h3>在现场</h3><p>模仿蛇和章鱼的连续体机器人与柔性机器人（软体机器人），通过弯曲波方式伸展手臂来减少计算量。医疗用内窥镜机器人进入狭窄管道时，也采用“前端走过的路径由后方跟随”的方式。</p></div></div>
+  <div class="limit"><h3>这种方法的局限——这里我们简化了</h3><p>实际章鱼的弯曲处开始时加速，接近末端时减速，呈钟形速度变化，腕肌肉的硬化程度也随之变化。这里为简化，假设速度恒定。令人惊讶的是，即使把腕从身体上切下来、给它施加信号，弯曲波也会产生。这说明这一动作不是大脑而是腕内的神经产生的。</p><p class="kicker" style="margin:6px 0 0">Gutfreund, Y. et al. (1996) Organization of octopus arm movements, Journal of Neuroscience 16(22) · Sumbre, G. et al. (2001) Control of octopus arm extension by a peripheral motor program, Science 293</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 用 Python 验证同样的数值</h2>
+  <p>下面的代码照搬了本章的计算。附上了实际运行的输出和图形。</p>
+  <details class="fold"><summary>从教案的 Python 代码来看（不懂也没关系）<span class="sub">python/ch03_wave.py</span></summary><div class="in">
+    <table class="parts"><tr><th>代码一行</th><th>含义</th></tr><tr><td><code>front = v * t</code></td><td>弯曲处位置 = 速度 × 时间</td></tr><tr><td><code>np.where(s &gt; front, curl, 0.0)</code></td><td>弯曲处前方为卷曲曲率，经过之后为 0（变直）</td></tr><tr><td><code>np.cumsum(kappa(s, t)) * ds</code></td><td>像第1、2章那样累积曲率求方向</td></tr></table>
+    <pre class="code"><code># 第3章 弯曲波 — 章鱼伸腕时，把一个“弯曲处”从根部推向末端。弯曲处位置 = 速度 × 时间。
+# 运行：python ch03_wave.py  →  ch03_wave.png
+import numpy as np
+import matplotlib.pyplot as plt
+
+L, v, w, k0 = 1.0, 0.5, 0.12, 6.0              # 腕长、弯曲处速度（每秒）、弯曲处宽度、弯曲处强度
+curl = 2 * np.pi                               # 开始时卷曲（曲率 2π）
+
+def kappa(s, t):
+    front = v * t
+    rolled = np.where(s &gt; front, curl, 0.0)                      # 弯曲处经过后变直
+    bump = k0 * np.exp(-((s - front) / w) ** 2)                  # 一个弯曲处（钟形）
+    return rolled + bump
+
+def shape(t, n=200):
+    s = np.linspace(0, L, n); ds = s[1] - s[0]
+    th = np.cumsum(kappa(s, t)) * ds
+    return np.cumsum(np.cos(th)) * ds, np.cumsum(np.sin(th)) * ds
+
+print(f&quot;弯曲处位置 s = v × t，v = {v}：t = 0.6 秒 → s = {v*0.6:.2f}&quot;)
+print(f&quot;到达末端所需时间 = 长度 ÷ 速度 = {L}/{v} = {L/v:.1f} 秒&quot;)
+print(f&quot;t = 0.6 秒：s = 0.1 曲率 {kappa(np.array([0.1]), 0.6)[0]:.2f}（已展开），s = 0.3 曲率 {kappa(np.array([0.3]), 0.6)[0]:.2f}（弯曲处），s = 0.8 曲率 {kappa(np.array([0.8]), 0.6)[0]:.2f}（仍卷曲）&quot;)
+x, y = shape(L / v + 0.3)
+print(f&quot;完全展开后末端位置 ({x[-1]:.3f}, {y[-1]:.3f})&quot;)
+print(f&quot;需要调节的值：不必逐段决定 200 个角度，只决定“速度一个值”(v = {v})&quot;)
+
+fig, ax = plt.subplots(figsize=(7, 4.6), dpi=110)
+for t, c in zip((0, 0.5, 1.0, 1.5, 2.3), (&quot;#c7a6ff&quot;, &quot;#8a6fd1&quot;, &quot;#2f7fb8&quot;, &quot;#e0952f&quot;, &quot;#e2577f&quot;)):
+    x, y = shape(t); ax.plot(x, y, color=c, lw=2.5, label=f&quot;t = {t} s (bend at s = {min(v*t, 1):.2f})&quot;)
+ax.set_aspect(&quot;equal&quot;); ax.grid(alpha=.3); ax.legend(fontsize=8)
+ax.set_title(&quot;A bend travels from base to tip: the arm unrolls&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch03_wave.png&quot;)
+</code></pre>
+    <h3>运行后输出的结果</h3>
+    <div class="out">弯曲处位置 s = v × t，v = 0.5：t = 0.6 秒 → s = 0.30
+到达末端所需时间 = 长度 ÷ 速度 = 1.0/0.5 = 2.0 秒
+t = 0.6 秒：s = 0.1 曲率 0.37（已展开），s = 0.3 曲率 6.00（弯曲处），s = 0.8 曲率 6.28（仍卷曲）
+完全展开后末端位置 (1.005, 0.002)
+需要调节的值：不必逐段决定 200 个角度，只决定“速度一个值”(v = 0.5)</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_09_octopus/blob/main/python/notebooks/ch03_wave.ipynb">在 Colab 中直接运行（无需安装）→</a></p>
+  <figure class="result"><img src="img/py/ch03_wave.webp" alt="腕是如何伸展的——弯曲波 Python 运行结果图" loading="lazy"><figcaption class="kicker">python/ch03_wave.py 运行结果</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 如果想让 AI 写这段代码</h2>
+  <div class="prompt"><h3>生成代码的提示词</h3><button class="btn copy">复制提示词</button><pre>请用 Python（numpy、matplotlib）编写绘制章鱼腕“弯曲波”的代码。
+- 腕长 1，开始时以曲率 2π 卷曲。弯曲处位置 front = v × t（v = 0.5）。
+- 曲率 κ(s, t) = (若 s &gt; front 则为 2π，否则为 0) + 6 × exp(−((s − front)/0.12)²)。
+- 将腕分为 200 格，累积曲率（累加 × 格长）求方向，再累积方向求形状。
+- 输出：t = 0.6 秒时弯曲处位置、到达末端所需时间、t = 0.6 秒时 s = 0.1、0.3、0.8 的曲率、完全展开后（t = 2.3 秒）的末端位置。
+- 图：在同一张图中画出 t = 0、0.5、1.0、1.5、2.3 秒时的腕形状。图中文字用英文。</pre></div>
+  <div class="aicheck"><h3>AI 判断角——检查 AI 写的代码，先看这几处</h3><ol><li>弯曲处前后是否颠倒——若根部卷起、末端展开，说明“大于 front 的部分卷曲”这一条件反了。</li><li>是否只累积了一次曲率就直接画出方向——那样得到的是角度图，而不是腕的形状。</li><li>完全展开后末端是否在 (1, 0) 附近（1.005, 0.002）。若离得很远，说明峰值仍留在末端。</li></ol>
+  <p class="kicker" style="margin:8px 0 0">以上列表是编写此类代码时常见的错误类型。要实际验证，请将 AI 生成的代码保存为 <code>ai.py</code>，然后用 <a href="python/check_ai.py">check_ai.py</a> 与标准值比对：<code>python check_ai.py ch03 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 检验提问</h2>
+  <div class="quiz" data-right="맞아요. 시간 = 길이 ÷ 빠르기 = 1 ÷ 0.5 = 2초입니다." data-wrong="거리 = 빠르기 × 시간이니, 시간 = 거리 ÷ 빠르기예요."><b>问题 1. 弯曲处推进速度为每秒腕长的 0.5 倍，到达末端需要几秒？</b><div class="opts"><button class="opt" data-ok="0">0.5 秒</button><button class="opt" data-ok="1">2 秒</button><button class="opt" data-ok="0">5 秒</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 지나간 자리는 곡률 0, 곧게 펴집니다. 앞은 아직 말려 있어요." data-wrong="카펫을 굴려 펼 때 굴러간 뒤를 떠올려 보세요."><b>问题 2. 弯曲处经过之后，腕会怎样？</b><div class="opts"><button class="opt" data-ok="1">变直</button><button class="opt" data-ok="0">卷得更紧</button><button class="opt" data-ok="0">仍然卷着</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 실험의 주황 길처럼 끝이 크게 휘둘러져 먹이를 쳐 버릴 수 있습니다." data-wrong="실험에서 &#x27;한꺼번에 펴기&#x27;를 켜고 주황 길을 봐 보세요."><b>问题 3. 如果所有段同时伸直，腕的末端会怎样？</b><div class="opts"><button class="opt" data-ok="0">直接朝饵过去</button><button class="opt" data-ok="1">画大圆甩来甩去</button><button class="opt" data-ok="0">保持不动</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch03.html">可打印活动单（3 个问题 · 实验记录表 · AI 结果核对表 · 教师答案）→</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>我们用弯曲波伸出了腕。但观察休息中的章鱼腕，会发现只有末端卷着。为什么偏偏是末端？下一章我们来看粗细与弯曲难易程度的关系。</div></div></div>
+</section>
+
+<section class="step" id="more"><h2>深入阅读——推荐一起看的研究室解说</h2><ul><li><a href="https://adminmrobo.github.io/math_basic_for_ai_dictionary/11_calculus.html">数学图鉴第11章 微积分基础 — 极限、微分、积分</a> —— 速度×时间 = 走过的距离，把曲率累加起来就是角度</li><li><a href="https://adminmrobo.github.io/vector_calculus_lab/01_differential.html">∇ 特别篇 · ∇ 四兄弟 — 山丘、源点、漩涡、与周围的差异</a> —— 每个位置的数值随时间流动的样子</li></ul><p class="kicker">以上都是 adminmrobo.github.io 上同一研究室的其他解说。</p></section>
+
+<div class="pager"><a href="ch02.html"><small>← 上一章</small>第2章 曲率</a><a class="next" href="ch04.html"><small>下一章 →</small>第4章 粗细的四次方</a></div>
+
+<section id="kg" aria-label="知识索引">
+  <h3>知识索引</h3>
+  <dl><dt>弯曲波</dt><dd>弯曲处沿腕移动，依次伸直腕的动作</dd><dt>行波</dt><dd>形状保持不变，以恒定速度移动。位置 = 速度 × 时间</dd><dt>减少自由度</dt><dd>把数百个待定的值归并为几个（这里只有一个速度）</dd></dl>
+  <p class="kicker">所有章节的概念与关系，都可以在<a href="index.html#export">首页的资料包</a>中获取。</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch03", "nodes": [{"id": "lab:concept/curvature", "type": "Concept", "label": {"ko": "곡률", "en": "Curvature", "zh": "曲率"}, "page": "ch03", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["geom", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다."}}, {"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "ch03", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch03", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch03", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/curl", "type": "Concept", "label": {"ko": "회전", "en": "Curl"}, "page": "ch03", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "∇×F. 작은 바람개비가 가장 빨리 도는 축과 세기(빠르기의 두 배)."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch03", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/variance", "type": "Concept", "label": {"ko": "분산", "en": "variance"}, "page": "ch03", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats", "math", "econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다."}}, {"id": "lab:concept/continuity", "type": "Concept", "label": {"ko": "연속", "en": "Continuity"}, "page": "ch03", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/m11-integral", "type": "Concept", "label": {"ko": "적분", "en": "Integrals"}, "page": "ch03", "anchor": "#more", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "미분의 반대 과정. 곡선 아래 넓이를 구한다. ∫xⁿ dx = xⁿ⁺¹/(n+1) + C (n ≠ −1)."}}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch03", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "ch03", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion"}, "page": "ch03", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/continuity", "type": "Topic", "label": {"ko": "연속", "en": "Continuity"}, "page": "ch03", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/riemann-integral", "type": "Topic", "label": {"ko": "적분", "en": "Integration"}, "page": "ch03", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}], "edges": [{"s": "lab:concept/curvature", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/curl", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/variance", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/continuity", "p": "lab:broader", "o": "lab:topic/continuity", "anchor": "#meaning", "confidence": "medium"}, {"s": "lab:concept/m11-integral", "p": "lab:broader", "o": "lab:topic/riemann-integral", "anchor": "#more", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/03","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"3장 팔은 어떻게 펴질까 — 굽힘 파도 · 문어 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"문어 수학 연구실 · creature_math_09_octopus","schema:about":[{"@id":"lab:concept/curvature"},{"@id":"lab:concept/norm"},{"@id":"lab:concept/prompt"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/curl"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/curvature","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"곡률","@language":"ko"},{"@value":"Curvature","@language":"en"}],"skos:definition":[{"@value":"닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/curl","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"회전","@language":"ko"},{"@value":"Curl","@language":"en"}],"skos:definition":[{"@value":"∇×F. 작은 바람개비가 가장 빨리 도는 축과 세기(빠르기의 두 배).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/variance","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분산","@language":"ko"},{"@value":"variance","@language":"en"}],"skos:definition":[{"@value":"값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:concept/continuity","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"연속","@language":"ko"},{"@value":"Continuity","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/continuity"}],"skos:broader":[{"@id":"lab:topic/continuity"}]},{"@id":"lab:concept/m11-integral","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"적분","@language":"ko"},{"@value":"Integrals","@language":"en"}],"skos:definition":[{"@value":"미분의 반대 과정. 곡선 아래 넓이를 구한다. ∫xⁿ dx = xⁿ⁺¹/(n+1) + C (n ≠ −1).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#more","lab:broader":[{"@id":"lab:topic/riemann-integral"}],"skos:broader":[{"@id":"lab:topic/riemann-integral"}]},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/continuity","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"연속","@language":"ko"},{"@value":"Continuity","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/riemann-integral","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"적분","@language":"ko"},{"@value":"Integration","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第3章 腕是如何伸展的——弯曲波 · 章鱼数学实验室", "number": "03", "series": "章鱼数学实验室 · creature_math_09_octopus", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/curvature", "lab:concept/norm", "lab:concept/prompt", "lab:term/judgment", "lab:concept/curl"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch03.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 3장 팔은 어떻게 펴질까 — 굽힘 파도 · 문어 수학 연구실. 문어 수학 연구실 · creature_math_09_octopus, v1.1.", "title_ko": "3장 팔은 어떻게 펴질까 — 굽힘 파도 · 문어 수학 연구실", "series_ko": "문어 수학 연구실 · creature_math_09_octopus", "suggestedCitation_ko": "안상선 (2026). 3장 팔은 어떻게 펴질까 — 굽힘 파도 · 문어 수학 연구실. 문어 수학 연구실 · creature_math_09_octopus, v1.1.", "language": ["zh"], "translationOf": "ch03.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">撰文 · 安尚善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">简介</a>） · M-Robo 公司 CEO · 插图：GPT 图像 · 引擎 <a href="js/octopus-core.js">octopus-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch03.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch07.html", "en": "ch07.en.html", "zh": "ch07.zh.html", "ja": "ch07.ja.html", "uz": "ch07.uz.html", "ru": "ch07.ru.html", "vi": "ch07.vi.html"}, "cur": "en", "auto": true, "key": "creature_math_09_octopus_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 7 How to walk evenly with eight arms — Slowing the beat · Octopus Math Lab</title>
+<meta name="author" content="Ahn Sangsun (CEO, M-Robo Inc.)">
+<meta name="description" content="If each arm delays its push beat by 360 ÷ 8 = 45°, then at any moment 3 to 4 arms are pushing, so the body advances evenly.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Ch. 7 How to walk evenly on eight arms — Delayed timing">
+<meta property="og:description" content="If each arm delays its push beat by 360 ÷ 8 = 45°, then at any moment 3 to 4 arms are pushing, so the body advances evenly.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_09_octopus/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "여덟 팔로 고르게 걸으려면 — 박자 늦추기", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "문어 수학 연구실"}, "teaches": ["위상차", "걸음새", "중앙 패턴 발생기"], "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch07.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Chapter 7 How to walk evenly with eight arms — Slowing the beat · Octopus Math Lab">
+<meta name="dc.title" content="Chapter 7 How to walk evenly with eight arms — Slowing the beat · Octopus Math Lab">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Octopus Math Lab · creature_math_09_octopus">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch07.html"><link rel="alternate" hreflang="en" href="ch07.en.html"><link rel="alternate" hreflang="zh-CN" href="ch07.zh.html"><link rel="alternate" hreflang="ja" href="ch07.ja.html"><link rel="alternate" hreflang="uz" href="ch07.uz.html"><link rel="alternate" hreflang="ru" href="ch07.ru.html"><link rel="alternate" hreflang="vi" href="ch07.vi.html"><link rel="alternate" hreflang="x-default" href="ch07.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Chapter list"><a href="index.html">Home</a><a href="ch01.html">1 Linking segments</a><a href="ch02.html">2 Curvature</a><a href="ch03.html">3 Bending waves</a><a href="ch04.html">4 Fourth power of thickness</a><a href="ch05.html">5 Proportional control</a><a href="ch06.html">6 Distributed control</a><a href="ch07.html" class=on>7 Slowing the beat</a><a href="practice/">Final chapter practice</a><a href="playground.html">Playground</a></nav>
+<div class="kicker">Octopus Math Lab · Chapter 7</div>
+<h1>How to walk evenly with eight arms — Slowing the beat</h1>
+<figure class="hero"><img src="img/scene_04_eight_arms_march.webp" alt="On a white lab floor, the octopus robot walks by placing its eight arms one after another. The arm bases are linked in a loop by a string of glowing beads, AbaBot follows carrying a beat chart with circles alternately colored, a fruit fly hangs from the tip of a raised arm, and Moa points toward the food on the floor." width="1200" height="675"><figcaption>On a white lab floor, the octopus robot walks by placing its eight arms one after another. The arm bases are linked in a loop by a string of glowing beads, AbaBot follows carrying a beat chart with circles alternately colored, a fruit fly hangs from the tip of a raised arm, and Moa points toward the food on the floor.</figcaption></figure>
+
+<div class="three">
+  <h3>For first-time readers — this chapter in three lines</h3>
+  <ol><li><b>What:</b> If each arm delays its push beat by 360 ÷ 8 = 45°, then at any moment 3 to 4 arms are pushing, so the body advances evenly.</li><li><b>Why it matters:</b> When all eight arms push and rest together, the body jerks and shakes in pulses. Spacing the timing evenly keeps the total pushing force almost constant.</li><li><b>On the shop floor:</b> Multi-legged robots, rowing crews, the firing order of car engine cylinders, and multi-blade fans all use this same principle.</li></ol>
+  <p class="note">You don't need to know code or equations. The Python code is in the collapsible box at the bottom.</p>
+  <div class="map" aria-label="Overall map"><span class="">1 Joining segments</span><i>→</i><span class="">2 Curvature</span><i>→</i><span class="">3 Bending wave</span><i>→</i><span class="">4 Fourth power of thickness</span><i>→</i><span class="">5 Proportional control</span><i>→</i><span class="">6 Distributed control</span><i>→</i><span class="on">7 Phase lag</span></div>
+</div>
+<nav class="jump" aria-label="Shortcuts within this chapter"><a href="#situation">① Situation</a><a href="#why">② Why</a><a href="#diagram">③ Diagram</a><a href="#experiment">④ Experiment</a><a href="#meaning">⑤ Meaning</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Prompt</a><a href="#quiz">⑧ Quiz</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Situation — today's question</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Haru, eight people are in a rowboat. If everyone rows in the same rhythm, how does the boat move?</div></div><div class="say "><img src="img/cast/haru.png" alt="Haru" width="52" height="52"><div class="b"><span class="who">Haru</span>It shoots forward, then when everyone lifts the oars together it hesitates... and lurches along.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Exactly. Today we delay each one's timing a little, so someone is always pushing.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Why this method</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Why this method</h3>
+      <p><b>Problem</b> — Each arm repeats "push, then lift and return." While it returns, it cannot push the body.</p>
+      <p><b>Limit of the previous method</b> — If all eight arms share one rhythm, for half a beat all eight push together (total force up to 8), and for the other half no one pushes (0). The body lurches and slides.</p>
+      <p><b>Solution</b> — Delay arm i's rhythm by i × 45 degrees: force_i = sin(2π t ÷ period − i × 45°). The eight arms split one full turn (360 degrees) evenly between them.</p>
+      <div class="easy"><b>Put simply:</b> Like a round song where each singer starts a little later, someone is always singing.</div>
+    </div>
+    <div class="box math">
+      <h3>Sia, who finds equations hard, asks for you</h3>
+      <div class="qa"><img src="img/cast/haru.png" alt="Haru"><div><b>Haru</b> Why does subtracting 45 degrees from the sine make the force even?</div></div>
+      <p class="school">In school math terms: the sine function and its period, dividing a circle into equal parts, and adding vectors.</p>
+      <div class="formula">Arm i's force = sin(2π × t ÷ period − i × 45°),  i = 0 to 7<br>Total pushing force = add only the positive forces   ·   Adding all eight forces always gives 0</div>
+      <table class="parts"><tr><th>Piece</th><th>How to read it and what it means</th></tr><tr><td><b>2π t ÷ period</b></td><td>The angle the clock turns through one full turn (360 degrees) as time passes one period</td></tr><tr><td><b>i × 45°</b></td><td>The angle each arm is delayed by. 360 ÷ 8 = 45</td></tr><tr><td><b>Add only the positives</b></td><td>Pushing while sin is positive, returning while it is negative</td></tr><tr><td><b>Sum to zero</b></td><td>Connect eight arrows placed 45 degrees apart on a circle and you return to the start, so the body does not rock back and forth</td></tr></table>
+      <h3 style="margin-top:12px">Try it once with numbers</h3>
+      <ul class="calc"><li>With 45-degree delays, the total pushing force is at least <b>2.414</b> (= 1 + √2) and at most 2.613, nearly constant</li><li>At any moment, <b>3 to 4 arms</b> are pushing</li><li>All with the same rhythm (0-degree delay): total pushing force ranges from 0 to <b>8</b>, with 0 to 8 arms pushing → lurching</li><li>Time one arm pushes = half of a 2-second beat = <b>1.0 second</b></li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="Haru"><div><b>Haru</b> With three or four arms always pushing, the octopus body glides almost at a steady speed. We changed just one beat.</div></div>
+    </div>
+  </div>
+  <p class="relax">It's fine to pause here. The numbers above come out the same in the experiment panel and the Python code below.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Seeing it in a diagram</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="Left: a nearly flat graph where the total pushing force of eight arms delayed by 45 degrees stays between 2.4 and 2.6. Right: a graph where the total force of arms with the same rhythm swings between 0 and 8">
+<rect width="860" height="300" fill="#fff"/>
+<g transform="translate(40,40)">
+<rect width="360" height="190" fill="#f6f8fb"/>
+<path d="M0 128 Q22 122 45 128 T90 128 T135 128 T180 128 T225 128 T270 128 T315 128 T360 128" fill="none" stroke="#e2577f" stroke-width="4"/>
+<path d="M0 190 Q45 60 90 190 T180 190 T270 190 T360 190" fill="none" stroke="#5b6878" stroke-width="1.5" opacity=".6"/>
+<text x="0" y="214" font-size="14" fill="#1b2430">45-degree delays: total force 2.41 to 2.61, always 3 to 4 pushing</text>
+</g>
+<g transform="translate(460,40)">
+<rect width="360" height="190" fill="#f6f8fb"/>
+<path d="M0 190 Q22 0 45 0 Q67 0 90 190 L180 190 Q202 0 225 0 Q247 0 270 190 L360 190" fill="none" stroke="#e2577f" stroke-width="4"/>
+<text x="0" y="214" font-size="14" fill="#1b2430">Same rhythm: total force 0 ↔ 8, lurching</text>
+</g>
+<text x="40" y="290" font-size="13" fill="#5b6878">Red = total pushing force (vertical 0 to 8), gray = force of one arm</text>
+</svg><figcaption>When eight arms share one full turn (360 degrees) in 45-degree steps, the total pushing force becomes nearly flat.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Try it yourself</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Lower the timing delay from 45 degrees to 0. What happens to the graph on the right and the speed bar?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">AbaBot</span>If every arm pushes at once, the force is 8 times as big, so it should be fastest!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Fruit Fly" width="52" height="52"><div class="b"><span class="who">Fruit Fly</span>Oh yeah? Set the delay to 0 and look at the graph.</div></div><div class="say "><img src="img/cast/haru.png" alt="Haru" width="52" height="52"><div class="b"><span class="who">Haru</span>The force climbs to 8, then drops to 0. The average is 2.55, same as at 45 degrees, but half the time the arms are stopped.</div></div></div>
+  <div id="anim" data-hint="분홍 팔이 지금 미는 팔, 회색 팔이 되돌아가는 팔입니다. 가운데 몸 크기가 출렁이면 힘이 고르지 않다는 뜻이에요." data-alt="여덟 팔로 고르게 걸으려면 — 박자 늦추기 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?lag=0">Change this value in the 3D playground →</a>
+  <details class="fold"><summary>Watch the 15-second Short again <span class="sub">video/shorts/short_ch7.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch7.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="Chapter 7 15-second Short: a question, an experiment screen, and three numeric captions"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ What these numbers mean</h2>
+  <div class="cols"><div><h3>In everyday terms</h3><p>A four-cylinder car engine fires its cylinders in the order 1-3-4-2 to split the beats. If they all fired together, the car would shudder. When several people swing a long jump rope, they also split the beats to jump in.</p></div><div><h3>On the shop floor</h3><p>Six- and eight-legged robots delay each leg's timing so that a set number of legs always touch the ground (central pattern generator, CPG). Propeller blade counts on ships, engine firing order, and taking turns running multiple pumps all rest on the same idea.</p></div></div>
+  <div class="limit"><h3>Limits of this method — we kept it simple here</h3><p>Real octopuses do not walk to a fixed beat like this. A 2015 study found that when crawling, octopuses picked whichever arms suited the moment, stretching and contracting them to push, with no set order or rhythm. The 45-degree rule in this chapter is a method used when designing multi-legged robots, and we put it into the octopus bot.</p><p class="kicker" style="margin:6px 0 0">Levy, G. et al. (2015) Arm coordination in octopus crawling involves unique motor control strategies, Current Biology 25(9) · Ijspeert, A. J. (2008) Central pattern generators for locomotion control in animals and robots, Neural Networks 21(4)</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Checking the same values in Python</h2>
+  <p>The code below copies this chapter's calculation as is. The output and the figure it actually produced are included.</p>
+  <details class="fold"><summary>Viewed as the Python code in the lesson (you don't need to understand it) <span class="sub">python/ch07_phase.py</span></summary><div class="in">
+    <table class="parts"><tr><th>One line of code</th><th>Meaning</th></tr><tr><td><code>np.sin(2 * np.pi * t / T - ph)</code></td><td>Compute the force with a rhythm delayed per arm</td></tr><tr><td><code>np.clip(F, 0, None).sum(1)</code></td><td>Add only the positive forces (arms pushing)</td></tr><tr><td><code>(F &gt; 1e-9).sum(1)</code></td><td>Number of arms pushing right now</td></tr></table>
+    <pre class="code"><code># Chapter 7: eight arms' rhythms — delay each arm's beat by 360 ÷ 8 = 45 degrees, and the number of pushing arms and the total force stay even.
+# Run: python ch07_phase.py  →  ch07_phase.png
+import numpy as np
+import matplotlib.pyplot as plt
+
+N, T = 8, 2.0                                     # 8 arms, one beat = 2 seconds
+def forces(t, lag_deg):
+    ph = np.radians(lag_deg) * np.arange(N)
+    return np.sin(2 * np.pi * t / T - ph)
+
+t = np.linspace(0, 4, 801)
+for lag in (45, 0):
+    F = np.array([forces(x, lag) for x in t])
+    push = np.clip(F, 0, None).sum(1)             # add only pushing (positive) forces
+    count = (F &gt; 1e-9).sum(1)
+    print(f&quot;delay {lag} deg: total push min {push.min():.3f}, max {push.max():.3f}, arms pushing {count.min()}~{count.max()}&quot;)
+print(f&quot;360 ÷ 8 = {360/N:.0f} deg, max swing (sum of all arm forces) {np.abs(np.array([forces(x,45) for x in t]).sum(1)).max():.6f}&quot;)
+print(f&quot;time one arm pushes during one beat = {T/2:.1f} s (half a beat)&quot;)
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4), dpi=110)
+for ax, lag in ((a1, 45), (a2, 0)):
+    F = np.array([forces(x, lag) for x in t])
+    ax.plot(t, np.clip(F, 0, None).sum(1), color=&quot;#e2577f&quot;, lw=2.5, label=&quot;total push&quot;)
+    ax.plot(t, F[:, 0], color=&quot;#5b6878&quot;, lw=1, label=&quot;arm 1&quot;)
+    ax.set_ylim(-1.2, 8.5); ax.set_xlabel(&quot;time (s)&quot;); ax.legend(fontsize=8)
+a1.set_title(&quot;45 deg apart: push stays smooth&quot;); a2.set_title(&quot;All together: push, stop, push&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch07_phase.png&quot;)
+</code></pre>
+    <h3>Output when you run it</h3>
+    <div class="out">Delay 45 deg: total push min 2.414, max 2.613, arms pushing 3~4
+Delay 0 deg: total push min 0.000, max 8.000, arms pushing 0~8
+360 ÷ 8 = 45 deg, max swing (sum of all arm forces) 0.000000
+Time one arm pushes during one beat = 1.0 s (half a beat)</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_09_octopus/blob/main/python/notebooks/ch07_phase.ipynb">Run it right away in Colab (no installation) →</a></p>
+  <figure class="result"><img src="img/py/ch07_phase.webp" alt="Walking evenly with eight arms — graph output from running the phase-lag Python code" loading="lazy"><figcaption class="kicker">Output from running python/ch07_phase.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ Having AI write this code</h2>
+  <div class="prompt"><h3>Prompt for generating the code</h3><button class="btn copy">Copy prompt</button><pre>Write Python code (numpy, matplotlib) that computes the 'phase lag' of an eight-armed octopus bot.
+- Eight arms, one beat is 2 seconds. Arm i's force = sin(2π t / 2 − i × lag), with the lag converted to radians.
+- Divide t = 0 to 4 seconds into 801 steps. For lags of 45 and 0 degrees, print the minimum and maximum of 'the sum of only the positive forces' (to three decimals) and the range of the number of arms pushing.
+- Print 360 ÷ 8, and the maximum absolute value of the sum of all eight forces at 45 degrees (to six decimals).
+- Print the time one arm pushes during one beat.
+- Graph: side by side, the total pushing force for both cases and the force of arm 1. Write the graph labels in English.</pre></div>
+  <div class="aicheck"><h3>AI judgment corner — check these first in AI-written code</h3><ol><li>Whether you add the negative forces too, so the 'total pushing force' always comes out 0. Only adding the positive forces gives 2.414 to 2.613.</li><li>Whether you put the lag 45 directly inside sin without converting it to radians. If the minimum and maximum scatter oddly, suspect this.</li><li>Numbering the arms 1 to 8 gives the same result when all arms are shifted 45 degrees, but check that you did not miscount the number of arms as 7 (360 ÷ 7).</li></ol>
+  <p class="kicker" style="margin:8px 0 0">The list above shows common mistakes when writing this kind of code. To actually check, save the AI-written code as <code>ai.py</code> and compare it against the reference values with <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch07 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Check questions</h2>
+  <div class="quiz" data-right="맞아요. 360 ÷ 8 = 45도씩 늦추면 늘 3~4개가 밉니다." data-wrong="한 바퀴 360도를 팔 8개에 똑같이 나눠 보세요."><b>Question 1. To split one full turn (360 degrees) evenly among eight arms, by how many degrees should each arm be delayed?</b><div class="opts"><button class="opt" data-ok="0">8 degrees</button><button class="opt" data-ok="1">45 degrees</button><button class="opt" data-ok="0">90°</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 반 박자는 모두 밀고(8), 반 박자는 아무도 밀지 않습니다(0)." data-wrong="모든 팔이 동시에 밀고 동시에 쉬면 어떻게 될까요?"><b>Question 2. If all eight arms move on the same rhythm, what is the total pushing force?</b><div class="opts"><button class="opt" data-ok="0">Around 2.5 all the time</button><button class="opt" data-ok="1">Swings between 0 and 8</button><button class="opt" data-ok="0">Always 8</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 원 위에 45도 간격의 화살표 8개는 더하면 제자리라, 몸이 앞뒤로 흔들리지 않습니다." data-wrong="45도 간격 화살표 8개를 꼬리에 머리를 이어 보세요."><b>Question 3. Adding up the forces of eight arms delayed by 45 degrees each (including negatives), what do you get?</b><div class="opts"><button class="opt" data-ok="1">Always 0</button><button class="opt" data-ok="0">Always 8</button><button class="opt" data-ok="0">Always 2.414</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch07.html">Printable worksheet (3 questions · experiment record sheet · AI result check sheet · teacher answers) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>We have gone through all seven chapters. Joining segments gave us the arm tip, curvature showed how much it bends, the bending wave showed how it extends, the fourth power of thickness showed why the tip curls, proportional control aimed it, distributed control let eight arms agree, and phase lag gave us an even gait. Now solve the problems yourself in the practice notebook.</div></div></div>
+</section>
+
+<section class="step" id="more"><h2>Go deeper — related lab commentaries worth reading together</h2><ul><li><a href="https://adminmrobo.github.io/neural_network_atlas/">Neural network structure atlas · Fruit fly robot battle</a> — Nerves spread throughout the body and the division of roles in the central brain</li><li><a href="https://adminmrobo.github.io/AI_Model_Review_Fruit_fly_special/">Deep learning A to Z · Fruit fly special</a> — How a tiny brain creates rhythm</li><li><a href="https://adminmrobo.github.io/haru_3d_reinforcement_learning_01_lab/">Haru's Lab EP.10: A drop of honey instead of the right answer — five scenes of reinforcement learning</a> — Another path that refines a gait by rewards</li></ul><p class="kicker">Other commentaries from the same lab, on adminmrobo.github.io.</p></section>
+
+<div class="pager"><a href="ch06.html"><small>← Previous</small>Chapter 6: Distributed control</a><a class="next" href="practice/"><small>Final chapter →</small>Practice workshop</a></div>
+
+<section id="kg" aria-label="Knowledge index">
+  <h3>Knowledge index</h3>
+  <dl><dt>Phase difference</dt><dd>How much things moving on the same rhythm lag behind one another (angle)</dd><dt>Gait</dt><dd>The order and rhythm in which multiple legs (arms) move</dd><dt>Central pattern generator</dt><dd>A neural circuit that produces a rhythm signal by itself and sets the order of the legs (in robots, a program)</dd></dl>
+  <p class="kicker">Every chapter's concepts and relationships can be downloaded from the <a href="index.html#export">bundle on the home page</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch07", "nodes": [{"id": "lab:method/s09-01", "type": "Method", "label": {"ko": "SUM", "en": "SUM"}, "page": "ch07", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "crime", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "범위의 숫자를 더하거나 평균을 구해요."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch07", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/variance", "type": "Concept", "label": {"ko": "분산", "en": "variance"}, "page": "ch07", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "math", "econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다."}}, {"id": "lab:concept/model-as-engine", "type": "Concept", "label": {"ko": "엔진 (모델)", "en": "Model as engine"}, "page": "ch07", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch07", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/curvature", "type": "Concept", "label": {"ko": "곡률", "en": "Curvature"}, "page": "ch07", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["geom", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch07", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/radian", "type": "Concept", "label": {"ko": "라디안", "en": "Radian"}, "page": "ch07", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "호의 길이로 잰 각도."}}, {"id": "lab:topic/spreadsheets-automation", "type": "Topic", "label": {"ko": "스프레드시트 자동화", "en": "Spreadsheet automation"}, "page": "ch07", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/distance-angle", "type": "Topic", "label": {"ko": "거리와 각", "en": "Distance and angle"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}], "edges": [{"s": "lab:method/s09-01", "p": "lab:broader", "o": "lab:topic/spreadsheets-automation", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/variance", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/model-as-engine", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#meaning", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/curvature", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/radian", "p": "lab:broader", "o": "lab:topic/distance-angle", "anchor": "#prompt", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/07","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"7장 여덟 팔로 고르게 걸으려면 — 박자 늦추기 · 문어 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"문어 수학 연구실 · creature_math_09_octopus","schema:about":[{"@id":"lab:method/s09-01"},{"@id":"lab:concept/prompt"},{"@id":"lab:concept/variance"},{"@id":"lab:concept/model-as-engine"},{"@id":"lab:term/judgment"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:method/s09-01","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SUM","@language":"ko"},{"@value":"SUM","@language":"en"}],"skos:definition":[{"@value":"범위의 숫자를 더하거나 평균을 구해요.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/spreadsheets-automation"}],"skos:broader":[{"@id":"lab:topic/spreadsheets-automation"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/variance","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분산","@language":"ko"},{"@value":"variance","@language":"en"}],"skos:definition":[{"@value":"값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:concept/model-as-engine","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"엔진 (모델)","@language":"ko"},{"@value":"Model as engine","@language":"en"}],"skos:definition":[{"@value":"판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/curvature","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"곡률","@language":"ko"},{"@value":"Curvature","@language":"en"}],"skos:definition":[{"@value":"닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/radian","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"라디안","@language":"ko"},{"@value":"Radian","@language":"en"}],"skos:definition":[{"@value":"호의 길이로 잰 각도.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/distance-angle"}],"skos:broader":[{"@id":"lab:topic/distance-angle"}]},{"@id":"lab:topic/spreadsheets-automation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"스프레드시트 자동화","@language":"ko"},{"@value":"Spreadsheet automation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/distance-angle","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"거리와 각","@language":"ko"},{"@value":"Distance and angle","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Chapter 7 How to walk evenly with eight arms — Slowing the beat · Octopus Math Lab", "number": "07", "series": "Octopus Math Lab · creature_math_09_octopus", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/s09-01", "lab:concept/prompt", "lab:concept/variance", "lab:concept/model-as-engine", "lab:term/judgment"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch07.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 7장 여덟 팔로 고르게 걸으려면 — 박자 늦추기 · 문어 수학 연구실. 문어 수학 연구실 · creature_math_09_octopus, v1.1.", "title_ko": "7장 여덟 팔로 고르게 걸으려면 — 박자 늦추기 · 문어 수학 연구실", "series_ko": "문어 수학 연구실 · creature_math_09_octopus", "suggestedCitation_ko": "안상선 (2026). 7장 여덟 팔로 고르게 걸으려면 — 박자 늦추기 · 문어 수학 연구실. 문어 수학 연구실 · creature_math_09_octopus, v1.1.", "language": ["en"], "translationOf": "ch07.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Text · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">About</a>) · CEO, M-Robo Inc. · Illustrations: GPT Image · Engine <a href="js/octopus-core.js">octopus-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch07.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch01.html", "en": "ch01.en.html", "zh": "ch01.zh.html", "ja": "ch01.ja.html", "uz": "ch01.uz.html", "ru": "ch01.ru.html", "vi": "ch01.vi.html"}, "cur": "ja", "auto": true, "key": "creature_math_09_octopus_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第1章 腕の先はどこにあるのか — 区切りをつなぐ · タコ数学研究室</title>
+<meta name="author" content="アン・サンソン（株式会社M-Robo 代表）">
+<meta name="description" content="骨のないタコの腕を短い区切りに分け、曲げた角度を順に足していきながら腕の先の位置を求めます。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="1枚目 腕の先はどこにある？ — 節つなぎ">
+<meta property="og:description" content="骨のないタコの腕を短い区切りに分け、曲げた角度を順に足していきながら腕の先の位置を求めます。">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_09_octopus/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "팔 끝은 어디에 있을까 — 마디 잇기", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "문어 수학 연구실"}, "teaches": ["정기구학", "누적 각도", "삼각비"], "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch01.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="第1章 腕の先はどこにあるのか — 区切りをつなぐ · タコ数学研究室">
+<meta name="dc.title" content="第1章 腕の先はどこにあるのか — 区切りをつなぐ · タコ数学研究室">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="タコ数学研究室 · creature_math_09_octopus">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch01.html"><link rel="alternate" hreflang="en" href="ch01.en.html"><link rel="alternate" hreflang="zh-CN" href="ch01.zh.html"><link rel="alternate" hreflang="ja" href="ch01.ja.html"><link rel="alternate" hreflang="uz" href="ch01.uz.html"><link rel="alternate" hreflang="ru" href="ch01.ru.html"><link rel="alternate" hreflang="vi" href="ch01.vi.html"><link rel="alternate" hreflang="x-default" href="ch01.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章のリスト"><a href="index.html">トップ</a><a href="ch01.html" class=on>1 区切りをつなぐ</a><a href="ch02.html">2 曲率</a><a href="ch03.html">3 曲がりの波</a><a href="ch04.html">4 太さの4乗</a><a href="ch05.html">5 比例制御</a><a href="ch06.html">6 分散制御</a><a href="ch07.html">7 拍子をゆるめる</a><a href="practice/">最後の章 練習帳</a><a href="playground.html">プレイグラウンド</a></nav>
+<div class="kicker">タコ数学研究室 · 第1章</div>
+<h1>腕の先はどこにあるのか — 区切りをつなぐ</h1>
+<figure class="hero"><img src="img/scene_01_sia_segments.webp" alt="シアがひざまずいて、タコ型ボットの腕の一本に巻き尺を当てて測っている。腕には区切りごとに小さな丸い計器がついている。腕は根元から先へ行くほど少しずつ強く曲がり、上へ丸い弧を描いている。" width="1200" height="675"><figcaption>シアがひざまずいて、タコ型ボットの腕の一本に巻き尺を当てて測っている。腕には区切りごとに小さな丸い計器がついている。腕は根元から先へ行くほど少しずつ強く曲がり、上へ丸い弧を描いている。</figcaption></figure>
+
+<div class="three">
+  <h3>はじめての方へ — この章を3行で</h3>
+  <ol><li><b>何を:</b> 骨のないタコの腕を短い区切りに分け、曲げた角度を順に足していきながら腕の先の位置を求めます。</li><li><b>なぜ大事か:</b> 腕の先がどこにあるかわからないと、獲物はつかめません。区切りごとに「前の区切りの向き＋自分の角度」だけ覚えれば、どれほど曲がりくねった腕でも計算できます。</li><li><b>現場では:</b> ロボットアーム、アニメのキャラクターのしっぽや髪、掘削機のアーム、タートルグラフィックスが同じ計算を使っています。</li></ol>
+  <p class="note">コードや数式を知らなくても大丈夫です。Pythonコードは一番下の折りたたみにあります。</p>
+  <div class="map" aria-label="全体マップ"><span class="on">1 区切りをつなぐ</span><i>→</i><span class="">2 曲率</span><i>→</i><span class="">3 曲がりの波</span><i>→</i><span class="">4 太さの4乗</span><i>→</i><span class="">5 比例制御</span><i>→</i><span class="">6 分散制御</span><i>→</i><span class="">7 拍子をゆるめる</span></div>
+</div>
+<nav class="jump" aria-label="この章の中のショートカット"><a href="#situation">① 状況</a><a href="#why">② なぜ</a><a href="#diagram">③ 図</a><a href="#experiment">④ 実験</a><a href="#meaning">⑤ 意味</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ プロンプト</a><a href="#quiz">⑧ 確認</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 状況 — 今日の問い</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>シアさん、タコの腕には骨も関節もありません。それでも腕の先がどこにあるかは、どうやって分かるのでしょうか？</div></div><div class="say "><img src="img/cast/sia.png" alt="シア" width="52" height="52"><div class="b"><span class="who">シア</span>腕が曲がっているので、定規で一度に測ることはできませんね。少しずつ分けて測ればいいのでしょうか？</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>そうです。今日は腕を短い棒10本とみなして、棒ごとに少しずつ曲げながらつないでいきます。</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② なぜこの方法を使うのか</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>なぜこの方法を使うのか</h3>
+      <p><b>問題の状況</b> — タコの腕はどこでも曲がります。腕の先の位置を一度に求める公式はありません。</p>
+      <p><b>従来の方法の限界</b> — 区切りごとに「床から何度傾いたか」を別々に決めると、一つの区切りを変えたとき残りがすべてずれてしまいます。各区切りの傾きは前の区切りに依存しているからです。</p>
+      <p><b>解決策</b> — 区切りごとに「前の区切りから何度余計に曲げたか」だけを決め、根元から角度を順に足していきます。その向きに区切りの長さだけ進むと、次のつなぎ目が出てきます。</p>
+      <div class="easy"><b>かんたんに言うと</b>「10歩進んで、右に9度回る」を10回くり返すと、どこに立っているでしょうか？ 回る角度は積み重なっていきます。</div>
+    </div>
+    <div class="box math">
+      <h3>数式が苦手な助手が代わりに質問します</h3>
+      <div class="qa"><img src="img/cast/sia.png" alt="シア"><div><b>シア</b> cosとsinが出てきました。角度はなぜ足すのですか？ cosとsinは何に使うのですか？</div></div>
+      <p class="school">学校の数学で見ると: 三角比（cos, sin）、座標、たくさんの足し算（Σ）</p>
+      <div class="formula">k番目の区切りの向き  θₖ = θₖ₋₁ + 曲げた角度<br>次のつなぎ目 = いまのつなぎ目 + 区切りの長さ × (cos θₖ, sin θₖ)</div>
+      <table class="parts"><tr><th>部品</th><th>読み方と意味</th></tr><tr><td><b>θₖ（シータ k）</b></td><td>k番目の区切りが指す向き。前の区切りの向きに、今回曲げた分を足したもの</td></tr><tr><td><b>cos θ, sin θ</b></td><td>長さ1の棒が θ の向きを向いているとき、横に進む分と縦に進む分</td></tr><tr><td><b>区切りの長さ</b></td><td>腕の長さ ÷ 区切りの数。ここでは 1 ÷ 10 = 0.1</td></tr></table>
+      <h3 style="margin-top:12px">数字で一度やってみる</h3>
+      <ul class="calc"><li>最初の区切り: 向き 9度 → 0.1 × (cos 9°, sin 9°) = <b>(0.0988, 0.0156)</b></li><li>2番目の区切り: 向き 9 + 9 = 18度 → つなぎ目 <b>(0.1939, 0.0465)</b></li><li>10番目の区切り: 向き 9 × 10 = 90度 → 腕の先 <b>(0.585, 0.685)</b>、先は上を向く</li><li>（実験）角度を足さず、区切りごとに9度のままにすると先は (0.988, 0.156) → 曲がらず、傾いた棒になる</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.png" alt="シア"><div><b>シア</b> 角度を積み重ねていくと、区切り一つひとつは少ししか曲がっていなくても、腕全体では90度も曲がるんですね。</div></div>
+    </div>
+  </div>
+  <p class="relax">ここで一度止まっても大丈夫です。上の計算は、下の実験パネルとPythonコードで同じ値として再び出てきます。</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 図で見る</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="左は区切り10個が9度ずつ曲がりながらつながり、上へ曲がる腕。右は角度を足さないので、9度傾いた真っすぐな棒になる">
+<rect width="860" height="300" fill="#fff"/>
+<line x1="60" y1="260" x2="360" y2="260" stroke="#c9d3dd" stroke-dasharray="4 5"/>
+<polyline points="60,260 89.6,255.3 118.2,246.1 145.0,232.4 169.0,214.8 190.0,193.8 207.6,169.8 221.2,143.0 230.4,114.5 235.1,84.8 235.1,54.8" fill="none" stroke="#e2577f" stroke-width="7" stroke-linecap="round"/>
+<g fill="#1b2430"><circle cx="60" cy="260" r="4"/><circle cx="89.6" cy="255.3" r="4"/><circle cx="118.2" cy="246.1" r="4"/><circle cx="145" cy="232.4" r="4"/><circle cx="169" cy="214.8" r="4"/><circle cx="190" cy="193.8" r="4"/><circle cx="207.6" cy="169.8" r="4"/><circle cx="221.2" cy="143" r="4"/><circle cx="230.4" cy="114.5" r="4"/><circle cx="235.1" cy="84.8" r="4"/><circle cx="235.1" cy="54.8" r="6" fill="#e0952f"/></g>
+<text x="96" y="276" font-size="13" fill="#5b6878">9°</text><text x="150" y="252" font-size="13" fill="#5b6878">9+9+9 = 27°</text>
+<text x="246" y="58" font-size="14" fill="#e0952f">先 (0.585, 0.685), 90°</text>
+<text x="40" y="294" font-size="14" fill="#5b6878">角度を足していくと: 区切りごとに少しずつ、腕全体は丸く</text>
+<line x1="520" y1="260" x2="820" y2="260" stroke="#c9d3dd" stroke-dasharray="4 5"/>
+<line x1="520" y1="260" x2="816.4" y2="213.2" stroke="#5b6878" stroke-width="7" stroke-linecap="round"/>
+<circle cx="816.4" cy="213.2" r="6" fill="#e0952f"/><text x="700" y="200" font-size="14" fill="#5b6878">先 (0.988, 0.156)</text>
+<text x="500" y="294" font-size="14" fill="#5b6878">区切りごとに同じ9°のままだと: 曲がらず、傾いた棒</text>
+</svg><figcaption>向きは「積み重なる値」です。区切りごとに曲げた角度を根元から足していくことで、腕は曲がります。</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 自分で動かしてみる</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>区切りごとに曲げる角度を変えてみてください。9度なら、腕の先は上を向きます。</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="アバボット" width="52" height="52"><div class="b"><span class="who">アバボット</span>区切りごとに9度ずつ傾ければいいんですよね？ 計算は終わりです！</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="ショウジョウバエ" width="52" height="52"><div class="b"><span class="who">ショウジョウバエ</span>本当に？ 「角度を足さない」をオンにしてみて。</div></div><div class="say "><img src="img/cast/sia.png" alt="シア" width="52" height="52"><div class="b"><span class="who">シア</span>腕がまったく曲がらず、傾いた棒になりました。9度は「床から」ではなく「前の区切りから」曲げた角度だったんですね。</div></div></div>
+  <div id="anim" data-hint="흰 점이 마디 이음매입니다. ▶를 누르면 마디가 하나씩 붙습니다." data-alt="팔 끝은 어디에 있을까 — 마디 잇기 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?segs=6">3Dプレイグラウンドでこの値を変えてみる →</a>
+  <details class="fold"><summary>15秒ショートで見直す <span class="sub">video/shorts/short_ch1.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch1.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="第1章の15秒ショート: 問い、実験画面、数字字幕の3つ"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ この数字が意味すること</h2>
+  <div class="cols"><div><h3>日常でいえば</h3><p>目を閉じて「10歩進んで、少し右に回る」をくり返すと、大きな円を描きながら歩くことになります。回る角度が一回ごとに積み重なるからです。</p></div><div><h3>現場では</h3><p>産業用ロボットのアームは、関節の角度を根元から順に足して手先の位置を計算します（順運動学）。ゲームのキャラクターのしっぽ、ロープ、髪も、短い区切りをつないで同じ方法で動かしています。</p></div></div>
+  <div class="limit"><h3>この方法の限界 — ここでは単純化しました</h3><p>本物のタコの腕には決まった区切りがなく、どこでも伸びたり縮んだりねじれたりします。ここでは長さの等しい区切りが一平面の中だけで曲がると単純化しました。区切りの数が少ないと実際の曲線との差が出ます（区切り10個のとき、先の位置が0.07ずれる）。その差をなくす「曲率」を第2章で見ます。</p><p class="kicker" style="margin:6px 0 0">タコの腕の、区切りのない動き: Yekutieli, Y. et al. (2005) Dynamic model of the octopus arm I, Journal of Neurophysiology 94(2)</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Pythonで同じ値を確かめる</h2>
+  <p>下のコードは、この章の計算をそのまま写したものです。実際に実行した出力と図をあわせて載せています。</p>
+  <details class="fold"><summary>教材のPythonコードで見ると（知らなくても大丈夫です） <span class="sub">python/ch01_segments.py</span></summary><div class="in">
+    <table class="parts"><tr><th>コードの1行</th><th>意味</th></tr><tr><td><code>th += np.radians(bend_deg)</code></td><td>前の区切りの向きに、今回曲げた角度を足す（度からラジアンに変換して）</td></tr><tr><td><code>x.append(x[-1] + ds * np.cos(th))</code></td><td>いまのつなぎ目から、区切りの長さ分だけ θ の向きへ進む（横）</td></tr><tr><td><code>accumulate=False</code></td><td>実数の再現: 角度を積み重ねず、区切りごとに同じ向きにする</td></tr></table>
+    <pre class="code"><code># 第1章 区切りをつなぐ — 腕を短い区切りに分け、角度を順に「足しながら」区切りをつなぎ、先の位置を求める。
+# 実行: python ch01_segments.py  →  ch01_segments.png
+import numpy as np
+import matplotlib.pyplot as plt
+
+def arm(n=10, L=1.0, bend_deg=9.0, accumulate=True):
+    ds = L / n
+    x, y, th = [0.0], [0.0], 0.0
+    for k in range(n):
+        if accumulate:
+            th += np.radians(bend_deg)          # 前の区切りの向き + この区切りで曲げた分
+        else:
+            th = np.radians(bend_deg)           # (実数) 区切りごとに同じ向き
+        x.append(x[-1] + ds * np.cos(th)); y.append(y[-1] + ds * np.sin(th))
+    return np.array(x), np.array(y), np.degrees(th)
+
+for b in (0, 9):
+    x, y, th = arm(bend_deg=b)
+    print(f&quot;区切り10個、区切りごとに{b}度: 先の向き {th:.0f}度、先の位置 ({x[-1]:.3f}, {y[-1]:.3f})&quot;)
+x, y, _ = arm(bend_deg=9)
+print(f&quot;最初の区切りの先 ({x[1]:.4f}, {y[1]:.4f})、2番目の区切りの先 ({x[2]:.4f}, {y[2]:.4f})&quot;)
+xw, yw, thw = arm(bend_deg=9, accumulate=False)
+print(f&quot;(実数) 角度を足さないと: 先の位置 ({xw[-1]:.3f}, {yw[-1]:.3f}) — 曲がらず、9度傾いた棒&quot;)
+x20, y20, _ = arm(n=20, bend_deg=4.5)
+print(f&quot;区切り20個、区切りごとに4.5度: 先の位置 ({x20[-1]:.3f}, {y20[-1]:.3f})&quot;)
+
+fig, ax = plt.subplots(figsize=(6, 5), dpi=110)
+for (xx, yy), c, lab in (((x, y), &quot;#e2577f&quot;, &quot;add angles (correct)&quot;), ((xw, yw), &quot;#5b6878&quot;, &quot;same angle each (mistake)&quot;), ((x20, y20), &quot;#2f7fb8&quot;, &quot;20 segments x 4.5 deg&quot;)):
+    ax.plot(xx, yy, &quot;-o&quot;, color=c, ms=3, label=lab)
+ax.set_aspect(&quot;equal&quot;); ax.grid(alpha=.3); ax.legend(fontsize=8)
+ax.set_title(&quot;Octopus arm as chained segments (10 x 9 deg = 90 deg)&quot;)
+ax.set_xlabel(&quot;x&quot;); ax.set_ylabel(&quot;y&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch01_segments.png&quot;)
+</code></pre>
+    <h3>実行すると出る出力</h3>
+    <div class="out">区切り10個、区切りごとに0度: 先の向き 0度、先の位置 (1.000, 0.000)
+区切り10個、区切りごとに9度: 先の向き 90度、先の位置 (0.585, 0.685)
+最初の区切りの先 (0.0988, 0.0156)、2番目の区切りの先 (0.1939, 0.0465)
+(実数) 角度を足さないと: 先の位置 (0.988, 0.156) — 曲がらず、9度傾いた棒
+区切り20個、区切りごとに4.5度: 先の位置 (0.611, 0.661)</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_09_octopus/blob/main/python/notebooks/ch01_segments.ipynb">Colabですぐ実行する（インストール不要） →</a></p>
+  <figure class="result"><img src="img/py/ch01_segments.webp" alt="腕の先はどこにあるのか — 区切りをつなぐ Python実行結果のグラフ" loading="lazy"><figcaption class="kicker">python/ch01_segments.py 実行結果</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ このコードをAIに作らせるには</h2>
+  <div class="prompt"><h3>コードを作るプロンプト</h3><button class="btn copy">プロンプトをコピー</button><pre>Python（numpy, matplotlib）で、タコの腕を「区切りをつなぐ」方法で描くコードを書いてください。
+- 腕の長さ1を区切りn個に分ける。区切りごとに、前の区切りより bend_deg 度余計に曲げる（角度を積み重ねる）。
+- 次のつなぎ目 = いまのつなぎ目 + 区切りの長さ × (cos θ, sin θ)。角度はラジアンに変換して使う。
+- 区切り10個で、区切りごとに0度と9度のとき、先の向き（度）と先の位置を小数第3位まで出力する。
+- 9度のとき、最初の区切りの先と2番目の区切りの先を小数第4位まで出力する。
+- 比較: 角度を積み重ねず、区切りごとに9度とした場合の先の位置を出力する。
+- 区切り20個、区切りごとに4.5度のときの先の位置を出力する。
+- 図: 3つのケースを1つの図に点と線で描く。グラフの文字は英語で。</pre></div>
+  <div class="aicheck"><h3>AI判断コーナー — AIが出したコードでまずここを確認してください</h3><ol><li>角度を積み重ねているか — 9度のとき先が (0.585, 0.685) ではなく (0.988, 0.156) になるなら、区切りごとに同じ向きを使っています。</li><li>度をラジアンに変換せず np.cos(9) のように入れていないか — 先の位置が変な負の値になるなら疑ってください。</li><li>区切りの長さを 1 ÷ n ではなく 1 にして、腕がn倍長くなっていないか確認してください。</li></ol>
+  <p class="kicker" style="margin:8px 0 0">上の一覧は、こうしたコードを作るときによくある間違いの種類です。実際に確かめるには、AIが作ったコードを <code>ai.py</code> として保存し、<a href="python/check_ai.py">check_ai.py</a> で基準値と照合してください: <code>python check_ai.py ch01 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 確認クイズ</h2>
+  <div class="quiz" data-right="맞아요. 각도는 쌓이므로 9 × 10 = 90도, 팔 끝이 위를 봅니다." data-wrong="각 마디는 앞 마디에서 9도 &#x27;더&#x27; 꺾어요. 열 번 쌓으면 몇 도일까요?"><b>質問1. 区切り10個が区切りごとに9度ずつ曲がると、腕の先は根元から何度回っているでしょうか？</b><div class="opts"><button class="opt" data-ok="0">9度</button><button class="opt" data-ok="1">90度</button><button class="opt" data-ok="0">10度</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 모든 마디가 같은 방향이라 휘지 않습니다. 끝은 (0.988, 0.156)이에요." data-wrong="마디가 모두 같은 방향을 가리키면 곧은 선이 돼요."><b>質問2. 区切りごとに同じ9度のままにする（角度を足さない）腕は、どんな形になるでしょうか？</b><div class="opts"><button class="opt" data-ok="0">丸く曲がる</button><button class="opt" data-ok="1">9度傾いた真っすぐな棒になる</button><button class="opt" data-ok="0">一周巻く</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 둘 다 90도 돌지만 끝은 (0.611, 0.661)과 (0.585, 0.685)로 조금 다릅니다. 2장에서 이 차이를 봅니다." data-wrong="4.5 × 20과 9 × 10을 비교해 보세요. 위치는 마디 수에 따라 조금 달라요."><b>質問3. 区切り20個が4.5度ずつ曲がる腕は、区切り10個が9度ずつ曲がる腕と比べるとどうなるでしょうか？</b><div class="opts"><button class="opt" data-ok="1">先の向きは同じで、位置は少し違う</button><button class="opt" data-ok="0">まったく同じ</button><button class="opt" data-ok="0">先の向きが半分になる</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch01.html">印刷用ワークシート（質問3問・実験記録表・AI結果確認表・教師用の答え） →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>区切りをつなげば、腕の先を求めることができます。ただし、区切りをいくつに分けるかによって答えが少しずつ変わりました。次の章では、区切りの数に左右されない「曲がり具合」、曲率を見ます。</div></div></div>
+</section>
+
+<section class="step" id="more"><h2>さらに深く — 一緒に読むと良い研究室の解説</h2><ul><li><a href="https://adminmrobo.github.io/nabla_field_lab/">同じ∇、別の現場 — ロボットアームが届く場所</a> — 区切りの角度を変えると、腕の先がどこへ行くか</li><li><a href="https://adminmrobo.github.io/hello_space_lab/">わたしはどこにいるのか？ — 座標系から見たマッピング</a> — 区切りごとに自分の座標を持ち歩く理由</li><li><a href="https://adminmrobo.github.io/math_basic_for_ai_dictionary/03_vector_ops.html">数理図鑑 第3章 ベクトル演算 — 足し算・内積・長さ・角度</a> — 短い矢印をつなげて足す方法</li></ul><p class="kicker">adminmrobo.github.io にある同じ研究室の他の解説です。</p></section>
+
+<div class="pager"><a href="index.html"><small>← トップへ</small>タコ数学研究室</a><a class="next" href="ch02.html"><small>次の章 →</small>第2章 曲率</a></div>
+
+<section id="kg" aria-label="知識索引">
+  <h3>知識索引</h3>
+  <dl><dt>順運動学</dt><dd>関節の角度を根元から順に足して先の位置を求める計算</dd><dt>累積角度</dt><dd>前の区切りの向きに、今回曲げた角度を足して得られる向き</dd><dt>三角比</dt><dd>向きθへ長さ1進むとき、横の成分 cos θ、縦の成分 sin θ</dd></dl>
+  <p class="kicker">すべての章の概念と関係は<a href="index.html#export">トップページのパッケージ</a>から受け取れます。</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch01", "nodes": [{"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "ch01", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch01", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/curvature", "type": "Concept", "label": {"ko": "곡률", "en": "Curvature", "ja": "曲率"}, "page": "ch01", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["geom", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch01", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch01", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/radian", "type": "Concept", "label": {"ko": "라디안", "en": "Radian", "ja": "ラジアン"}, "page": "ch01", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "호의 길이로 잰 각도."}}, {"id": "lab:concept/multi-head", "type": "Concept", "label": {"ko": "머리 (멀티헤드)", "en": "Multi-head attention"}, "page": "ch01", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다."}}, {"id": "lab:concept/variance", "type": "Concept", "label": {"ko": "분산", "en": "variance"}, "page": "ch01", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats", "math", "econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다."}}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "ch01", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch01", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/distance-angle", "type": "Topic", "label": {"ko": "거리와 각", "en": "Distance and angle"}, "page": "ch01", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/multi-head-attention", "type": "Topic", "label": {"ko": "멀티헤드 어텐션", "en": "Multi-head attention"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion"}, "page": "ch01", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}], "edges": [{"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/curvature", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#meaning", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/radian", "p": "lab:broader", "o": "lab:topic/distance-angle", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/multi-head", "p": "lab:broader", "o": "lab:topic/multi-head-attention", "anchor": "#meaning", "confidence": "medium"}, {"s": "lab:concept/variance", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#kg", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"1장 팔 끝은 어디에 있을까 — 마디 잇기 · 문어 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"문어 수학 연구실 · creature_math_09_octopus","schema:about":[{"@id":"lab:concept/norm"},{"@id":"lab:concept/prompt"},{"@id":"lab:concept/curvature"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/token"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/curvature","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"곡률","@language":"ko"},{"@value":"Curvature","@language":"en"}],"skos:definition":[{"@value":"닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/radian","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"라디안","@language":"ko"},{"@value":"Radian","@language":"en"}],"skos:definition":[{"@value":"호의 길이로 잰 각도.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/distance-angle"}],"skos:broader":[{"@id":"lab:topic/distance-angle"}]},{"@id":"lab:concept/multi-head","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"머리 (멀티헤드)","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"skos:definition":[{"@value":"셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/multi-head-attention"}],"skos:broader":[{"@id":"lab:topic/multi-head-attention"}]},{"@id":"lab:concept/variance","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분산","@language":"ko"},{"@value":"variance","@language":"en"}],"skos:definition":[{"@value":"값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/distance-angle","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"거리와 각","@language":"ko"},{"@value":"Distance and angle","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/multi-head-attention","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"멀티헤드 어텐션","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第1章 腕の先はどこにあるのか — 区切りをつなぐ · タコ数学研究室", "number": "01", "series": "タコ数学研究室 · creature_math_09_octopus", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/norm", "lab:concept/prompt", "lab:concept/curvature", "lab:term/judgment", "lab:concept/token"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch01.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 1장 팔 끝은 어디에 있을까 — 마디 잇기 · 문어 수학 연구실. 문어 수학 연구실 · creature_math_09_octopus, v1.1.", "title_ko": "1장 팔 끝은 어디에 있을까 — 마디 잇기 · 문어 수학 연구실", "series_ko": "문어 수학 연구실 · creature_math_09_octopus", "suggestedCitation_ko": "안상선 (2026). 1장 팔 끝은 어디에 있을까 — 마디 잇기 · 문어 수학 연구실. 문어 수학 연구실 · creature_math_09_octopus, v1.1.", "language": ["ja"], "translationOf": "ch01.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">文 · アン・サンソン（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">紹介</a>） · 株式会社M-Robo 代表 · 絵: GPT image · エンジン <a href="js/octopus-core.js">octopus-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch01.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

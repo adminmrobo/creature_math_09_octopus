@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch06.html", "en": "ch06.en.html", "zh": "ch06.zh.html", "ja": "ch06.ja.html", "uz": "ch06.uz.html", "ru": "ch06.ru.html", "vi": "ch06.vi.html"}, "cur": "zh", "auto": true, "key": "creature_math_09_octopus_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第6章 八只手臂如何协商——分布式控制 · 章鱼数学研究室</title>
+<meta name="author" content="安尚善（M-Robo 公司 CEO）">
+<meta name="description" content="八只手臂不等大脑的命令，只与左右两侧的手臂交流，从而统一前进方向。新值 = 自身值 + ε × (与邻居差值之和)。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="第6章 八条腕如何协商？——分散控制">
+<meta property="og:description" content="八只手臂不等大脑的命令，只与左右两侧的手臂交流，从而统一前进方向。新值 = 自身值 + ε × (与邻居差值之和)。">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_09_octopus/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "여덟 팔은 어떻게 의논할까 — 분산 제어", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "문어 수학 연구실"}, "teaches": ["분산 제어", "합의 알고리즘", "말초 신경계"], "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch06.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="第6章 八只手臂如何协商——分布式控制 · 章鱼数学研究室">
+<meta name="dc.title" content="第6章 八只手臂如何协商——分布式控制 · 章鱼数学研究室">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="章鱼数学实验室 · creature_math_09_octopus">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch06.html"><link rel="alternate" hreflang="en" href="ch06.en.html"><link rel="alternate" hreflang="zh-CN" href="ch06.zh.html"><link rel="alternate" hreflang="ja" href="ch06.ja.html"><link rel="alternate" hreflang="uz" href="ch06.uz.html"><link rel="alternate" hreflang="ru" href="ch06.ru.html"><link rel="alternate" hreflang="vi" href="ch06.vi.html"><link rel="alternate" hreflang="x-default" href="ch06.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章节目录"><a href="index.html">首页</a><a href="ch01.html">1 链节相连</a><a href="ch02.html">2 曲率</a><a href="ch03.html">3 弯曲波</a><a href="ch04.html">4 粗细的四次方</a><a href="ch05.html">5 比例控制</a><a href="ch06.html" class=on>6 分布式控制</a><a href="ch07.html">7 放慢节拍</a><a href="practice/">最终章练习场</a><a href="playground.html">游乐场</a></nav>
+<div class="kicker">章鱼数学研究室 · 第6章</div>
+<h1>八只手臂如何协商——分布式控制</h1>
+<figure class="hero"><img src="img/scene_04_eight_arms_march.webp" alt="白色实验室地面上，章鱼机器人依次迈出八只手臂。手臂根部之间用光珠串像环一样相连，算盘宝举着交替涂色的节拍表跟在后面，果蝇挂在抬起的手臂末端，茉雅指着地面上食物的方向。" width="1200" height="675"><figcaption>白色实验室地面上，章鱼机器人依次迈出八只手臂。手臂根部之间用光珠串像环一样相连，算盘宝举着交替涂色的节拍表跟在后面，果蝇挂在抬起的手臂末端，茉雅指着地面上食物的方向。</figcaption></figure>
+
+<div class="three">
+  <h3>写给初次来访的你——本章三句话</h3>
+  <ol><li><b>要做什么：</b>八只手臂不等大脑的命令，只与左右两侧的手臂交流，从而统一前进方向。新值 = 自身值 + ε × (与邻居差值之和)。</li><li><b>为什么重要：</b>如果中枢大脑要决定全部 8根手臂 × 24节 = 192个角度，负担太重。若让相邻手臂互相协调，每只手臂只需关注两个邻居，而平均值保持不变。</li><li><b>现实中：</b>无人机编队飞行、电网调节频率、传感器网络、区块链等“无首领、大家商量决定”的场景，都用到同样的计算。</li></ol>
+  <p class="note">不需要懂代码和公式。Python 代码在最下面的折叠框里。</p>
+  <div class="map" aria-label="整体地图"><span class="">1 链节相连</span><i>→</i><span class="">2 曲率</span><i>→</i><span class="">3 弯曲波</span><i>→</i><span class="">4 粗细的四次方</span><i>→</i><span class="">5 比例控制</span><i>→</i><span class="on">6 分布式控制</span><i>→</i><span class="">7 放慢节拍</span></div>
+</div>
+<nav class="jump" aria-label="本章快速导航"><a href="#situation">① 情境</a><a href="#why">② 为什么</a><a href="#diagram">③ 图示</a><a href="#experiment">④ 实验</a><a href="#meaning">⑤ 含义</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ 提示词</a><a href="#quiz">⑧ 提问</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 情境——今天的问题</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>茉雅同学，八个同学围坐在一起选春游地点。如果没有老师，只能跟旁边的同学商量，会怎样呢？</div></div><div class="say "><img src="img/cast/moa.png" alt="茉雅" width="52" height="52"><div class="b"><span class="who">茉雅</span>我会慢慢跟随旁边同学的意见……最后大家应该都差不多吧？</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>没错。章鱼的手臂也是这样做的。相邻手臂的神经彼此像环一样连接着。</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 为什么用这种方法</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>为什么用这种方法</h3>
+      <p><b>问题情境</b>——八只手臂各自感受到食物或碰到障碍。但整只章鱼必须朝同一个方向前进。</p>
+      <p><b>前面方法的局限</b>——如果大脑要决定每只手臂的每一节，一次就要算192个角度，而且信号要在手臂与大脑之间往返，会有延迟。大脑一旦出故障，全部就会停下。</p>
+      <p><b>解决办法</b>——每只手臂都有一个“想去的方向”值，并与左右两侧手臂的差距逐渐缩小。亲自感受到食物的手臂保持自己的值，其余手臂则跟随邻居靠拢。</p>
+      <div class="easy"><b>简单来说</b>就是：大家围坐，轻声与旁边的人把意见慢慢对齐，即使没有领头的人，所有人的想法也会汇聚到一点。</div>
+    </div>
+    <div class="box math">
+      <h3>数学不太好的助手替你提问</h3>
+      <div class="qa"><img src="img/cast/moa.png" alt="茉雅"><div><b>茉雅</b>只是跟邻居对齐，为什么平均值不会变？</div></div>
+      <p class="school">用学校数学来看：平均、求和、反复乘以比例</p>
+      <div class="formula">新值ᵢ = 值ᵢ + ε × [(值ᵢ₋₁ − 值ᵢ) + (值ᵢ₊₁ − 值ᵢ)]<br>彼此交换的量正好相等，因此总和（平均）不变，差距每次都在缩小</div>
+      <table class="parts"><tr><th>片段</th><th>读法与含义</th></tr><tr><td><b>i − 1, i + 1</b></td><td>左右两侧的手臂。第8只手臂的一侧是第1只手臂（环形）</td></tr><tr><td><b>ε（epsilon）</b></td><td>向相邻手臂靠近多少。若为0则不交流</td></tr><tr><td><b>平均值保持不变</b></td><td>我向邻居靠近多少，邻居也向我靠近同样多 → 相加为0</td></tr><tr><td><b>ε ≤ 0.5</b></td><td>若过大，就会越过邻居而反向摆动</td></tr></table>
+      <h3 style="margin-top:12px">用数字算一遍</h3>
+      <ul class="calc"><li>开始时：只有第1只手臂感受到食物，角度为80度，其余为0度 → 平均 <b>10度</b>，差距80度</li><li>ε = 0.25，第1次交流后：第1只手臂 80 + 0.25 × (0 − 80 + 0 − 80) = <b>40度</b>；相邻手臂 0 + 0.25 × 80 = 20度</li><li>10次后平均仍为 <b>10.0度</b>（不变），差距为8.21度 → 大约24次后差距将小于1度</li><li>（错误示范）ε = 0.6：1次后第1只手臂 <b>−16度</b>——越过邻居，反向摆动</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.png" alt="茉雅"><div><b>茉雅</b>大家只是少量交换，总和没变，最后竟然都变成同样的10度！</div></div>
+    </div>
+  </div>
+  <p class="relax">这里可以先停一下。上面的计算会在下面的实验面板和 Python 代码里得到完全一样的数值。</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 用图形来看</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="左图是中枢控制：大脑与八只手臂全部用线相连；右图是分布式控制：每只手臂只与左右两侧的手臂以环相连">
+<rect width="860" height="300" fill="#fff"/>
+<g transform="translate(200,140)">
+<g stroke="#c9d3dd" stroke-width="2"><line x1="0" y1="0" x2="0" y2="-100"/><line x1="0" y1="0" x2="71" y2="-71"/><line x1="0" y1="0" x2="100" y2="0"/><line x1="0" y1="0" x2="71" y2="71"/><line x1="0" y1="0" x2="0" y2="100"/><line x1="0" y1="0" x2="-71" y2="71"/><line x1="0" y1="0" x2="-100" y2="0"/><line x1="0" y1="0" x2="-71" y2="-71"/></g>
+<circle r="30" fill="#e2577f"/><text y="5" font-size="14" fill="#fff" text-anchor="middle">大脑</text>
+<g fill="#f9d7cf" stroke="#e2577f"><circle cx="0" cy="-100" r="14"/><circle cx="71" cy="-71" r="14"/><circle cx="100" cy="0" r="14"/><circle cx="71" cy="71" r="14"/><circle cx="0" cy="100" r="14"/><circle cx="-71" cy="71" r="14"/><circle cx="-100" cy="0" r="14"/><circle cx="-71" cy="-71" r="14"/></g>
+<text x="-140" y="150" font-size="14" fill="#5b6878">中枢控制：大脑决定全部192个角度</text>
+</g>
+<g transform="translate(620,140)">
+<polygon points="0,-100 71,-71 100,0 71,71 0,100 -71,71 -100,0 -71,-71" fill="none" stroke="#2e9d6a" stroke-width="3"/>
+<circle r="30" fill="#f6f8fb" stroke="#c9d3dd"/><text y="5" font-size="13" fill="#5b6878" text-anchor="middle">仅方向</text>
+<g fill="#f9d7cf" stroke="#e2577f"><circle cx="0" cy="-100" r="14" fill="#cfeedd" stroke="#2e9d6a"/><circle cx="71" cy="-71" r="14"/><circle cx="100" cy="0" r="14"/><circle cx="71" cy="71" r="14"/><circle cx="0" cy="100" r="14"/><circle cx="-71" cy="71" r="14"/><circle cx="-100" cy="0" r="14"/><circle cx="-71" cy="-71" r="14"/></g>
+<text x="18" y="-108" font-size="12" fill="#2e9d6a">感受到食物 80°</text>
+<text x="-140" y="150" font-size="14" fill="#5b6878">分布式控制：每只手臂只与两个邻居</text>
+</g>
+</svg><figcaption>在分布式控制中，每只手臂只与左右两侧的手臂交流。即便如此，平均值依然保持不变，意见最终汇聚到一点。</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 亲手动一动</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>按下 ▶ 后，每0.4秒手臂就与邻居交流一次。看看各根柱子会如何变化？</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="算盘宝" width="52" height="52"><div class="b"><span class="who">算盘宝</span>想要更快汇聚，把 ε 调到0.6 不就行了吗！</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="果蝇" width="52" height="52"><div class="b"><span class="who">果蝇</span>你试试看。仔细盯着第1只手臂的柱子。</div></div><div class="say "><img src="img/cast/moa.png" alt="茉雅" width="52" height="52"><div class="b"><span class="who">茉雅</span>第1只手臂从80度一下子翻到 −16度。它向邻居靠得太猛，结果冲过头了。只能调到0.5为止。</div></div></div>
+  <div id="anim" data-hint="&#x27;1번 팔이 먹이를 계속 느낌&#x27;을 켜면 모든 팔이 80도로 모입니다. 붙드는 팔 하나가 무리를 이끕니다." data-alt="여덟 팔은 어떻게 의논할까 — 분산 제어 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?talk=0.05">在3D游乐场中调整这个值 →</a>
+  <details class="fold"><summary>用15秒短视频再看一遍 <span class="sub">video/shorts/short_ch6.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch6.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="第6章15秒短视频：问题、实验画面、数字字幕三部分"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 这些数字意味着什么</h2>
+  <div class="cols"><div><h3>用日常来比喻</h3><p>鼓掌的观众即使没有指挥，也会一边听旁边的声音，不知不觉就跟上节奏。候鸟群、鱼群也只看身边几只，就能统一方向。</p></div><div><h3>在现场</h3><p>多架无人机保持编队、各发电厂调整电网频率、传感器共同计算平均温度，都用到“共识（一致性）算法”。没有领头者，即使某一处出故障，其余部分仍能继续工作。</p></div></div>
+  <div class="limit"><h3>这种方法的局限——这里我们简化了</h3><p>真实章鱼约有5亿个神经细胞，其中约三分之二在手臂中，相邻手臂的神经通过靠近躯干的环形神经相连。但这并不能证明手臂精确地按这个公式达成一致。这里只是用最简单的公式展示“即使只与邻居交流也能汇聚”的原理。另外，角度在360度后会回到0，因此在实际控制中，差值应换算为 −180 到 180 度再使用。</p><p class="kicker" style="margin:6px 0 0">Hochner, B. (2012) An embodied view of octopus neurobiology, Current Biology 22(20) · Olfati-Saber, R. et al. (2007) Consensus and cooperation in networked multi-agent systems, Proceedings of the IEEE 95(1)</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 用 Python 验证同样的数值</h2>
+  <p>下面的代码照搬了本章的计算。附上了实际运行的输出和图形。</p>
+  <details class="fold"><summary>从教学用 Python 代码来看（不懂也没关系） <span class="sub">python/ch06_consensus.py</span></summary><div class="in">
+    <table class="parts"><tr><th>代码一行</th><th>含义</th></tr><tr><td><code>np.roll(h, 1) - h + np.roll(h, -1) - h</code></td><td>与左侧邻居的差距 + 与右侧邻居的差距（像环一样相连）</td></tr><tr><td><code>h + e * (...)</code></td><td>朝邻居方向靠近该合计的 ε 倍</td></tr><tr><td><code>np.ptp(x)</code></td><td>最大值 − 最小值（意见差距）</td></tr></table>
+    <pre class="code"><code># 第6章 分布式控制——八只手臂只与左右两侧的手臂交流，以统一前进方向。新值 = 自身值 + ε × (与邻居差值之和)。
+# 总和（平均）保持不变，只有差距会缩小。
+# 运行：python ch06_consensus.py  →  ch06_consensus.png
+import numpy as np
+import matplotlib.pyplot as plt
+
+h0 = np.array([80, 0, 0, 0, 0, 0, 0, 0], float)  # 只有第1只手臂感受到食物（80度），其余为0度
+eps = 0.25
+def step(h, e=eps):
+    return h + e * (np.roll(h, 1) - h + np.roll(h, -1) - h)   # 左右两侧邻居（首尾相连成环）
+
+h, hist = h0.copy(), [h0.copy()]
+for _ in range(40):
+    h = step(h); hist.append(h.copy())
+hist = np.array(hist)
+print(f&quot;开始平均 {h0.mean():.1f}度，开始差距（最大 − 最小）{np.ptp(h0):.0f}度&quot;)
+print(&quot;1次后:&quot;, &quot; &quot;.join(f&quot;{x:.0f}&quot; for x in hist[1]))
+print(f&quot;10次后平均 {hist[10].mean():.1f}度，差距 {np.ptp(hist[10]):.2f}度&quot;)
+n1 = next(i for i, x in enumerate(hist) if np.ptp(x) &lt; 1)
+print(f&quot;差距降到1度以下：第 {n1} 次&quot;)
+lam = 1 - 2 * eps * (1 - np.cos(2 * np.pi / 8))
+print(f&quot;收缩最慢的因子：1 − 2ε(1 − cos 45°) = {lam:.4f}&quot;)
+hb = step(h0, 0.6)
+print(f&quot;（错误示范）ε = 0.6 时，1次后第1只手臂 {hb[0]:.0f}度 → 反向摆动，邻居 {hb[1]:.0f}度&quot;)
+print(f&quot;中枢大脑决定全部节点时，一次要算 8 × 24 = {8*24} 个角度；手臂之间交流时每只手臂只需2个&quot;)
+
+fig, ax = plt.subplots(figsize=(7, 4.2), dpi=110)
+cols = plt.cm.viridis(np.linspace(0, 1, 8))
+for i in range(8): ax.plot(hist[:, i], color=cols[i], label=f&quot;arm {i+1}&quot;)
+ax.axhline(h0.mean(), color=&quot;k&quot;, ls=&quot;:&quot;, lw=1, label=&quot;average 10&quot;)
+ax.set_xlabel(&quot;round&quot;); ax.set_ylabel(&quot;heading (deg)&quot;); ax.legend(fontsize=7, ncol=3)
+ax.set_title(&quot;Each arm talks only to its two neighbours&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch06_consensus.png&quot;)
+</code></pre>
+    <h3>运行后输出的结果</h3>
+    <div class="out">开始平均 10.0度，开始差距（最大 − 最小）80度
+1次后: 40 20 0 0 0 0 0 20
+10次后平均 10.0度，差距 8.21度
+差距降到1度以下：第 24 次
+收缩最慢的因子：1 − 2ε(1 − cos 45°) = 0.8536
+（错误示范）ε = 0.6 时，1次后第1只手臂 -16度 → 反向摆动，邻居 48度
+中枢大脑决定全部节点时，一次要算 8 × 24 = 192 个角度；手臂之间交流时每只手臂只需2个</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_09_octopus/blob/main/python/notebooks/ch06_consensus.ipynb">在 Colab 中直接运行（无需安装） →</a></p>
+  <figure class="result"><img src="img/py/ch06_consensus.webp" alt="八只手臂如何协商——分布式控制 Python 运行结果图" loading="lazy"><figcaption class="kicker">python/ch06_consensus.py 运行结果</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 如果想让 AI 写这段代码</h2>
+  <div class="prompt"><h3>生成代码的提示词</h3><button class="btn copy">复制提示词</button><pre>请用 Python（numpy、matplotlib）编写模拟章鱼八只手臂“分布式控制（邻居间达成共识）”的代码。
+- 八只手臂首尾相连成环（第1只的邻居是第8只和第2只）。初始值：第1只80度，其余0度。
+- 每次交流：新值ᵢ = 值ᵢ + ε × ((左邻 − 值ᵢ) + (右邻 − 值ᵢ))，ε = 0.25。所有手臂同时更新。
+- 输出：开始的平均与差距（最大 − 最小）；1次后八个值（取整）；10次后的平均与差距（保留两位小数）；差距降到1度以下的次数。
+- 输出 1 − 2ε(1 − cos 45°)，保留到小数点后第四位。
+- 对比：ε = 0.6 交流1次后，输出第1只与第2只手臂的值。
+- 图：40次内八只手臂的值变化与平均线。图中文字用英文。</pre></div>
+  <div class="aicheck"><h3>AI 判断角——检查 AI 写的代码，先看这几处</h3><ol><li>若逐个顺序更新（用刚改好的值参与邻居计算），平均值会偏离10——必须同时更新，平均才能保持不变。</li><li>是否没有首尾相连，而把第1只和第8只当作两端——若1次后第8只为0而不是20，就是这个错误。</li><li>ε 大于0.5时是否仍无警告地继续运行？在 ε = 0.6 时第1只手臂会翻到 −16度，请确认。</li></ol>
+  <p class="kicker" style="margin:8px 0 0">以上列表是编写此类代码时常见的错误类型。要实际验证，可把 AI 生成的代码保存为 <code>ai.py</code>，再用 <a href="python/check_ai.py">check_ai.py</a> 与基准值比对：<code>python check_ai.py ch06 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 检验提问</h2>
+  <div class="quiz" data-right="맞아요. 주고받는 양이 같아 합 80이 그대로이니 평균 80 ÷ 8 = 10도로 모입니다." data-wrong="합은 변하지 않아요. 80을 팔 여덟 개에 고르게 나눠 보세요."><b>问题1. 第1只手臂80度，其余七只为0度，相邻手臂充分交流后，最终都会汇聚到多少度？</b><div class="opts"><button class="opt" data-ok="0">80度</button><button class="opt" data-ok="0">40度</button><button class="opt" data-ok="1">10 度</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 80 + 0.25 × (0 − 80 + 0 − 80) = 80 − 40 = 40도입니다." data-wrong="양옆 차이는 각각 −80이에요. 합에 0.25를 곱해 80에 더해 보세요."><b>问题2. ε = 0.25，交流1次后，原来80度的第1只手臂新值是多少？</b><div class="opts"><button class="opt" data-ok="0">60度</button><button class="opt" data-ok="1">40度</button><button class="opt" data-ok="0">20度</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 붙드는 팔이 있으면 평균이 아니라 그 팔의 값으로 모입니다. 한 팔이 무리를 이끕니다." data-wrong="실험에서 &#x27;1번 팔이 먹이를 계속 느낌&#x27;을 켜 보세요."><b>问题3. 若某一只手臂持续感受到食物并坚持80度，其余手臂会怎样？</b><div class="opts"><button class="opt" data-ok="1">全部汇聚到80度</button><button class="opt" data-ok="0">汇聚到10度</button><button class="opt" data-ok="0">保持不变，仍为0度</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch06.html">可打印活动单（3道问题 · 实验记录表 · AI 结果核对表 · 教师答案） →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>八只手臂一起决定了前进方向。接下来终于要真正迈步了。如果八只手臂同时用力推，会怎样呢？我们在最后一章看节拍。</div></div></div>
+</section>
+
+<section class="step" id="more"><h2>深入阅读——推荐一起看的研究室解说</h2><ul><li><a href="https://adminmrobo.github.io/graph_theory_lab/01_graph_fundamentals.html">图论研究室 01 图的基础 — 用点与线记录关系</a> — 用点和线来看八只手臂的环</li><li><a href="https://adminmrobo.github.io/graph_theory_lab/09_spectral_graph_theory.html">图论研究室 09 谱图论</a> — 决定共识收敛快慢的图的数值</li><li><a href="https://adminmrobo.github.io/blockchain_finance_ch03/3-01_pow-vs-pos.html">区块链第3章 · 工作量证明与权益证明</a> — 没有中央账本时，大家如何就同一账本达成一致的另一种方法</li></ul><p class="kicker">以上都是 adminmrobo.github.io 上同一研究室的其他解说。</p></section>
+
+<div class="pager"><a href="ch05.html"><small>← 上一章</small>第5章 比例控制</a><a class="next" href="ch07.html"><small>下一章 →</small>第7章 放慢节拍</a></div>
+
+<section id="kg" aria-label="知识索引">
+  <h3>知识索引</h3>
+  <dl><dt>分散控制</dt><dd>没有中央首领，各部分与邻居交换信息，共同做出决定的方式</dd><dt>共识算法</dt><dd>通过少量反复修正邻居间差距，使所有人的值汇聚到平均值的计算方法</dd><dt>周围神经系统</dt><dd>位于脑外的神经。章鱼约三分之二的神经位于手臂中</dd></dl>
+  <p class="kicker">所有章节的概念与关系，都可以在<a href="index.html#export">首页的资料包</a>中获取。</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch06", "nodes": [{"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean"}, "page": "ch06", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "art", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/variance", "type": "Concept", "label": {"ko": "분산", "en": "variance"}, "page": "ch06", "anchor": "#diagram", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "math", "econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch06", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch06", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/graph-theory", "type": "Concept", "label": {"ko": "그래프 이론", "en": "Graph theory"}, "page": "ch06", "anchor": "#more", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch06", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/curvature", "type": "Concept", "label": {"ko": "곡률", "en": "Curvature", "zh": "曲率"}, "page": "ch06", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["geom", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다."}}, {"id": "lab:concept/model-as-engine", "type": "Concept", "label": {"ko": "엔진 (모델)", "en": "Model as engine"}, "page": "ch06", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종."}}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "ch06", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion"}, "page": "ch06", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/graph-theory", "type": "Topic", "label": {"ko": "그래프 이론", "en": "Graph theory"}, "page": "ch06", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch06", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "ch06", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/variance", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#diagram", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/graph-theory", "p": "lab:broader", "o": "lab:topic/graph-theory", "anchor": "#more", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/curvature", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/model-as-engine", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#meaning", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/06","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"6장 여덟 팔은 어떻게 의논할까 — 분산 제어 · 문어 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"문어 수학 연구실 · creature_math_09_octopus","schema:about":[{"@id":"lab:concept/mean"},{"@id":"lab:concept/variance"},{"@id":"lab:concept/prompt"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/graph-theory"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/variance","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분산","@language":"ko"},{"@value":"variance","@language":"en"}],"skos:definition":[{"@value":"값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#diagram","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/graph-theory","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"그래프 이론","@language":"ko"},{"@value":"Graph theory","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#more","lab:broader":[{"@id":"lab:topic/graph-theory"}],"skos:broader":[{"@id":"lab:topic/graph-theory"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/curvature","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"곡률","@language":"ko"},{"@value":"Curvature","@language":"en"}],"skos:definition":[{"@value":"닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/model-as-engine","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"엔진 (모델)","@language":"ko"},{"@value":"Model as engine","@language":"en"}],"skos:definition":[{"@value":"판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/graph-theory","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"그래프 이론","@language":"ko"},{"@value":"Graph theory","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第6章 八只手臂如何协商——分布式控制 · 章鱼数学研究室", "number": "06", "series": "章鱼数学实验室 · creature_math_09_octopus", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mean", "lab:concept/variance", "lab:concept/prompt", "lab:term/judgment", "lab:concept/graph-theory"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch06.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 6장 여덟 팔은 어떻게 의논할까 — 분산 제어 · 문어 수학 연구실. 문어 수학 연구실 · creature_math_09_octopus, v1.1.", "title_ko": "6장 여덟 팔은 어떻게 의논할까 — 분산 제어 · 문어 수학 연구실", "series_ko": "문어 수학 연구실 · creature_math_09_octopus", "suggestedCitation_ko": "안상선 (2026). 6장 여덟 팔은 어떻게 의논할까 — 분산 제어 · 문어 수학 연구실. 문어 수학 연구실 · creature_math_09_octopus, v1.1.", "language": ["zh"], "translationOf": "ch06.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">撰文 · 安尚善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">简介</a>） · M-Robo 公司 CEO · 插图：GPT 图像 · 引擎 <a href="js/octopus-core.js">octopus-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch06.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

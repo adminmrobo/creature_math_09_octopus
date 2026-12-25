@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch05.html", "en": "ch05.en.html", "zh": "ch05.zh.html", "ja": "ch05.ja.html", "uz": "ch05.uz.html", "ru": "ch05.ru.html", "vi": "ch05.vi.html"}, "cur": "ru", "auto": true, "key": "creature_math_09_octopus_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Глава 5. Как повернуть к добыче — пропорциональное управление · Лаборатория математики осьминога</title>
+<meta name="author" content="Ан Сансон (генеральный директор M-Robo)">
+<meta name="description" content="Когда щупальце поворачивают к цели, за один шаг исправляют k-ю долю оставшейся ошибки. Тогда ошибка после каждого шага становится (1 − k) от прежней.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Глава 5. Как повернуть к добыче? — Пропорциональное управление">
+<meta property="og:description" content="Когда щупальце поворачивают к цели, за один шаг исправляют k-ю долю оставшейся ошибки. Тогда ошибка после каждого шага становится (1 − k) от прежней.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_09_octopus/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "먹이 쪽으로 어떻게 돌릴까 — 비례 제어", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "문어 수학 연구실"}, "teaches": ["비례 제어", "오차", "등비수열"], "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch05.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Глава 5. Как повернуть к добыче — пропорциональное управление · Лаборатория математики осьминога">
+<meta name="dc.title" content="Глава 5. Как повернуть к добыче — пропорциональное управление · Лаборатория математики осьминога">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Лаборатория математики осьминога · creature_math_09_octopus">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch05.html"><link rel="alternate" hreflang="en" href="ch05.en.html"><link rel="alternate" hreflang="zh-CN" href="ch05.zh.html"><link rel="alternate" hreflang="ja" href="ch05.ja.html"><link rel="alternate" hreflang="uz" href="ch05.uz.html"><link rel="alternate" hreflang="ru" href="ch05.ru.html"><link rel="alternate" hreflang="vi" href="ch05.vi.html"><link rel="alternate" hreflang="x-default" href="ch05.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Список глав"><a href="index.html">Начало</a><a href="ch01.html">1 Соединение звеньев</a><a href="ch02.html">2 Кривизна</a><a href="ch03.html">3 Волна изгиба</a><a href="ch04.html">4 Четвёртая степень толщины</a><a href="ch05.html" class=on>5 Пропорциональное управление</a><a href="ch06.html">6 Распределённое управление</a><a href="ch07.html">7 Замедление ритма</a><a href="practice/">Практикум последней главы</a><a href="playground.html">Площадка</a></nav>
+<div class="kicker">Лаборатория математики осьминога · Глава 5</div>
+<h1>Как повернуть к добыче — пропорциональное управление</h1>
+<figure class="hero"><img src="img/preview_reach.webp" alt="Осьминог, вытягивающий одно щупальце прямо к зелёной крупинке-добыче." width="1200" height="675"><figcaption>Осьминог, вытягивающий одно щупальце прямо к зелёной крупинке-добыче.</figcaption></figure>
+
+<div class="three">
+  <h3>Для тех, кто здесь впервые — эта глава в трёх строках</h3>
+  <ol><li><b>Что:</b> когда щупальце поворачивают к цели, за один шаг исправляют k-ю долю оставшейся ошибки. Тогда ошибка после каждого шага становится (1 − k) от прежней.</li><li><b>Почему важно:</b> если пытаться сразу долететь до цели, мышца не справится; если исправлять слишком сильно, щупальце перелетит, вернётся и задрожит. Одно число k задаёт и скорость, и устойчивость.</li><li><b>На практике:</b> регулировка температуры в котле, удержание полосы у автомобиля, зависание дрона на месте, кондиционер и суставы роботизированной руки — всё начинается с одного и того же правила.</li></ol>
+  <p class="note">Знать код и формулы не обязательно. Код Python — в сворачиваемом блоке внизу.</p>
+  <div class="map" aria-label="Общая карта"><span class="">1 Соединение звеньев</span><i>→</i><span class="">2 Кривизна</span><i>→</i><span class="">3 Волна изгиба</span><i>→</i><span class="">4 Четвёртая степень толщины</span><i>→</i><span class="on">5 Пропорциональное управление</span><i>→</i><span class="">6 Распределённое управление</span><i>→</i><span class="">7 Замедление ритма</span></div>
+</div>
+<nav class="jump" aria-label="Быстрые переходы внутри главы"><a href="#situation">① Ситуация</a><a href="#why">② Почему</a><a href="#diagram">③ Схема</a><a href="#experiment">④ Эксперимент</a><a href="#meaning">⑤ Смысл</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Промпт</a><a href="#quiz">⑧ Вопросы</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Ситуация — вопрос дня</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Доктор" width="52" height="52"><div class="b"><span class="who">Доктор</span>Сия, как налить воду в стакан ровно наполовину?</div></div><div class="say "><img src="img/cast/sia.png" alt="Сия" width="52" height="52"><div class="b"><span class="who">Сия</span>Сначала лью быстро, а ближе к половине — понемногу.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="Доктор" width="52" height="52"><div class="b"><span class="who">Доктор</span>Именно так. Сколько осталось много — лью много, мало — мало. Сегодня мы по этому правилу будем поворачивать щупальце осьминога к добыче.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Почему выбран этот способ</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Почему выбран этот способ</h3>
+      <p><b>Ситуация</b> — добыча движется, а щупальце толкается в воде. Если повернуть на заранее заданный угол, промахнёшься.</p>
+      <p><b>Ограничение прежнего способа</b> — если сразу поворачивать на целевой угол (k = 1), это быстро, но реальная мышца не может мгновенно так сдвинуться, и при малейшем сбое всё резко дёргается.</p>
+      <p><b>Решение</b> — при каждом измерении смотрим на «цель − сейчас» (ошибку) и исправляем лишь k-ю часть. Новый угол = угол + k × ошибка. Чем ближе ошибка к нулю, тем меньше поправка.</p>
+      <div class="easy"><b>Проще говоря:</b> как при наливании воды — регулируем «пропорционально оставшемуся».</div>
+    </div>
+    <div class="box math">
+      <h3>Помощник, который не любит формулы, спрашивает за вас</h3>
+      <div class="qa"><img src="img/cast/sia.png" alt="Сия"><div><b>Сия</b> Что значит, что (1 − k) всё время умножается? И почему k не должен быть больше 2?</div></div>
+      <p class="school">Со школьной математикой: геометрическая прогрессия, степени, логарифмы</p>
+      <div class="formula">Новый угол = угол + k × (цель − угол)<br>Оставшаяся ошибка на каждом шаге = (1 − k) от прежней:  ошибкаₙ = начальная ошибка × (1 − k)ⁿ</div>
+      <table class="parts"><tr><th>Фрагмент</th><th>Как читать и что значит</th></tr><tr><td><b>k</b></td><td>Доля поправки. При 0.2 исправляем 20% ошибки</td></tr><tr><td><b>1 − k</b></td><td>Доля, остающаяся после поправки. При 0.8 остаётся 80%</td></tr><tr><td><b>|1 − k| &lt; 1</b></td><td>Оставшаяся доля должна быть меньше 1, чтобы ошибка уменьшалась → 0 &lt; k &lt; 2</td></tr><tr><td><b>1 &lt; k &lt; 2</b></td><td>1 − k отрицательно → перелёт, возврат, и ошибка уменьшается, колеблясь</td></tr></table>
+      <h3 style="margin-top:12px">Посчитаем по числам</h3>
+      <ul class="calc"><li>Цель 60°, k = 0.2: через 1 шаг 0 + 0.2 × 60 = <b>12°</b>, через 10 шагов 53.56°</li><li>Остаток ошибки через 10 шагов = 60 × 0.8¹⁰ = 60 × <b>0.107</b> = 6.44°</li><li>Чтобы ошибка стала 1%: n = log 0.01 ÷ log 0.8 = 20.6 → <b>21 шаг</b></li><li>k = 1.8: через 1 шаг 108° (перелёт) … ошибка уменьшается до 6.44°,  k = 2.1: через 10 шагов <b>−95.62°</b> (уход дальше)</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.png" alt="Сия"><div><b>Сия</b> При одной и той же ошибке k определяет, будет ли движение плавным приближением, перелётом с возвратом или уходом всё дальше. Одно число задаёт характер системы.</div></div>
+    </div>
+  </div>
+  <p class="relax">Можно здесь и остановиться. Эти расчёты повторяются с теми же значениями на панели эксперимента ниже и в коде Python.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Смотрим на схеме</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="Три графика: при k=0.2 плавно приближается к цели 60°, при k=1.8 перелетает и возвращается, при k=2.1 колебания растут и уходят">
+<rect width="860" height="300" fill="#fff"/>
+<g font-size="13" fill="#5b6878">
+<g transform="translate(30,40)"><rect width="250" height="180" fill="#f6f8fb"/><line x1="0" y1="60" x2="250" y2="60" stroke="#1b2430" stroke-dasharray="3 4"/><polyline points="0,180 25,156 50,137 75,121 100,109 125,99 150,91 175,85 200,80 225,76 250,73" fill="none" stroke="#2f7fb8" stroke-width="3"/><text x="0" y="205">k = 0.2: плавно приближается (×0.8)</text><text x="200" y="54">Цель</text></g>
+<g transform="translate(305,40)"><rect width="250" height="180" fill="#f6f8fb"/><line x1="0" y1="60" x2="250" y2="60" stroke="#1b2430" stroke-dasharray="3 4"/><polyline points="0,180 25,-36 50,153 75,1 100,126 125,25 150,107 175,41 200,94 225,52 250,85" fill="none" stroke="#e0952f" stroke-width="3"/><text x="0" y="205">k = 1.8: перелёт и возврат (×−0.8)</text></g>
+<g transform="translate(580,40)"><rect width="250" height="180" fill="#f6f8fb"/><line x1="0" y1="60" x2="250" y2="60" stroke="#1b2430" stroke-dasharray="3 4"/><polyline points="0,180 25,0 50,160 75,20 100,170 125,0 150,180" fill="none" stroke="#e2577f" stroke-width="3"/><text x="0" y="205">k = 2.1: колебания растут (×−1.1)</text></g>
+</g>
+<text x="30" y="285" font-size="14" fill="#1b2430">Оставшаяся ошибка = начальная ошибка × (1 − k)ⁿ — чтобы она уменьшалась, модуль (1 − k) должен быть меньше 1</text>
+</svg><figcaption>Если число (1 − k), на которое умножается ошибка, лежит между −1 и 1, ошибка уменьшается; если вне этого промежутка — растёт.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Попробуйте сами</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Доктор" width="52" height="52"><div class="b"><span class="who">Доктор</span>Перетащите зелёную добычу. Щупальце исправляет ошибку каждые 0.35 секунды.</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="АбаБот" width="52" height="52"><div class="b"><span class="who">АбаБот</span>Чтобы быстрее добраться, надо поставить k на максимум!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Дрозофила" width="52" height="52"><div class="b"><span class="who">Исследователь-дрозофила</span>Правда? Поставь k = 2.1.</div></div><div class="say "><img src="img/cast/sia.png" alt="Сия" width="52" height="52"><div class="b"><span class="who">Сия</span>Щупальце всё дальше перелетает цель и возвращается. Ошибка умножается на −1.1 каждый раз, поэтому она не уменьшается, а растёт.</div></div></div>
+  <div id="anim" data-hint="먹이를 끌어 옮기면 오차가 새로 생깁니다. 오른쪽 그래프가 남은 오차입니다." data-alt="먹이 쪽으로 어떻게 돌릴까 — 비례 제어 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?gain=0.05">Поменять это значение на 3D-площадке →</a>
+  <details class="fold"><summary>Посмотреть ещё раз в шортсе на 15 секунд <span class="sub">video/shorts/short_ch5.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch5.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="Шорт главы 5 на 15 секунд: вопрос, экран опыта и три подписи с цифрами"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ Что означают эти числа</h2>
+  <div class="cols"><div><h3>В быту</h3><p>Когда регулируешь температуру воды в душе, если слишком резко крутить кран, вода то горячая, то холодная. Поворачивая понемногу, быстро попадаешь в нужную температуру. Это и есть случаи большого и подходящего k.</p></div><div><h3>Где применяется</h3><p>Заводские станки, дроны, удержание полосы у беспилотных автомобилей и котлы используют ПИД-регулирование: пропорциональную часть (P), накопленную ошибку (I) и скорость изменения ошибки (D). Основа этого — пропорциональное управление из этой главы.</p></div></div>
+  <div class="limit"><h3>Ограничение этого метода — здесь мы упростили</h3><p>Здесь считается, что угол щупальца меняется сразу по команде. На деле щупальце тяжёлое и сопротивляется воде, поэтому отстаёт; даже при k меньше 2 может возникнуть дрожание. Кроме того, при одном лишь пропорциональном управлении при постоянном давлении, например, от течения, ошибка сохраняется немного до конца (поэтому добавляют I). Настоящий осьминог при точном захвате может временно создавать в щупальце три «сустава», работая как человеческая рука.</p><p class="kicker" style="margin:6px 0 0">Sumbre, G. et al. (2005) Octopuses use a human-like strategy to control precise point-to-point arm movements, Nature 433 (Correction: Current Biology 2006)</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Проверим те же значения в Python</h2>
+  <p>Код ниже повторяет расчёты этой главы. Вместе с ним приведены результаты реального запуска и рисунок.</p>
+  <details class="fold"><summary>Если смотреть на код Python из урока (знать не обязательно) <span class="sub">python/ch05_control.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Строка кода</th><th>Что значит</th></tr><tr><td><code>a = a + k * (target - a)</code></td><td>Новый угол = угол + k × ошибка</td></tr><tr><td><code>0.8**10</code></td><td>Доля ошибки, которая остаётся через 10 шагов при k = 0.2</td></tr><tr><td><code>np.log(0.01) / np.log(0.8)</code></td><td>Обратный расчёт: сколько шагов нужно, чтобы ошибка уменьшилась до 1%</td></tr></table>
+    <pre class="code"><code># Глава 5. Пропорциональное управление — каждый шаг исправляем на k-ю долю ошибки (разницы с целью). Ошибка на каждом шаге умножается на (1 − k).
+# Запуск: python ch05_control.py  →  ch05_control.png
+import numpy as np
+import matplotlib.pyplot as plt
+
+target, start = 60.0, 0.0                       # угол у основания руки: от 0 до 60 градусов (направление на корм)
+def run(k, n=30):
+    a, out = start, [start]
+    for _ in range(n):
+        a = a + k * (target - a)
+        out.append(a)
+    return np.array(out)
+
+for k in (0.2, 0.5, 1.0, 1.8, 2.1):
+    a = run(k)
+    print(f&quot;k = {k}: через 1 шаг {a[1]:.1f}°, через 10 шагов {a[10]:.2f}°, остаток ошибки {abs(target - a[10]):.2f}° (множитель 1 − k = {1-k:+.1f})&quot;)
+print(f&quot;При k = 0.2 остаток ошибки через 10 шагов — доля 0.8¹⁰ = {0.8**10:.3f}&quot;)
+n = np.log(0.01) / np.log(0.8)
+print(f&quot;Чтобы уменьшить ошибку до 1%, n = log 0.01 ÷ log 0.8 = {n:.1f} → {int(np.ceil(n))} шагов&quot;)
+
+fig, ax = plt.subplots(figsize=(7, 4.2), dpi=110)
+for k, c in ((0.2, &quot;#2f7fb8&quot;), (0.5, &quot;#2e9d6a&quot;), (1.0, &quot;#5b6878&quot;), (1.8, &quot;#e0952f&quot;), (2.1, &quot;#e2577f&quot;)):
+    ax.plot(run(k, 20), &quot;-o&quot;, ms=3, color=c, label=f&quot;k = {k}&quot;)
+ax.axhline(target, color=&quot;k&quot;, ls=&quot;:&quot;, lw=1)
+ax.set_ylim(-60, 180); ax.set_xlabel(&quot;step&quot;); ax.set_ylabel(&quot;arm angle (deg)&quot;); ax.legend(fontsize=8)
+ax.set_title(&quot;Fix k x error each step: too small = slow, too big = shakes&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch05_control.png&quot;)
+</code></pre>
+    <h3>Вывод, который получается при запуске</h3>
+    <div class="out">k = 0.2: через 1 шаг 12.0°, через 10 шагов 53.56°, остаток ошибки 6.44° (множитель 1 − k = +0.8)
+k = 0.5: через 1 шаг 30.0°, через 10 шагов 59.94°, остаток ошибки 0.06° (множитель 1 − k = +0.5)
+k = 1.0: через 1 шаг 60.0°, через 10 шагов 60.00°, остаток ошибки 0.00° (множитель 1 − k = +0.0)
+k = 1.8: через 1 шаг 108.0°, через 10 шагов 53.56°, остаток ошибки 6.44° (множитель 1 − k = -0.8)
+k = 2.1: через 1 шаг 126.0°, через 10 шагов -95.62°, остаток ошибки 155.62° (множитель 1 − k = -1.1)
+При k = 0.2 остаток ошибки через 10 шагов — доля 0.8¹⁰ = 0.107
+Чтобы уменьшить ошибку до 1%, n = log 0.01 ÷ log 0.8 = 20.6 → 21 шагов</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_09_octopus/blob/main/python/notebooks/ch05_control.ipynb">Запустить сразу в Colab (без установки) →</a></p>
+  <figure class="result"><img src="img/py/ch05_control.webp" alt="Как повернуть руку к корму — результат Python-графика пропорционального управления" loading="lazy"><figcaption class="kicker">Результат запуска python/ch05_control.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ Как попросить ИИ написать этот код</h2>
+  <div class="prompt"><h3>Промпт для создания кода</h3><button class="btn copy">Скопировать промпт</button><pre>Напиши код на Python (numpy, matplotlib), имитирующий «пропорциональное управление» руки осьминога.
+- Угол руки от 0° до цели 60°. На каждом шаге новый угол = угол + k × (цель − угол).
+- Для k = 0.2, 0.5, 1.0, 1.8, 2.1 выведи угол через 1 шаг (одна цифра после запятой), угол и остаток ошибки через 10 шагов (две цифры), 1 − k.
+- При k = 0.2 выведи 0.8 в 10-й степени с тремя знаками после запятой.
+- Выведи число шагов, нужное для уменьшения ошибки до 1%: n = log 0.01 ÷ log 0.8, с одним знаком после запятой и округлённое вверх до целого.
+- График: изменение угла для пяти k за 20 шагов на одной картинке, с целевой линией. Подписи на графике — по-английски.</pre></div>
+  <div class="aicheck"><h3>Угол судьи ИИ — сначала проверьте это в коде, который выдал ИИ</h3><ol><li>Записал ли ошибку как «угол − цель», а не «цель − угол», — знак перевернулся? Если через 1 шаг −12° вместо 12°, рука идёт в сторону, противоположную корму.</li><li>Не умножаете ли вы k на что-то и не переходите ли сразу к цели (k = 1 везде)? Если все пять значений k дают один и тот же результат — это повод для подозрений.</li><li>Не сочли ли вы рост значения при k = 2.1 «ошибкой» и не обрезали ли его? Должно выйти −95.62°.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">Список выше — типичные ошибки при написании такого кода. Чтобы проверить на деле, сохрани код ИИ как <code>ai.py</code> и сверь с эталонными значениями через <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch05 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Контрольные вопросы</h2>
+  <div class="quiz" data-right="맞아요. 오차의 20%를 고치니 80%(1 − 0.2 = 0.8)가 남습니다." data-wrong="고친 몫이 k라면 남는 몫은 1 − k예요."><b>Вопрос 1. Если исправлять с k = 0.2, во сколько раз уменьшается остаток ошибки за каждый шаг?</b><div class="opts"><button class="opt" data-ok="0">в 0.2 раза</button><button class="opt" data-ok="1">в 0.8 раза</button><button class="opt" data-ok="0">в 1.2 раза</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 1 − k = −0.8이라 오차의 부호가 번갈아 바뀌면서 크기는 줄어듭니다." data-wrong="1 − 1.8은 음수예요. 음수를 곱하면 부호가 바뀌어요."><b>Вопрос 2. Как движется рука при k = 1.8?</b><div class="opts"><button class="opt" data-ok="1">Перескакивает цель и возвращается, приближаясь к ней</button><button class="opt" data-ok="0">Медленно приближается с одной стороны</button><button class="opt" data-ok="0">Всё дальше от цели</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. |1 − k| &lt; 1 이면 줄어듭니다. 1 &lt; k &lt; 2는 넘었다 돌아오며 줄어들고, k &gt; 2면 커집니다." data-wrong="1 − k의 크기가 1보다 작아야 해요."><b>Вопрос 3. В каком диапазоне должен быть k, чтобы ошибка уменьшалась?</b><div class="opts"><button class="opt" data-ok="1">0 &lt; k &lt; 2</button><button class="opt" data-ok="0">0 &lt; k &lt; 1</button><button class="opt" data-ok="0">k &gt; 2</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch05.html">Распечатываемое задание (3 вопроса · таблица опытов · проверка результатов ИИ · ответы учителя) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Доктор" width="52" height="52"><div class="b"><span class="who">Доктор</span>Одна рука сама нашла путь к корму. Но у осьминога восемь рук, и две трети его нервных клеток находятся не в мозгу, а в руках. Как же восемь рук договариваются между собой? Об этом — в следующей главе.</div></div></div>
+</section>
+
+<section class="step" id="more"><h2>Подробнее — полезные разборы из нашей лаборатории</h2><ul><li><a href="https://adminmrobo.github.io/kalman_mpc_lab/">АбаБот выслеживает дрозофилу ③ — где сейчас и куда дальше</a> — фильтр Калмана и модельное предиктивное управление, которые смотрят на остаток разницы и исправляются</li><li><a href="https://adminmrobo.github.io/Reinforcement-Learning-lab_project_01/">Кажется, я не расслышал… Обучение с подкреплением и байесовский вывод для роботов</a> — роботы, которые учатся на обратной связи</li></ul><p class="kicker">Другие разборы той же лаборатории на adminmrobo.github.io.</p></section>
+
+<div class="pager"><a href="ch04.html"><small>← Предыдущая глава</small>Глава 4. Четвёртая степень толщины</a><a class="next" href="ch06.html"><small>Следующая глава →</small>Глава 6. Распределённое управление</a></div>
+
+<section id="kg" aria-label="Указатель знаний">
+  <h3>Указатель знаний</h3>
+  <dl><dt>Пропорциональное управление</dt><dd>Способ исправлять пропорционально разнице с целью (ошибке). Новое значение = значение + k × ошибка</dd><dt>Ошибка</dt><dd>Целевое значение − текущее значение</dd><dt>Геометрическая прогрессия</dt><dd>Ряд чисел, получаемый умножением на одно и то же число каждый раз. Ошибка умножается на (1 − k)</dd></dl>
+  <p class="kicker">Понятия и связи всех глав можно получить в <a href="index.html#export">архиве на главной странице</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch05", "nodes": [{"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch05", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch05", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/variance", "type": "Concept", "label": {"ko": "분산", "en": "variance"}, "page": "ch05", "anchor": "#more", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "math", "econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch05", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/curvature", "type": "Concept", "label": {"ko": "곡률", "en": "Curvature", "ru": "Кривизна"}, "page": "ch05", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["geom", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다."}}, {"id": "lab:term/temperature", "type": "Term", "label": {"ko": "온도", "en": "Temperature"}, "page": "ch05", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "genai", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "점수를 나누어 고르기를 날카롭게 또는 고르게 하는 챗봇 설정값."}}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch05", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch05", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion"}, "page": "ch05", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch05", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch05", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/autoregressive-generation", "type": "Topic", "label": {"ko": "자기회귀 생성", "en": "Autoregressive generation", "ru": "Авторегрессионная генерация"}, "page": "ch05", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/variance", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#more", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/curvature", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:term/temperature", "p": "lab:broader", "o": "lab:topic/autoregressive-generation", "anchor": "#meaning", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/05","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"5장 먹이 쪽으로 어떻게 돌릴까 — 비례 제어 · 문어 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"문어 수학 연구실 · creature_math_09_octopus","schema:about":[{"@id":"lab:concept/prompt"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/variance"},{"@id":"lab:concept/token"},{"@id":"lab:concept/curvature"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/variance","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분산","@language":"ko"},{"@value":"variance","@language":"en"}],"skos:definition":[{"@value":"값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#more","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/curvature","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"곡률","@language":"ko"},{"@value":"Curvature","@language":"en"}],"skos:definition":[{"@value":"닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:term/temperature","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"온도","@language":"ko"},{"@value":"Temperature","@language":"en"}],"skos:definition":[{"@value":"점수를 나누어 고르기를 날카롭게 또는 고르게 하는 챗봇 설정값.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/autoregressive-generation"}],"skos:broader":[{"@id":"lab:topic/autoregressive-generation"}]},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/autoregressive-generation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"자기회귀 생성","@language":"ko"},{"@value":"Autoregressive generation","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Глава 5. Как повернуть к добыче — пропорциональное управление · Лаборатория математики осьминога", "number": "05", "series": "Лаборатория математики осьминога · creature_math_09_octopus", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/prompt", "lab:term/judgment", "lab:concept/variance", "lab:concept/token", "lab:concept/curvature"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch05.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 5장 먹이 쪽으로 어떻게 돌릴까 — 비례 제어 · 문어 수학 연구실. 문어 수학 연구실 · creature_math_09_octopus, v1.1.", "title_ko": "5장 먹이 쪽으로 어떻게 돌릴까 — 비례 제어 · 문어 수학 연구실", "series_ko": "문어 수학 연구실 · creature_math_09_octopus", "suggestedCitation_ko": "안상선 (2026). 5장 먹이 쪽으로 어떻게 돌릴까 — 비례 제어 · 문어 수학 연구실. 문어 수학 연구실 · creature_math_09_octopus, v1.1.", "language": ["ru"], "translationOf": "ch05.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Текст · Ан Сансон (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">о себе</a>) · генеральный директор M-Robo · иллюстрации: GPT Image · движок <a href="js/octopus-core.js">octopus-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch05.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

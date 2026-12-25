@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "playground.html", "en": "playground.en.html", "zh": "playground.zh.html", "ja": "playground.ja.html", "uz": "playground.uz.html", "ru": "playground.ru.html", "vi": "playground.vi.html"}, "cur": "ru", "auto": true, "key": "creature_math_09_octopus_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg">
+<title>Площадка Осьминога · creature_math_09_octopus</title>
+<meta name="author" content="Ан Сансон (генеральный директор M-Robo)">
+<style>
+  :root { --ink:#1b2430; --sub:#5b6878; --line:#e3e8ee; --accent:#2f7fb8; --amber:#e0952f; --coral:#e2577f; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; }
+  header { padding:22px 28px 10px; }
+  header h1 { margin:0; font-size:22px; letter-spacing:-0.3px; }
+  header p { margin:6px 0 0; color:var(--sub); font-size:14px; }
+  .wrap { display:grid; grid-template-columns: minmax(0,1fr) 330px; gap:22px; padding:10px 28px 28px; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+  .stage { position:relative; height:min(78vh, 860px); min-height:460px; border-radius:16px; overflow:hidden; background:#02060b; box-shadow:0 6px 24px rgba(10,30,50,.18); }
+  .stage canvas { display:block; cursor:grab; }
+  .status { margin-top:10px; font-family:'JetBrains Mono','D2Coding',ui-monospace,monospace; font-size:13px; color:var(--sub); display:flex; flex-wrap:wrap; gap:18px; }
+  .status b { color:var(--ink); font-weight:600; }
+  .status .live { color:var(--accent); }
+  .panel { border:1px solid var(--line); border-radius:14px; padding:16px 16px 10px; align-self:start; }
+  .panel h2 { font-size:15px; margin:0 0 4px; }
+  .panel h2 + p { margin:0 0 12px; font-size:12.5px; color:var(--sub); line-height:1.5; }
+  .group { border-top:1px solid var(--line); padding:10px 0 4px; }
+  .group h3 { margin:0 0 6px; font-size:12.5px; color:var(--sub); font-weight:600; }
+  .row { margin:8px 0 10px; }
+  .row label { display:flex; justify-content:space-between; font-size:13px; }
+  .row label code { font-size:11.5px; color:var(--sub); margin-left:6px; }
+  .row label span.v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .row input[type=range] { width:100%; accent-color:var(--accent); }
+  .row small.hint { display:block; font-size:11.5px; color:var(--sub); line-height:1.45; margin-top:-2px; }
+  .row small.hint a { color:var(--accent); }
+  .btns { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 8px; }
+  button { border:1px solid var(--line); background:#f7f9fb; color:var(--ink); border-radius:8px; padding:6px 10px; font:inherit; font-size:12.5px; cursor:pointer; }
+  button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  canvas#graph { width:100%; height:86px; display:block; border:1px solid var(--line); border-radius:8px; background:#fbfcfd; }
+  .hint { font-size:12px; color:var(--sub); line-height:1.5; margin:6px 0 0; }
+  footer { padding:0 28px 26px; font-size:12px; color:var(--sub); }
+  footer a { color:var(--accent); }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./js/vendor/three/build/three.module.js",
+  "three/addons/": "./js/vendor/three/addons/"
+} }
+</script>
+<link rel="icon" href="img/favicon.svg">
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Площадка Осьминога · creature_math_09_octopus">
+<meta name="dc.title" content="Площадка Осьминога · creature_math_09_octopus">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Лаборатория математики осьминога · creature_math_09_octopus">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="playground.html"><link rel="alternate" hreflang="en" href="playground.en.html"><link rel="alternate" hreflang="zh-CN" href="playground.zh.html"><link rel="alternate" hreflang="ja" href="playground.ja.html"><link rel="alternate" hreflang="uz" href="playground.uz.html"><link rel="alternate" hreflang="ru" href="playground.ru.html"><link rel="alternate" hreflang="vi" href="playground.vi.html"><link rel="alternate" hreflang="x-default" href="playground.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header>
+  <h1>Площадка Осьминога <span style="font-weight:400;color:var(--sub);font-size:15px">· осьминог из цифр и букв</span></h1>
+  <p>Перетаскивайте, чтобы повернуть, а колесом мыши или двумя пальцами приблизьте: голова состоит из цифр, кожа щупальца — из согласных, присоски — из «ㅇ», а глаза — из гласных. Меняйте значения (на широком экране — справа, на телефоне — снизу) и смотрите, как математика меняет движение щупальца.</p>
+</header>
+
+<div class="wrap">
+  <div>
+    <div class="stage" id="stage"></div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <aside class="panel">
+    <h2>Меняйте значения</h2>
+    <p>Английские названия в скобках — имена внутри движка (<code>js/octopus-core.js</code>).</p>
+
+    <div class="group">
+      <h3>Число осьминогов</h3>
+      <div class="btns" id="countBtns">
+        <button data-n="1" class="on">1 осьминог</button><button data-n="3">3 осьминога на дне</button>
+      </div>
+      <canvas id="graph"></canvas>
+      <small class="hint">Красный = сумма толкающих сил сейчас, пунктир = среднее 8/π · <a href="ch07.html">глава 7</a></small>
+    </div>
+
+    <div class="group">
+      <h3>Форма щупалец · глава 1 звенья / глава 2 кривизна / глава 4 тонкий кончик</h3>
+      <div class="row"><label>Число звеньев на щупальце<code>segs</code><span class="v" id="v-segs"></span></label><input type="range" id="segs" min="3" max="40" step="1"><small class="hint">3 — ломаный стержень, 40 — гладкая кривая · <a href="ch01.html">глава 1</a></small></div>
+      <div class="row"><label>Кривизна у основания<code>curl</code><span class="v" id="v-curl"></span></label><input type="range" id="curl" min="0" max="0.8" step="0.01"><small class="hint">0 — прямая рука, при подъёме закручивается · <a href="ch02.html">глава 2</a></small></div>
+      <div class="row"><label>Степень сужения к кончику<code>taper</code><span class="v" id="v-taper"></span></label><input type="range" id="taper" min="0" max="0.8" step="0.01"><small class="hint">Толщина кончика = 1 − taper. Чем тоньше, тем сильнее закручивается · <a href="ch04.html">глава 4</a></small></div>
+      <div class="btns"><button id="pow">Квадрат толщины (ошибка ИИ)</button></div>
+      <div class="row"><label>Длина щупальца<code>armLen</code><span class="v" id="v-armLen"></span></label><input type="range" id="armLen" min="1.2" max="4" step="0.05"></div>
+    </div>
+
+    <div class="group">
+      <h3>Вытягивание · глава 3 волна изгиба / глава 5 пропорциональное управление</h3>
+      <div class="row"><label>Скорость волны изгиба<code>bendSpeed</code><span class="v" id="v-bendSpeed"></span></label><input type="range" id="bendSpeed" min="0.1" max="2" step="0.05"><small class="hint">Сколько длин щупальца в секунду пробегает точка изгиба · <a href="ch03.html">глава 3</a></small></div>
+      <div class="row"><label>Сила пропорционального управления<code>gain</code><span class="v" id="v-gain"></span></label><input type="range" id="gain" min="0.01" max="2.2" step="0.01"><small class="hint">Сколько ошибки исправлять за 1/30 с. Выше 2 — щупальце дрожит · <a href="ch05.html">глава 5</a></small></div>
+    </div>
+
+    <div class="group">
+      <h3>Восемь щупалец · глава 6 распределённое управление / глава 7 ритм</h3>
+      <div class="row"><label>Степень согласования с соседями<code>talk</code><span class="v" id="v-talk"></span></label><input type="range" id="talk" min="0" max="0.5" step="0.01"><small class="hint">0 — щупальца не знают друг друга · <a href="ch06.html">глава 6</a></small></div>
+      <div class="row"><label>Сдвиг фазы по щупальцам (градусы)<code>lag</code><span class="v" id="v-lag"></span></label><input type="range" id="lag" min="0" max="90" step="1"><small class="hint">45 — равномерно, 0 — все толкают вместе, рывками · <a href="ch07.html">глава 7</a></small></div>
+      <div class="row"><label>Один такт (секунды)<code>beat</code><span class="v" id="v-beat"></span></label><input type="range" id="beat" min="0.6" max="5" step="0.1"></div>
+      <div class="row"><label>Скорость движения<code>speed</code><span class="v" id="v-speed"></span></label><input type="range" id="speed" min="0" max="1.5" step="0.05"></div>
+    </div>
+
+    <div class="group">
+      <h3>Свет</h3>
+      <div class="row"><label>Плотность букв на поверхности<code>detail</code><span class="v" id="v-detail"></span></label><input type="range" id="detail" min="0.2" max="2" step="0.05"></div>
+      <div class="row"><label>Показатель краевого света<code>fresnel</code><span class="v" id="v-fresnel"></span></label><input type="range" id="fresnel" min="0.5" max="6" step="0.1"></div>
+      <div class="row"><label>Сила свечения<code>glow</code><span class="v" id="v-glow"></span></label><input type="range" id="glow" min="0" max="3" step="0.05"><small class="hint">Слишком высокое значение — экран засветится белым</small></div>
+    </div>
+
+    <div class="group">
+      <div class="btns">
+        <button id="pause">Пауза</button>
+        <button id="zoom">Приблизить буквы</button>
+        <button id="food">Добавить приманку</button>
+        <button id="reset">Вернуть исходные значения</button>
+      </div>
+      <p class="hint">Доведите значения до конца, как дрозофила. Если сдвиг фазы поставить 0, осьминог рывками поедет вперёд; если сила пропорционального управления 2.1 — щупальца задрожат. Причины видны в главах 7 и 5.</p>
+    </div>
+  </aside>
+</div>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "playground", "nodes": [{"id": "lab:concept/curvature", "type": "Concept", "label": {"ko": "곡률", "en": "Curvature", "ru": "Кривизна"}, "page": "playground", "anchor": "#countBtns", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["geom", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다."}}, {"id": "lab:concept/variance", "type": "Concept", "label": {"ko": "분산", "en": "variance"}, "page": "playground", "anchor": "#countBtns", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "math", "econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다."}}, {"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "playground", "anchor": "#countBtns", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:concept/model-as-engine", "type": "Concept", "label": {"ko": "엔진 (모델)", "en": "Model as engine"}, "page": "playground", "anchor": "#status", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종."}}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "playground", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion"}, "page": "playground", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "playground", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "playground", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/curvature", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#countBtns", "confidence": "medium"}, {"s": "lab:concept/variance", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#countBtns", "confidence": "medium"}, {"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#countBtns", "confidence": "medium"}, {"s": "lab:concept/model-as-engine", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#status", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/09","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"문어 놀이터 · creature_math_09_octopus","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"문어 수학 연구실 · creature_math_09_octopus","schema:about":[{"@id":"lab:concept/curvature"},{"@id":"lab:concept/variance"},{"@id":"lab:concept/norm"},{"@id":"lab:concept/model-as-engine"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/curvature","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"곡률","@language":"ko"},{"@value":"Curvature","@language":"en"}],"skos:definition":[{"@value":"닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"playground","lab:anchor":"#countBtns","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/variance","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분산","@language":"ko"},{"@value":"variance","@language":"en"}],"skos:definition":[{"@value":"값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"playground","lab:anchor":"#countBtns","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"playground","lab:anchor":"#countBtns","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:concept/model-as-engine","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"엔진 (모델)","@language":"ko"},{"@value":"Model as engine","@language":"en"}],"skos:definition":[{"@value":"판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"playground","lab:anchor":"#status","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"playground","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"playground","lab:anchor":"#kg"},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"playground","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"playground","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Площадка Осьминога · creature_math_09_octopus", "number": "09", "series": "Лаборатория математики осьминога · creature_math_09_octopus", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/curvature", "lab:concept/variance", "lab:concept/norm", "lab:concept/model-as-engine"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_09_octopus/playground.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 문어 놀이터 · creature_math_09_octopus. 문어 수학 연구실 · creature_math_09_octopus, v1.1.", "title_ko": "문어 놀이터 · creature_math_09_octopus", "series_ko": "문어 수학 연구실 · creature_math_09_octopus", "suggestedCitation_ko": "안상선 (2026). 문어 놀이터 · creature_math_09_octopus. 문어 수학 연구실 · creature_math_09_octopus, v1.1.", "language": ["ru"], "translationOf": "playground.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  creature_math_09_octopus · текст · Ан Сансон (генеральный директор M-Robo) · движок <a href="js/octopus-core.js">octopus-core.js</a> · рисование Three.js (MIT) · <a href="index.html">на главную</a>
+</footer>
+
+<script type="module">
+import { Tank, DEFAULTS, MEAN_PUSH } from './js/octopus-core.js';
+import { createView } from './js/octopus-render.js';
+
+const Q = new URLSearchParams(location.search);
+const capture = Q.has('capture');
+const keys = ['segs', 'curl', 'taper', 'armLen', 'bendSpeed', 'gain', 'talk', 'lag', 'beat', 'speed', 'detail', 'fresnel', 'glow'];
+const fmt = { segs: 0, curl: 2, taper: 2, armLen: 2, bendSpeed: 2, gain: 2, talk: 2, lag: 0, beat: 1, speed: 2, detail: 2, fresnel: 1, glow: 2 };
+const preset = {};                                   // 주소로 값 미리 정하기: playground.html?lag=0&gain=2.1
+for (const k of [...keys, 'power']) if (Q.has(k) && isFinite(+Q.get(k))) preset[k] = +Q.get(k);
+const tank = new Tank(preset, { count: +(Q.get('n') || 1) });
+const view = createView(document.getElementById('stage'), tank, { capture, pixelRatio: capture ? 1 : undefined });
+addEventListener('resize', view.resize);
+const hist = [];
+const powBtn = document.getElementById('pow');
+function syncPow() { powBtn.textContent = tank.p.power === 4 ? 'Квадрат толщины (ошибка ИИ)' : 'Четвёртая степень толщины (верно)'; powBtn.classList.toggle('on', tank.p.power !== 4); }
+powBtn.onclick = () => { tank.p.power = tank.p.power === 4 ? 2 : 4; syncPow(); };
+function syncUI() {
+  for (const k of keys) { document.getElementById(k).value = tank.p[k]; document.getElementById('v-' + k).textContent = (+tank.p[k]).toFixed(fmt[k]); }
+  syncPow();
+}
+for (const k of keys) document.getElementById(k).addEventListener('input', e => {
+  tank.p[k] = +e.target.value; document.getElementById('v-' + k).textContent = (+tank.p[k]).toFixed(fmt[k]);
+});
+syncUI();
+function setCount(n) {
+  tank.start = n; tank.rebuild(); hist.length = 0;
+  document.querySelectorAll('#countBtns button').forEach(x => x.classList.toggle('on', +x.dataset.n === n));
+  view.setFollow(true, n > 1); view.zoomTo(n > 1 ? 26 : 11);
+}
+document.querySelectorAll('#countBtns button').forEach(b => b.addEventListener('click', () => setCount(+b.dataset.n)));
+if (tank.start > 1) { view.setFollow(true, true); view.zoomTo(26); }
+let paused = false;
+document.getElementById('pause').onclick = e => { paused = !paused; e.target.textContent = paused ? 'Продолжить движение' : 'Пауза'; e.target.classList.toggle('on', paused); };
+document.getElementById('zoom').onclick = () => { view.setFollow(true, false); view.zoomTo(3.2); };
+document.getElementById('food').onclick = () => { tank.foodCount = Math.min(12, tank.foodCount + 2); while (tank.foods.length < tank.foodCount) tank.addFood(); };
+document.getElementById('reset').onclick = () => { Object.assign(tank.p, DEFAULTS); tank.foodCount = 3; setCount(1); syncUI(); };
+
+// 미는 힘 그래프 (7장)
+const gc = document.getElementById('graph'), g = gc.getContext('2d');
+function drawGraph() {
+  const w = gc.clientWidth, h = gc.clientHeight, dpr = devicePixelRatio || 1;
+  if (gc.width !== w * dpr) { gc.width = w * dpr; gc.height = h * dpr; }
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+  const pad = 8, top = 8, bot = h - 16, span = 8;
+  const Y = v => bot - v / 8 * (bot - top), now = tank.time, X = t => pad + (t - (now - span)) / span * (w - 2 * pad);
+  g.strokeStyle = '#e3e8ee'; g.beginPath(); g.moveTo(pad, bot); g.lineTo(w - pad, bot); g.stroke();
+  g.strokeStyle = '#e0952f'; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(pad, Y(MEAN_PUSH)); g.lineTo(w - pad, Y(MEAN_PUSH)); g.stroke(); g.setLineDash([]);
+  g.strokeStyle = '#e2577f'; g.lineWidth = 2; g.beginPath(); hist.forEach(([t, v], i) => i ? g.lineTo(X(t), Y(v)) : g.moveTo(X(t), Y(v))); g.stroke(); g.lineWidth = 1;
+  g.fillStyle = '#5b6878'; g.font = '11px sans-serif';
+  g.fillText('Последние 8 секунд · по вертикали — сумма толкающих сил (от 0 до 8)', pad, h - 3);
+}
+
+const statusEl = document.getElementById('status');
+let fps = 30, last = performance.now();
+function status() {
+  const m = tank.main;
+  statusEl.innerHTML =
+    `<span>Буквы <b>${tank.count.toLocaleString()}</b></span>` +
+    `<span>Осьминоги <b>${tank.cells.length}</b></span>` +
+    `<span>Толкающие щупальца <b>${m ? m.count : '-'}</b> шт.</span>` +
+    `<span>Щупальца, почувствовавшие добычу <b>${m ? m.arms.filter(a => a.sense).length : '-'}</b> шт.</span>` +
+    `<span>Съеденная добыча <b>${tank.eaten}</b></span>` +
+    `<span class="live">● ${paused ? '멈춤' : '움직이는 중'} · ${Math.round(fps)} fps</span>`;
+}
+const DT = 1 / 30; let acc = 0;
+function tick() { tank.step(DT); hist.push([tank.time, tank.main ? tank.main.push : 0]); while (hist.length && hist[0][0] < tank.time - 8) hist.shift(); }
+function loop(now) {
+  const real = Math.min(0.1, (now - last) / 1000); last = now;
+  fps = fps * 0.95 + (1 / Math.max(real, 1e-3)) * 0.05;
+  if (!paused) { acc += real; let k = 0; while (acc >= DT && k++ < 3) { tick(); acc -= DT; } if (k >= 3) acc = 0; }
+  view.render(real); drawGraph(); status();
+  requestAnimationFrame(loop);
+}
+if (capture) {
+  window.OCTO = { tank, view, step(n = 1) { for (let i = 0; i < n; i++) tick(); }, center(d) { view.zoomTo(d ?? view.camera.position.distanceTo(view.controls.target)); }, render() { view.render(DT); drawGraph(); status(); } };
+  window.OCTO.render();
+} else requestAnimationFrame(loop);
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

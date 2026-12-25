@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "cinematic.html", "en": "cinematic.en.html", "zh": "cinematic.zh.html", "ja": "cinematic.ja.html", "uz": "cinematic.uz.html", "ru": "cinematic.ru.html", "vi": "cinematic.vi.html"}, "cur": "ru", "auto": true, "key": "creature_math_09_octopus_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<title>Горизонтальный кинематографический рендер · creature_math_09_octopus</title>
+<!-- 16:9 가로 30초. 브라우저에서 열면 그대로 재생됩니다. -->
+<style>
+  html, body { margin:0; background:#030a14; }
+  #frame { position:relative; width:1280px; height:720px; overflow:hidden; font-family:'Noto Sans KR','Noto Sans CJK KR',sans-serif; }
+  #stage { position:absolute; inset:0; }
+  .ov { position:absolute; left:0; right:0; text-align:center; color:#eaf5ff; text-shadow:0 2px 18px rgba(0,0,0,.75); opacity:0; }
+  #t1 { top:280px; } #t1 h1 { font-size:46px; margin:0; letter-spacing:-0.5px; } #t1 p { font-size:22px; color:#a9cbe2; margin:10px 0 0; }
+  #t2 { bottom:56px; } #t2 p { font-size:22px; margin:0; color:#cfe3f2; }
+  #t3 { top:400px; } #t3 h2 { font-size:40px; margin:0 0 12px; } #t3 p { font-size:21px; margin:4px 0; color:#cfe3f2; } #t3 small { display:block; margin-top:18px; font:17px 'DejaVu Sans Mono',monospace; color:#8fb3cc; }
+  #shade { position:absolute; inset:0; background:#030a14; opacity:0; }
+</style>
+<script type="importmap">{ "imports": { "three": "../js/vendor/three/build/three.module.js", "three/addons/": "../js/vendor/three/addons/" } }</script>
+<link rel="alternate" hreflang="ko" href="cinematic.html"><link rel="alternate" hreflang="en" href="cinematic.en.html"><link rel="alternate" hreflang="zh-CN" href="cinematic.zh.html"><link rel="alternate" hreflang="ja" href="cinematic.ja.html"><link rel="alternate" hreflang="uz" href="cinematic.uz.html"><link rel="alternate" hreflang="ru" href="cinematic.ru.html"><link rel="alternate" hreflang="vi" href="cinematic.vi.html"><link rel="alternate" hreflang="x-default" href="cinematic.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div id="frame">
+  <div id="stage"></div><div id="shade"></div>
+  <div class="ov" id="t1"><h1>Глубоководный осьминог из цифр и букв</h1><p>creature_math_09 · Лаборатория математики осьминогов</p></div>
+  <div class="ov" id="t2"><p>Голова — цифра, рука — согласная, присоска — «ㅇ». 8 рук × 24 сегмента. Конец закручивается сильнее: на четвёртую степень толщины.</p></div>
+  <div class="ov" id="t3"><h2>Осьминог из семи математических идей</h2><p>Соединение сегментов · кривизна · волна изгиба · степень толщины</p><p>Пропорциональное управление · распределённое управление · замедление такта</p><small>adminmrobo.github.io/creature_math_09_octopus</small></div>
+</div>
+<script type="module">
+import { Tank } from '../js/octopus-core.js';
+import { createView } from '../js/octopus-render.js';
+const FPS = 30, TOTAL = 30 * FPS;
+const ramp = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a))), ease = x => x * x * (3 - 2 * x);
+const tank = new Tank({ glow: 0.6 }, { count: 3, seed: 21, food: 6 });
+const view = createView(document.getElementById('stage'), tank, { capture: true, pixelRatio: 1 });
+view.setFollow(false);
+for (let i = 0; i < 90; i++) tank.step(1 / FPS);             // 팔이 자리 잡도록 3초 미리 돌림
+const op = (id, v) => (document.getElementById(id).style.opacity = String(v));
+const cam = { x: 0, z: 0 };
+function frame(n) {
+  const t = n / FPS;
+  tank.step(1 / FPS);
+  const m = tank.main.pos, tg = view.controls.target;
+  const push = ease(ramp(t, 0, 30));
+  cam.x += (m[0] * (0.3 + 0.7 * push) - cam.x) * 0.08; cam.z += (m[2] * (0.3 + 0.7 * push) - cam.z) * 0.08;
+  tg.set(cam.x, 0.5, cam.z);
+  const dist = 22 - 15 * push, az = -0.5 + 1.1 * push, el = 0.95 - 0.45 * push + 0.05 * Math.sin(t * 0.2);
+  view.camera.position.set(tg.x + dist * Math.sin(az) * Math.cos(el), tg.y + dist * Math.sin(el), tg.z + dist * Math.cos(az) * Math.cos(el));
+  view.camera.lookAt(tg);
+  view.render(1 / FPS);
+  op('shade', 1 - ease(ramp(t, 0, 1.5)) + ease(ramp(t, 29.2, 30)));
+  op('t1', ease(ramp(t, 0.8, 2)) * (1 - ease(ramp(t, 4.5, 5.5))));
+  op('t2', ease(ramp(t, 9, 10)) * (1 - ease(ramp(t, 15, 16))));
+  op('t3', ease(ramp(t, 24.5, 25.7)) * (1 - ease(ramp(t, 29.2, 30))));
+}
+window.VID = { frame, TOTAL, FPS };
+if (!new URLSearchParams(location.search).has('capture')) { let n = 0; const tick = () => { if (n < TOTAL) { frame(n++); setTimeout(tick, 1000 / FPS); } }; tick(); }
+</script>
+</body>
+</html>
