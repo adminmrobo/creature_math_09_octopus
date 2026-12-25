@@ -51,6 +51,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="css/lab.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "먹이 쪽으로 어떻게 돌릴까 — 비례 제어", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "문어 수학 연구실"}, "teaches": ["비례 제어", "오차", "등비수열"], "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch05.html"}</script>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="Chương 5 Hướng về mồi bằng cách nào — điều khiển tỉ lệ · Phòng thí nghiệm toán học bạch tuộc">
 <meta name="dc.title" content="Chương 5 Hướng về mồi bằng cách nào — điều khiển tỉ lệ · Phòng thí nghiệm toán học bạch tuộc">
@@ -189,7 +190,7 @@ Với k = 0.2, sau 10 lần tỉ lệ sai số còn lại 0.8¹⁰ = 0.107
 - Với k = 0.2, in ra 0.8 lũy thừa 10 đến 3 chữ số thập phân.
 - In ra số lần n cần để sai số giảm còn 1%: n = log 0.01 ÷ log 0.8, làm tròn 1 chữ số thập phân và số nguyên làm tròn lên.
 - Hình: thay đổi góc của năm giá trị k trong 20 lần trên cùng một hình, kèm đường đích. Chữ trên đồ thị bằng tiếng Anh.</pre></div>
-  <div class="aicheck"><h3>Góc đánh giá AI — kiểm tra điều này trước trong mã AI đưa ra</h3><ol><li>Có viết sai số là "góc − đích" thay vì "đích − góc" làm đổi dấu không — sau 1 lần 12 độ mà thành −12 độ thì tay quay ngược hướng thức ăn.</li><li>Liệu nó có chuyển thẳng sang mục tiêu mà không nhân với k (k = 1 thôi) hay không — nếu cả năm giá trị k đều cho cùng một kết quả, hãy nghi ngờ.</li><li>Kiểm tra xem có coi việc giá trị tăng lên ở k = 2.1 là "lỗi" rồi cắt bỏ không. Phải ra −95.62 độ mới đúng.</li></ol>
+  <div class="aicheck"><h3>Góc đánh giá AI — kiểm tra điều này trước trong mã AI đưa ra</h3><ol><li>Có viết sai số là "góc − đích" thay vì "đích − góc" làm đổi dấu không — sau 1 lần 12 độ mà thành −12 độ thì tay quay ngược hướng thức ăn.</li><li>Xem nó có chuyển thẳng sang mục tiêu mà không nhân với k hay không (chỉ khi k = 1) — nếu cả năm giá trị k đều cho cùng một kết quả thì hãy nghi ngờ.</li><li>Kiểm tra xem có coi việc giá trị tăng lên ở k = 2.1 là "lỗi" rồi cắt bỏ không. Phải ra −95.62 độ mới đúng.</li></ol>
   <p class="kicker" style="margin:8px 0 0">Danh sách trên là các loại lỗi hay gặp khi viết mã như thế này. Để kiểm tra thật, hãy lưu mã do AI viết thành <code>ai.py</code> và đối chiếu với giá trị chuẩn bằng <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch05 ai.py</code></p></div>
 </section>
 

@@ -51,6 +51,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="css/lab.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "먹이 쪽으로 어떻게 돌릴까 — 비례 제어", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "문어 수학 연구실"}, "teaches": ["비례 제어", "오차", "등비수열"], "url": "https://adminmrobo.github.io/creature_math_09_octopus/ch05.html"}</script>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="第5章 如何把触手转向食物——比例控制 · 章鱼数学实验室">
 <meta name="dc.title" content="第5章 如何把触手转向食物——比例控制 · 章鱼数学实验室">
@@ -189,7 +190,7 @@ k = 0.2 时 10次后剩余误差比例 0.8¹⁰ = 0.107
 - 当 k = 0.2 时，输出 0.8 的10次方（保留到小数点后第三位）。
 - 输出把误差降到1%所需次数 n = log 0.01 ÷ log 0.8（保留一位小数，并向上取整）。
 - 图：五个 k 的角度变化画在同一张图上，最多到20次，并画出目标线。图中文字用英文。</pre></div>
-  <div class="aicheck"><h3>AI 判断角——检查 AI 写的代码，先看这几处</h3><ol><li>计算误差时是否写成“角度 − 目标”而不是“目标 − 角度”，导致符号反了——1次后应为12度，若成了 −12度，手臂就会朝食物的反方向转。</li><li>是否直接把目标替换为 k 不乘（k = 1）——如果五个 k 的结果都相同，就应该怀疑。</li><li>是否把 k = 2.1 时数值变大当作“错误”而截掉——正确结果应该是 −95.62度。</li></ol>
+  <div class="aicheck"><h3>AI 判断角——检查 AI 写的代码，先看这几处</h3><ol><li>计算误差时是否写成“角度 − 目标”而不是“目标 − 角度”，导致符号反了——1次后应为12度，若成了 −12度，手臂就会朝食物的反方向转。</li><li>检查是否没有乘以 k 而是直接跳到目标（仅 k = 1）——如果五个 k 的结果完全相同，就要怀疑。</li><li>是否把 k = 2.1 时数值变大当作“错误”而截掉——正确结果应该是 −95.62度。</li></ol>
   <p class="kicker" style="margin:8px 0 0">以上列表是编写此类代码时常见的错误类型。要实际验证，可把 AI 生成的代码保存为 <code>ai.py</code>，再用 <a href="python/check_ai.py">check_ai.py</a> 与基准值比对：<code>python check_ai.py ch05 ai.py</code></p></div>
 </section>
 

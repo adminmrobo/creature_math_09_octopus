@@ -265,7 +265,7 @@ The cover and four scene pictures in `img/` were made with GPT image generation 
 | `js/octopus-render.js` | 用 Three.js 在每个点绘制文字，并加上边缘光与辉光 |
 | `js/vendor/three/` | Three.js r187（MIT）— 已随附，无需联网即可打开 |
 
-身体由数字 0~9、辅音和元音组成，吸盘为“ㅇ”。凑近看就能看到。
+身体由数字 0~9 以及辅音和元音组成，吸盘是“ㅇ”。凑近看就能发现。
 
 ![近看](img/preview_zoom.webp)
 
@@ -483,7 +483,7 @@ Bu seriya koreys tilidagi asl nusxa va 6 ta tarjimada ko'riladi.
 | `js/octopus-render.js` | Three.js bilan har nuqtaga harf chiqariladi, chekka nur va nur tarqalishi qo'shiladi |
 | `js/vendor/three/` | Three.js r187 (MIT) — internetsiz ham ochilishi uchun birga joylangan |
 
-Tana 0~9 raqamlari va undosh-unlilardan, so‘rg‘ichlari esa 'ㅇ' harfidan iborat. Yaqinroq qarasangiz ko‘rinadi.
+Tanasi 0–9 raqamlari hamda undosh va unli harflardan, soʻrgʻichlari «ㅇ» dan tuzilgan. Yaqinlashib qarasangiz, koʻrinadi.
 
 ![Yaqindan ko'rinish](img/preview_zoom.webp)
 
@@ -592,7 +592,7 @@ Manzil oxiriga `?n=3` qo'shsangiz, uchta oktopus bilan boshlanadi. `?curl=0.3`, 
 | `js/octopus-render.js` | Three.js ставит букву на каждую точку, добавляет обводку и свечение |
 | `js/vendor/three/` | Three.js r187 (MIT) — включён в комплект, чтобы открываться без интернета |
 
-Тело состоит из цифр 0–9, согласных и гласных, а присоски — из «ㅇ». Если подойти ближе, это видно.
+Тело состоит из цифр 0–9 и корейских согласных и гласных, а присоски — это «ㅇ». Если приблизиться, вы это увидите.
 
 ![Вблизи](img/preview_zoom.webp)
 
@@ -701,7 +701,7 @@ Loạt này có bản gốc tiếng Hàn và 6 bản ngoại ngữ.
 | `js/octopus-render.js` | Dùng Three.js để đặt từng chữ tại mỗi điểm, thêm viền sáng và quầng sáng |
 | `js/vendor/three/` | Three.js r187 (MIT) — đi kèm để mở được cả khi không có internet |
 
-Thân được tạo từ chữ số 0~9, phụ âm và nguyên âm, còn giác bám là 'ㅇ'. Lại gần sẽ thấy rõ.
+Cơ thể được tạo nên từ các chữ số 0~9 cùng các phụ âm và nguyên âm, còn giác hút là 'ㅇ'. Lại gần xem là sẽ thấy.
 
 ![Xem gần](img/preview_zoom.webp)
 
